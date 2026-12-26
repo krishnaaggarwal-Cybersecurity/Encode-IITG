@@ -1,0 +1,17 @@
+{
+ "n_creators": 320,
+ "n_posts": 58943,
+ "min_posts_per_creator": 65,
+ "max_posts_per_creator": 311,
+ "first_post_date": "2025-08-25",
+ "last_post_date": "2026-12-20",
+ "n_topics": 80,
+ "bands": {
+  "5000": 129,
+  "12000": 93,
+  "40000": 59,
+  "120000": 28,
+  "300000": 11
+ },
+ "seed": 42
+}
