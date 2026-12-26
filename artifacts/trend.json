@@ -1,0 +1,501 @@
+{
+ "chosen": "weighted",
+ "backtest": {
+  "momentum": {
+   "avg_hits": 3.125,
+   "momentum_avg_hits": 3.125,
+   "per_date": [
+    {
+     "date": "2026-09-03",
+     "hits": 5,
+     "momentum_hits": 5,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-10",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-17",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-24",
+     "hits": 2,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-01",
+     "hits": 4,
+     "momentum_hits": 4,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-08",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-15",
+     "hits": 2,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-22",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    }
+   ]
+  },
+  "loglin": {
+   "avg_hits": 2.875,
+   "momentum_avg_hits": 3.125,
+   "per_date": [
+    {
+     "date": "2026-09-03",
+     "hits": 5,
+     "momentum_hits": 5,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-10",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-17",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-24",
+     "hits": 3,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-01",
+     "hits": 3,
+     "momentum_hits": 4,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-08",
+     "hits": 2,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-15",
+     "hits": 1,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-22",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    }
+   ]
+  },
+  "damped": {
+   "avg_hits": 3.0,
+   "momentum_avg_hits": 3.125,
+   "per_date": [
+    {
+     "date": "2026-09-03",
+     "hits": 5,
+     "momentum_hits": 5,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-10",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-17",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-24",
+     "hits": 3,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-01",
+     "hits": 2,
+     "momentum_hits": 4,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-08",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-15",
+     "hits": 1,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-22",
+     "hits": 4,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    }
+   ]
+  },
+  "weighted": {
+   "avg_hits": 3.375,
+   "momentum_avg_hits": 3.125,
+   "per_date": [
+    {
+     "date": "2026-09-03",
+     "hits": 5,
+     "momentum_hits": 5,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-10",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-17",
+     "hits": 5,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-24",
+     "hits": 3,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-01",
+     "hits": 2,
+     "momentum_hits": 4,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-08",
+     "hits": 4,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-15",
+     "hits": 2,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-22",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    }
+   ]
+  },
+  "blend": {
+   "avg_hits": 3.125,
+   "momentum_avg_hits": 3.125,
+   "per_date": [
+    {
+     "date": "2026-09-03",
+     "hits": 5,
+     "momentum_hits": 5,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-10",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-17",
+     "hits": 4,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-24",
+     "hits": 3,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-01",
+     "hits": 2,
+     "momentum_hits": 4,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-08",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-15",
+     "hits": 2,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-22",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    }
+   ]
+  },
+  "weighted12": {
+   "avg_hits": 2.5,
+   "momentum_avg_hits": 3.125,
+   "per_date": [
+    {
+     "date": "2026-09-03",
+     "hits": 2,
+     "momentum_hits": 5,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-10",
+     "hits": 2,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-17",
+     "hits": 2,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-24",
+     "hits": 2,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-01",
+     "hits": 3,
+     "momentum_hits": 4,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-08",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-15",
+     "hits": 3,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-22",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    }
+   ]
+  },
+  "weighted16": {
+   "avg_hits": 3.0,
+   "momentum_avg_hits": 3.125,
+   "per_date": [
+    {
+     "date": "2026-09-03",
+     "hits": 2,
+     "momentum_hits": 5,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-10",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-17",
+     "hits": 2,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-24",
+     "hits": 2,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-01",
+     "hits": 3,
+     "momentum_hits": 4,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-08",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-15",
+     "hits": 4,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-22",
+     "hits": 5,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    }
+   ]
+  },
+  "damped12": {
+   "avg_hits": 2.75,
+   "momentum_avg_hits": 3.125,
+   "per_date": [
+    {
+     "date": "2026-09-03",
+     "hits": 3,
+     "momentum_hits": 5,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-10",
+     "hits": 3,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-17",
+     "hits": 1,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-24",
+     "hits": 2,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-01",
+     "hits": 3,
+     "momentum_hits": 4,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-08",
+     "hits": 2,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-15",
+     "hits": 4,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-22",
+     "hits": 4,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    }
+   ]
+  },
+  "smooth12": {
+   "avg_hits": 2.625,
+   "momentum_avg_hits": 3.125,
+   "per_date": [
+    {
+     "date": "2026-09-03",
+     "hits": 3,
+     "momentum_hits": 5,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-10",
+     "hits": 2,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-17",
+     "hits": 2,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-09-24",
+     "hits": 2,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-01",
+     "hits": 2,
+     "momentum_hits": 4,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-08",
+     "hits": 2,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-15",
+     "hits": 3,
+     "momentum_hits": 2,
+     "random_expected": 2.0
+    },
+    {
+     "date": "2026-10-22",
+     "hits": 5,
+     "momentum_hits": 3,
+     "random_expected": 2.0
+    }
+   ]
+  }
+ },
+ "backtest_dates": [
+  "2026-09-03",
+  "2026-09-10",
+  "2026-09-17",
+  "2026-09-24",
+  "2026-10-01",
+  "2026-10-08",
+  "2026-10-15",
+  "2026-10-22"
+ ]
+}

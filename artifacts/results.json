@@ -1,0 +1,1204 @@
+{
+ "generated_at": "2026-12-26",
+ "intel": {
+  "trained_creators": {
+   "n_posts": 5079,
+   "n_creators": 275,
+   "model_mae": 0.36108536577707145,
+   "baseline_mae": 0.40231877809241423,
+   "bootstrap": {
+    "mean": 0.041170434046464546,
+    "ci_low": 0.03652347467762419,
+    "ci_high": 0.04607160711045769,
+    "clear_win": true,
+    "n_creators": 275
+   },
+   "range_coverage": 0.7804685961803505,
+   "range_width": 1.09014999203626,
+   "baseline_range_width": 1.1932261912347888,
+   "baseline_range_coverage": 0.7635361291592834
+  },
+  "unseen_creators": {
+   "n_posts": 596,
+   "n_creators": 32,
+   "model_mae": 0.36098425627534,
+   "baseline_mae": 0.40514492327345714,
+   "bootstrap": {
+    "mean": 0.04419146070029365,
+    "ci_low": 0.028825945778133764,
+    "ci_high": 0.057818533645073916,
+    "clear_win": true,
+    "n_creators": 31
+   },
+   "range_coverage": 0.7734899328859061,
+   "range_width": 1.095156735425836
+  },
+  "unseen_three_posts_only": {
+   "n_posts": 596,
+   "model_mae": 0.38804841363293985,
+   "baseline_mae": 0.40514492327345714,
+   "range_coverage": 0.7416107382550335,
+   "note": "report only; influences no points"
+  },
+  "llm_baseline": {
+   "status": "skipped",
+   "reason": "No LLM API key set (set LLM_API_KEY). The rules fallback is not a prompted language model.",
+   "n_posts": 0
+  }
+ },
+ "trend": {
+  "method": "weighted",
+  "dates": [
+   {
+    "date": "2026-10-29",
+    "hits": 2,
+    "momentum_hits": 1,
+    "random_expected": 2.0,
+    "n_eligible": 80
+   },
+   {
+    "date": "2026-11-05",
+    "hits": 2,
+    "momentum_hits": 2,
+    "random_expected": 2.0,
+    "n_eligible": 80
+   },
+   {
+    "date": "2026-11-12",
+    "hits": 2,
+    "momentum_hits": 2,
+    "random_expected": 2.0,
+    "n_eligible": 80
+   },
+   {
+    "date": "2026-11-19",
+    "hits": 4,
+    "momentum_hits": 2,
+    "random_expected": 2.0,
+    "n_eligible": 80
+   },
+   {
+    "date": "2026-11-26",
+    "hits": 3,
+    "momentum_hits": 3,
+    "random_expected": 2.0,
+    "n_eligible": 80
+   }
+  ],
+  "avg_hits": 2.6,
+  "momentum_avg_hits": 2.0,
+  "random_avg": 2.0,
+  "topics_key": [
+   [
+    "#foundation",
+    "#gamingheadset",
+    "#hiit",
+    "#hiking",
+    "#streamer",
+    "#morningroutine",
+    "#productivity",
+    "#gaminggear",
+    "#camping",
+    "#skincareroutine"
+   ],
+   [
+    "#workout",
+    "#review",
+    "#hiit",
+    "#gamingheadset",
+    "#productivity",
+    "#techtips",
+    "#trekking",
+    "#recipe",
+    "#earbuds",
+    "#gaminggear"
+   ],
+   [
+    "#wellness",
+    "#trekking",
+    "#fitness",
+    "#fitlife",
+    "#gaming",
+    "#hiit",
+    "#nightroutine",
+    "#techtips",
+    "#gamingheadset",
+    "#recipe"
+   ],
+   [
+    "#trekking",
+    "#fitness",
+    "#beautytips",
+    "#workout",
+    "#highprotein",
+    "#mealprep",
+    "#skincareroutine",
+    "#dayinmylife",
+    "#antiaging",
+    "#techtips"
+   ],
+   [
+    "#workout",
+    "#trekking",
+    "#camping",
+    "#fitness",
+    "#gamer",
+    "#running",
+    "#mealprep",
+    "#makeup",
+    "#fpsgames",
+    "#healthyfood"
+   ]
+  ],
+  "split_note": "top 10 of eligible topics vs actual fastest-growing 20%"
+ },
+ "auditor": {
+  "ours": {
+   "by_type": {
+    "spike": 9.17,
+    "delete": 6.17,
+    "swap": 9.25
+   },
+   "draws": [
+    {
+     "caught": 8,
+     "by_type": {
+      "spike": 3,
+      "swap": 4,
+      "delete": 1
+     }
+    },
+    {
+     "caught": 10,
+     "by_type": {
+      "delete": 3,
+      "swap": 4,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 8,
+     "by_type": {
+      "swap": 3,
+      "delete": 2,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 8,
+     "by_type": {
+      "delete": 1,
+      "spike": 3,
+      "swap": 4
+     }
+    },
+    {
+     "caught": 9,
+     "by_type": {
+      "spike": 3,
+      "swap": 4,
+      "delete": 2
+     }
+    },
+    {
+     "caught": 7,
+     "by_type": {
+      "swap": 3,
+      "delete": 1,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 8,
+     "by_type": {
+      "delete": 3,
+      "swap": 4,
+      "spike": 1
+     }
+    },
+    {
+     "caught": 9,
+     "by_type": {
+      "delete": 2,
+      "swap": 4,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 8,
+     "by_type": {
+      "swap": 4,
+      "delete": 2,
+      "spike": 2
+     }
+    },
+    {
+     "caught": 8,
+     "by_type": {
+      "delete": 1,
+      "swap": 4,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 8,
+     "by_type": {
+      "swap": 4,
+      "delete": 2,
+      "spike": 2
+     }
+    },
+    {
+     "caught": 8,
+     "by_type": {
+      "swap": 3,
+      "delete": 2,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 10,
+     "by_type": {
+      "spike": 3,
+      "swap": 4,
+      "delete": 3
+     }
+    },
+    {
+     "caught": 6,
+     "by_type": {
+      "delete": 1,
+      "swap": 3,
+      "spike": 2
+     }
+    },
+    {
+     "caught": 8,
+     "by_type": {
+      "swap": 3,
+      "delete": 2,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 10,
+     "by_type": {
+      "delete": 3,
+      "spike": 3,
+      "swap": 4
+     }
+    },
+    {
+     "caught": 7,
+     "by_type": {
+      "swap": 3,
+      "delete": 1,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 8,
+     "by_type": {
+      "swap": 4,
+      "spike": 3,
+      "delete": 1
+     }
+    },
+    {
+     "caught": 9,
+     "by_type": {
+      "swap": 4,
+      "spike": 3,
+      "delete": 2
+     }
+    },
+    {
+     "caught": 9,
+     "by_type": {
+      "delete": 2,
+      "spike": 3,
+      "swap": 4
+     }
+    }
+   ],
+   "avg_caught": 8.3,
+   "avg_caught_out_of_10": 8.3,
+   "draws_with_6_or_more": 20
+  },
+  "baseline": {
+   "by_type": {
+    "spike": 9.17,
+    "delete": 1.0,
+    "swap": 5.25
+   },
+   "draws": [
+    {
+     "caught": 6,
+     "by_type": {
+      "spike": 3,
+      "delete": 1,
+      "swap": 2
+     }
+    },
+    {
+     "caught": 5,
+     "by_type": {
+      "delete": 1,
+      "swap": 2,
+      "spike": 2
+     }
+    },
+    {
+     "caught": 6,
+     "by_type": {
+      "swap": 3,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 5,
+     "by_type": {
+      "spike": 3,
+      "swap": 2
+     }
+    },
+    {
+     "caught": 6,
+     "by_type": {
+      "spike": 3,
+      "swap": 3
+     }
+    },
+    {
+     "caught": 6,
+     "by_type": {
+      "swap": 2,
+      "delete": 1,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 5,
+     "by_type": {
+      "swap": 3,
+      "spike": 2
+     }
+    },
+    {
+     "caught": 6,
+     "by_type": {
+      "delete": 1,
+      "swap": 2,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 5,
+     "by_type": {
+      "swap": 2,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 6,
+     "by_type": {
+      "swap": 3,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 6,
+     "by_type": {
+      "swap": 4,
+      "spike": 2
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "swap": 1,
+      "spike": 2,
+      "delete": 1
+     }
+    },
+    {
+     "caught": 5,
+     "by_type": {
+      "spike": 3,
+      "swap": 2
+     }
+    },
+    {
+     "caught": 3,
+     "by_type": {
+      "spike": 2,
+      "swap": 1
+     }
+    },
+    {
+     "caught": 6,
+     "by_type": {
+      "swap": 3,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "spike": 3,
+      "swap": 1
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "delete": 1,
+      "spike": 3
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "spike": 3,
+      "swap": 1
+     }
+    },
+    {
+     "caught": 5,
+     "by_type": {
+      "spike": 3,
+      "swap": 2
+     }
+    },
+    {
+     "caught": 6,
+     "by_type": {
+      "spike": 3,
+      "swap": 3
+     }
+    }
+   ],
+   "avg_caught": 5.15,
+   "avg_caught_out_of_10": 5.15,
+   "draws_with_6_or_more": 9
+  }
+ },
+ "spending": {
+  "brief": {
+   "brand": "Sunscreen for daily use",
+   "goal": "Reach first-time buyers",
+   "audience": "Ages 18 to 30",
+   "topics": [
+    "skincare",
+    "beauty",
+    "outdoor life"
+   ],
+   "target_categories": [
+    "skincare",
+    "beauty",
+    "outdoor"
+   ],
+   "avoid_risks": [
+    "medical_claims"
+   ],
+   "brief_text": "Sunscreen for daily use. Goal: reach first-time buyers. Audience: ages 18 to 30; topics: skincare, beauty, outdoor life. Avoid: medical claims.",
+   "parsed_by": "rules"
+  },
+  "budget": 1000000,
+  "per_date": [
+   {
+    "date": "2026-10-29",
+    "totals": {
+     "full": 6089377,
+     "no_trend": 6089377,
+     "no_intel": 6089377,
+     "no_auditor": 6089377,
+     "planner_baseline": 6089377,
+     "most_followed": 5119922
+    },
+    "full_expected": {
+     "low": 3326461.3,
+     "base": 5789750.5,
+     "high": 9911057.0
+    },
+    "full_spent": 1000000.0
+   },
+   {
+    "date": "2026-11-05",
+    "totals": {
+     "full": 6350622,
+     "no_trend": 6350622,
+     "no_intel": 6176564,
+     "no_auditor": 6201931,
+     "planner_baseline": 6350622,
+     "most_followed": 5009690
+    },
+    "full_expected": {
+     "low": 3051496.0,
+     "base": 5276352.0,
+     "high": 8997776.2
+    },
+    "full_spent": 1000000.0
+   },
+   {
+    "date": "2026-11-12",
+    "totals": {
+     "full": 5093513,
+     "no_trend": 5093513,
+     "no_intel": 5093513,
+     "no_auditor": 5093513,
+     "planner_baseline": 5093513,
+     "most_followed": 3818901
+    },
+    "full_expected": {
+     "low": 3175678.8,
+     "base": 5491940.2,
+     "high": 9376749.3
+    },
+    "full_spent": 996000.0
+   },
+   {
+    "date": "2026-11-19",
+    "totals": {
+     "full": 5978286,
+     "no_trend": 5978286,
+     "no_intel": 5978286,
+     "no_auditor": 5806313,
+     "planner_baseline": 5978286,
+     "most_followed": 4857735
+    },
+    "full_expected": {
+     "low": 2946334.7,
+     "base": 5089143.8,
+     "high": 8765057.7
+    },
+    "full_spent": 996000.0
+   },
+   {
+    "date": "2026-11-26",
+    "totals": {
+     "full": 3850087,
+     "no_trend": 3850087,
+     "no_intel": 3829323,
+     "no_auditor": 3647844,
+     "planner_baseline": 3679256,
+     "most_followed": 1913087
+    },
+    "full_expected": {
+     "low": 2405997.9,
+     "base": 4154730.5,
+     "high": 7204309.1
+    },
+    "full_spent": 1000000.0
+   }
+  ],
+  "totals": {
+   "full": 27361885,
+   "no_trend": 27361885,
+   "no_intel": 27167063,
+   "no_auditor": 26838978,
+   "planner_baseline": 27191054,
+   "most_followed": 20719335
+  },
+  "bootstrap_full_vs": {
+   "no_trend": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "clear_win": false
+   },
+   "no_intel": {
+    "mean": 924.3065467980296,
+    "ci_low": -5842.124137931034,
+    "ci_high": 9852.626600985222,
+    "clear_win": false
+   },
+   "no_auditor": {
+    "mean": 2495.3958472906406,
+    "ci_low": -9551.05369458128,
+    "ci_high": 17473.798768472898,
+    "clear_win": false
+   },
+   "planner_baseline": {
+    "mean": 806.0261280788177,
+    "ci_low": -2397.6600985221676,
+    "ci_high": 4607.271921182266,
+    "clear_win": false
+   },
+   "most_followed": {
+    "mean": 32748.674137931033,
+    "ci_low": -13276.403078817733,
+    "ci_high": 93950.82475369456,
+    "clear_win": false
+   }
+  },
+  "altered_test": {
+   "per_date": [
+    {
+     "date": "2026-10-29",
+     "n_eligible": 193,
+     "n_altered": 39,
+     "with_auditor": 3821905.0,
+     "with_auditor_altered_chosen": [
+      "C137"
+     ],
+     "without_auditor": 3800649.0,
+     "without_auditor_altered_chosen": [
+      "C137",
+      "C070"
+     ]
+    },
+    {
+     "date": "2026-11-05",
+     "n_eligible": 185,
+     "n_altered": 37,
+     "with_auditor": 6201931.0,
+     "with_auditor_altered_chosen": [],
+     "without_auditor": 6201931.0,
+     "without_auditor_altered_chosen": []
+    },
+    {
+     "date": "2026-11-12",
+     "n_eligible": 184,
+     "n_altered": 37,
+     "with_auditor": 4677417.0,
+     "with_auditor_altered_chosen": [],
+     "without_auditor": 3830441.0,
+     "without_auditor_altered_chosen": [
+      "C002"
+     ]
+    },
+    {
+     "date": "2026-11-19",
+     "n_eligible": 180,
+     "n_altered": 36,
+     "with_auditor": 2814555.0,
+     "with_auditor_altered_chosen": [
+      "C241"
+     ],
+     "without_auditor": 2759853.0,
+     "without_auditor_altered_chosen": [
+      "C241",
+      "C092",
+      "C014"
+     ]
+    },
+    {
+     "date": "2026-11-26",
+     "n_eligible": 180,
+     "n_altered": 36,
+     "with_auditor": 3974429.0,
+     "with_auditor_altered_chosen": [],
+     "without_auditor": 3129258.0,
+     "without_auditor_altered_chosen": [
+      "C302",
+      "C194",
+      "C133"
+     ]
+    }
+   ],
+   "totals": {
+    "with_auditor": 21490237.0,
+    "without_auditor": 19722132.0
+   }
+  },
+  "planner_timing_ms": {
+   "mean": 288.14239501953125,
+   "max": 535.1471900939941
+  },
+  "llm_cost_per_plan_inr": 0.0,
+  "llm_cost_note": "Rules-based language layer has zero API cost. With an LLM key, cost is reported per plan in the app."
+ },
+ "meta": {
+  "train_seconds": null,
+  "trend_helpers": {
+   "momentum": {
+    "avg_hits": 3.125,
+    "momentum_avg_hits": 3.125,
+    "per_date": [
+     {
+      "date": "2026-09-03",
+      "hits": 5,
+      "momentum_hits": 5,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-10",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-17",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-24",
+      "hits": 2,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-01",
+      "hits": 4,
+      "momentum_hits": 4,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-08",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-15",
+      "hits": 2,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-22",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     }
+    ]
+   },
+   "loglin": {
+    "avg_hits": 2.875,
+    "momentum_avg_hits": 3.125,
+    "per_date": [
+     {
+      "date": "2026-09-03",
+      "hits": 5,
+      "momentum_hits": 5,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-10",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-17",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-24",
+      "hits": 3,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-01",
+      "hits": 3,
+      "momentum_hits": 4,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-08",
+      "hits": 2,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-15",
+      "hits": 1,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-22",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     }
+    ]
+   },
+   "damped": {
+    "avg_hits": 3.0,
+    "momentum_avg_hits": 3.125,
+    "per_date": [
+     {
+      "date": "2026-09-03",
+      "hits": 5,
+      "momentum_hits": 5,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-10",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-17",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-24",
+      "hits": 3,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-01",
+      "hits": 2,
+      "momentum_hits": 4,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-08",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-15",
+      "hits": 1,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-22",
+      "hits": 4,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     }
+    ]
+   },
+   "weighted": {
+    "avg_hits": 3.375,
+    "momentum_avg_hits": 3.125,
+    "per_date": [
+     {
+      "date": "2026-09-03",
+      "hits": 5,
+      "momentum_hits": 5,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-10",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-17",
+      "hits": 5,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-24",
+      "hits": 3,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-01",
+      "hits": 2,
+      "momentum_hits": 4,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-08",
+      "hits": 4,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-15",
+      "hits": 2,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-22",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     }
+    ]
+   },
+   "blend": {
+    "avg_hits": 3.125,
+    "momentum_avg_hits": 3.125,
+    "per_date": [
+     {
+      "date": "2026-09-03",
+      "hits": 5,
+      "momentum_hits": 5,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-10",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-17",
+      "hits": 4,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-24",
+      "hits": 3,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-01",
+      "hits": 2,
+      "momentum_hits": 4,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-08",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-15",
+      "hits": 2,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-22",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     }
+    ]
+   },
+   "weighted12": {
+    "avg_hits": 2.5,
+    "momentum_avg_hits": 3.125,
+    "per_date": [
+     {
+      "date": "2026-09-03",
+      "hits": 2,
+      "momentum_hits": 5,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-10",
+      "hits": 2,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-17",
+      "hits": 2,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-24",
+      "hits": 2,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-01",
+      "hits": 3,
+      "momentum_hits": 4,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-08",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-15",
+      "hits": 3,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-22",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     }
+    ]
+   },
+   "weighted16": {
+    "avg_hits": 3.0,
+    "momentum_avg_hits": 3.125,
+    "per_date": [
+     {
+      "date": "2026-09-03",
+      "hits": 2,
+      "momentum_hits": 5,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-10",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-17",
+      "hits": 2,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-24",
+      "hits": 2,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-01",
+      "hits": 3,
+      "momentum_hits": 4,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-08",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-15",
+      "hits": 4,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-22",
+      "hits": 5,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     }
+    ]
+   },
+   "damped12": {
+    "avg_hits": 2.75,
+    "momentum_avg_hits": 3.125,
+    "per_date": [
+     {
+      "date": "2026-09-03",
+      "hits": 3,
+      "momentum_hits": 5,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-10",
+      "hits": 3,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-17",
+      "hits": 1,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-24",
+      "hits": 2,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-01",
+      "hits": 3,
+      "momentum_hits": 4,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-08",
+      "hits": 2,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-15",
+      "hits": 4,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-22",
+      "hits": 4,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     }
+    ]
+   },
+   "smooth12": {
+    "avg_hits": 2.625,
+    "momentum_avg_hits": 3.125,
+    "per_date": [
+     {
+      "date": "2026-09-03",
+      "hits": 3,
+      "momentum_hits": 5,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-10",
+      "hits": 2,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-17",
+      "hits": 2,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-09-24",
+      "hits": 2,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-01",
+      "hits": 2,
+      "momentum_hits": 4,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-08",
+      "hits": 2,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-15",
+      "hits": 3,
+      "momentum_hits": 2,
+      "random_expected": 2.0
+     },
+     {
+      "date": "2026-10-22",
+      "hits": 5,
+      "momentum_hits": 3,
+      "random_expected": 2.0
+     }
+    ]
+   }
+  },
+  "test_seconds": 27.7
+ }
+}
