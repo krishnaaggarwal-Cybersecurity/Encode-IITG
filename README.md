@@ -48,7 +48,7 @@ Every figure shown or spoken comes from the trained models, the data or the plan
 ## Language layer and cost
 
 - Default: a **rules-based language layer** (`src/llm.py`) reads the brief, detects budget changes, answers questions and composes replies. Cost per plan: **₹0**; speed: reported per plan in the app (about 1–3 s for a full live plan including sensitivity checks).
-- Optional LLM: set `LLM_API_KEY` (or `OPENAI_API_KEY`), `LLM_MODEL`, optional `LLM_BASE_URL` (any OpenAI-compatible chat completions API, e.g. OpenAI or BytePlus ModelArk). Then a language model reads the brief and rephrases answers from planner facts only, and the app reports tokens and rupee cost for each plan. See `.env.example`.
+- Optional LLM: set `LLM_API_KEY` (or `OPENAI_API_KEY`), `LLM_MODEL`, optional `LLM_BASE_URL` (any OpenAI-compatible chat completions API, e.g. OpenAI or BytePlus ModelArk). Then a language model reads the brief and rephrases answers from planner facts only, and the app reports tokens and rupee cost for each plan. Configure these in Vercel Project Settings → Environment Variables for deployments; never commit `.env` files.
 
 ## Test results (final test, last 8 weeks; from `artifacts/results.json`)
 
