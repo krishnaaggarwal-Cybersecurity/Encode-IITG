@@ -1,0 +1,3202 @@
+[
+ {
+  "creator_id": "C001",
+  "band": 0,
+  "slope": 0.0027076657563212423,
+  "rate": 2.67980509700024,
+  "sigma": 0.2724195357869978,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C002",
+  "band": 3,
+  "slope": 0.029275062438446686,
+  "rate": 2.4483452829468697,
+  "sigma": 0.2651340027820016,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C003",
+  "band": 1,
+  "slope": 0.003205310283806319,
+  "rate": 2.185434363959795,
+  "sigma": 0.28743110172509734,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C004",
+  "band": 0,
+  "slope": 0.025249832289725372,
+  "rate": 2.620525688455315,
+  "sigma": 0.24836226384227722,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C005",
+  "band": 1,
+  "slope": 0.0020103432051079744,
+  "rate": 2.7170756482333918,
+  "sigma": 0.2656689570915232,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C006",
+  "band": 0,
+  "slope": -0.033030201157254746,
+  "rate": 2.9402716657568466,
+  "sigma": 0.30221824429785343,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C007",
+  "band": 1,
+  "slope": -0.023131196696202706,
+  "rate": 1.862521263309933,
+  "sigma": 0.3983439119028007,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C008",
+  "band": 0,
+  "slope": 0.002490434254851772,
+  "rate": 3.115011803514272,
+  "sigma": 0.3890296547424592,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C009",
+  "band": 1,
+  "slope": -0.028080306376817236,
+  "rate": 2.578000033210232,
+  "sigma": 0.38459947581247755,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C010",
+  "band": 1,
+  "slope": -0.03372824564523103,
+  "rate": 2.578379953994307,
+  "sigma": 0.3095953378751851,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C011",
+  "band": 1,
+  "slope": 0.005688340160318662,
+  "rate": 2.6451774264435755,
+  "sigma": 0.27544070864585446,
+  "dormant_week": 64,
+  "main": "outdoor",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C012",
+  "band": 0,
+  "slope": 0.03489315354425181,
+  "rate": 3.7694106898511692,
+  "sigma": 0.2602543061203544,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C013",
+  "band": 1,
+  "slope": -0.000801431442446634,
+  "rate": 2.2450865198689294,
+  "sigma": 0.39885621738309396,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C014",
+  "band": 0,
+  "slope": 0.028368637549180953,
+  "rate": 2.7168464851195337,
+  "sigma": 0.2768000602371475,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C015",
+  "band": 0,
+  "slope": -0.0018104869895788278,
+  "rate": 2.7777305092169597,
+  "sigma": 0.3385189032845727,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C016",
+  "band": 2,
+  "slope": 0.022422932751360633,
+  "rate": 3.1332609905557582,
+  "sigma": 0.3225835746451523,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C017",
+  "band": 0,
+  "slope": 0.005921031853285121,
+  "rate": 2.617053322268862,
+  "sigma": 0.35038729775969896,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C018",
+  "band": 3,
+  "slope": 0.0004723901469179878,
+  "rate": 2.227519658533698,
+  "sigma": 0.3997418126142314,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C019",
+  "band": 0,
+  "slope": 0.022626660824752537,
+  "rate": 3.4842661006242412,
+  "sigma": 0.3306955328223966,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C020",
+  "band": 0,
+  "slope": 0.0009985011664361675,
+  "rate": 3.638977470730084,
+  "sigma": 0.391534743867041,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C021",
+  "band": 1,
+  "slope": 0.026051815966637443,
+  "rate": 1.7472426212158372,
+  "sigma": 0.30568471961095045,
+  "dormant_week": 41,
+  "main": "tech",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C022",
+  "band": 0,
+  "slope": 0.006400470491869489,
+  "rate": 2.766391480112732,
+  "sigma": 0.25972218332572294,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C023",
+  "band": 0,
+  "slope": 0.02365075757535961,
+  "rate": 4.041899654368411,
+  "sigma": 0.2733766744469045,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C024",
+  "band": 0,
+  "slope": 0.017172914183270126,
+  "rate": 2.7665567051077584,
+  "sigma": 0.3474296875236925,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C025",
+  "band": 1,
+  "slope": 0.002749994551215244,
+  "rate": 2.738908225679706,
+  "sigma": 0.3882604510960964,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C026",
+  "band": 3,
+  "slope": 0.020539370099448968,
+  "rate": 2.7164501015705813,
+  "sigma": 0.39240361774676624,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C027",
+  "band": 2,
+  "slope": 0.004450667721137873,
+  "rate": 2.362289898764211,
+  "sigma": 0.24526098015051176,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C028",
+  "band": 1,
+  "slope": -0.031071331835843107,
+  "rate": 2.980129688716557,
+  "sigma": 0.2735347030601267,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C029",
+  "band": 0,
+  "slope": -0.001685838857269746,
+  "rate": 3.117013990350388,
+  "sigma": 0.27190845967045724,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C030",
+  "band": 3,
+  "slope": -0.03059214242619266,
+  "rate": 2.1746807763229246,
+  "sigma": 0.24505048809355243,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C031",
+  "band": 3,
+  "slope": 0.003490698258665552,
+  "rate": 1.3,
+  "sigma": 0.30843393544430625,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C032",
+  "band": 0,
+  "slope": -0.022343443272592866,
+  "rate": 3.704274423307937,
+  "sigma": 0.2921854347286701,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C033",
+  "band": 2,
+  "slope": -0.026796850210491347,
+  "rate": 1.6964826649000644,
+  "sigma": 0.2598029121310694,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C034",
+  "band": 0,
+  "slope": -0.030542067708181738,
+  "rate": 2.857020249004075,
+  "sigma": 0.3307302792631025,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C035",
+  "band": 2,
+  "slope": 0.02977742119626811,
+  "rate": 2.593633322889467,
+  "sigma": 0.27358136302487274,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C036",
+  "band": 0,
+  "slope": 0.0017324932558163923,
+  "rate": 3.0894626121987794,
+  "sigma": 0.3893100226989099,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C037",
+  "band": 0,
+  "slope": -0.026069735239290345,
+  "rate": 3.2424005214019838,
+  "sigma": 0.3585889251007002,
+  "dormant_week": 61,
+  "main": "tech",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C038",
+  "band": 1,
+  "slope": 0.02772834372046485,
+  "rate": 3.426457835338588,
+  "sigma": 0.396169126297227,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C039",
+  "band": 0,
+  "slope": 0.002252624645733091,
+  "rate": 2.5842124971524947,
+  "sigma": 0.34989071871398264,
+  "dormant_week": 41,
+  "main": "cooking",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C040",
+  "band": 3,
+  "slope": 0.006856297222556936,
+  "rate": 2.0833522809199763,
+  "sigma": 0.24511763100475792,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C041",
+  "band": 2,
+  "slope": -0.003933586339022692,
+  "rate": 3.369988220705205,
+  "sigma": 0.32943309453955677,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C042",
+  "band": 1,
+  "slope": 0.0004655256138319311,
+  "rate": 3.0188592754233694,
+  "sigma": 0.30777995599786545,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C043",
+  "band": 2,
+  "slope": 0.01883094678073686,
+  "rate": 3.5360319752790166,
+  "sigma": 0.3910052748512549,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C044",
+  "band": 0,
+  "slope": -0.016825188896543056,
+  "rate": 2.845429679902551,
+  "sigma": 0.3717796621173398,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C045",
+  "band": 4,
+  "slope": -0.0033444001238476066,
+  "rate": 1.8857339348341913,
+  "sigma": 0.39358422364752893,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C046",
+  "band": 2,
+  "slope": -0.034946776649411634,
+  "rate": 2.2745039966200644,
+  "sigma": 0.39707621026417916,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C047",
+  "band": 0,
+  "slope": 0.005755008671303573,
+  "rate": 3.6767226658435703,
+  "sigma": 0.3586194208644139,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C048",
+  "band": 2,
+  "slope": 0.006363758442102974,
+  "rate": 2.3576238218904724,
+  "sigma": 0.34856618022764174,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C049",
+  "band": 3,
+  "slope": 0.0034481403917741094,
+  "rate": 2.775718737889355,
+  "sigma": 0.3942995269222441,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C050",
+  "band": 2,
+  "slope": -0.00011026114120976215,
+  "rate": 4.220133639284385,
+  "sigma": 0.3910147403781926,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C051",
+  "band": 2,
+  "slope": 0.005642345093348342,
+  "rate": 2.299780662399328,
+  "sigma": 0.39965016434894407,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C052",
+  "band": 0,
+  "slope": -0.030251184502456997,
+  "rate": 2.1062376322026735,
+  "sigma": 0.27183061887809107,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C053",
+  "band": 1,
+  "slope": 0.02381824108992285,
+  "rate": 3.2346107795809727,
+  "sigma": 0.29093639153255035,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C054",
+  "band": 0,
+  "slope": -0.0025867479864397527,
+  "rate": 3.0473239815673137,
+  "sigma": 0.36646862715276257,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C055",
+  "band": 2,
+  "slope": 0.005702852691520206,
+  "rate": 2.2342561349494754,
+  "sigma": 0.30838407423897896,
+  "dormant_week": 51,
+  "main": "cooking",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C056",
+  "band": 0,
+  "slope": -0.0032034562688655222,
+  "rate": 3.169371809101521,
+  "sigma": 0.34148459515404084,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C057",
+  "band": 1,
+  "slope": 0.02151162807121609,
+  "rate": 3.1099650286274754,
+  "sigma": 0.3400560637740423,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C058",
+  "band": 0,
+  "slope": -0.02052825583084317,
+  "rate": 3.451859722538318,
+  "sigma": 0.3822373257729092,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C059",
+  "band": 1,
+  "slope": -0.01837905312762411,
+  "rate": 3.157070244408176,
+  "sigma": 0.3709022193739733,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C060",
+  "band": 1,
+  "slope": -0.00490162087743723,
+  "rate": 2.1780665943407143,
+  "sigma": 0.2779339941090011,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C061",
+  "band": 1,
+  "slope": -0.029012380568909972,
+  "rate": 2.8347339039300494,
+  "sigma": 0.2409180304485385,
+  "dormant_week": 43,
+  "main": "tech",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C062",
+  "band": 1,
+  "slope": 0.0036617177533616657,
+  "rate": 3.050061181928196,
+  "sigma": 0.3327684469608891,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C063",
+  "band": 0,
+  "slope": -0.03448846363537844,
+  "rate": 2.975177461648111,
+  "sigma": 0.3861339538837475,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C064",
+  "band": 0,
+  "slope": 0.0058685990023972625,
+  "rate": 2.917081619699629,
+  "sigma": 0.3604704037963104,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C065",
+  "band": 4,
+  "slope": 0.0042784406591606485,
+  "rate": 2.4572098432487577,
+  "sigma": 0.32692625173599654,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C066",
+  "band": 1,
+  "slope": -0.0017416256963338518,
+  "rate": 2.2568907302174237,
+  "sigma": 0.3213683792985741,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C067",
+  "band": 1,
+  "slope": 0.0014454821331850443,
+  "rate": 2.5931555402668836,
+  "sigma": 0.3736571050070373,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C068",
+  "band": 0,
+  "slope": -0.01961620748788932,
+  "rate": 1.4770750730072868,
+  "sigma": 0.38509359215342415,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C069",
+  "band": 3,
+  "slope": -0.002652679012823283,
+  "rate": 1.7615969951568213,
+  "sigma": 0.38850733436381857,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C070",
+  "band": 0,
+  "slope": -0.0017402828032997216,
+  "rate": 3.118269529113102,
+  "sigma": 0.282857372494557,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C071",
+  "band": 0,
+  "slope": 0.0011337388956960456,
+  "rate": 3.2484538160236784,
+  "sigma": 0.3480210729746889,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C072",
+  "band": 1,
+  "slope": -0.002271112763182583,
+  "rate": 1.8845442194508428,
+  "sigma": 0.38097158723000724,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C073",
+  "band": 2,
+  "slope": -0.016446718618833494,
+  "rate": 2.4734843057461346,
+  "sigma": 0.26880910419573584,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C074",
+  "band": 2,
+  "slope": -0.029043537123632245,
+  "rate": 2.6433348991363297,
+  "sigma": 0.30739712839499345,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C075",
+  "band": 0,
+  "slope": 0.004083750648490292,
+  "rate": 2.3958602013192793,
+  "sigma": 0.2505398508729732,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C076",
+  "band": 0,
+  "slope": 0.005788598161951209,
+  "rate": 3.804401685971479,
+  "sigma": 0.3370577850642845,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C077",
+  "band": 2,
+  "slope": 0.02658159475529919,
+  "rate": 3.0942803710057847,
+  "sigma": 0.31125249093247775,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C078",
+  "band": 4,
+  "slope": 0.004147463453470646,
+  "rate": 2.0987193460850047,
+  "sigma": 0.35025544002597014,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C079",
+  "band": 2,
+  "slope": 0.031301033776904894,
+  "rate": 2.132608327200164,
+  "sigma": 0.36212977808151825,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C080",
+  "band": 3,
+  "slope": 0.023163666180096555,
+  "rate": 2.2181752089423696,
+  "sigma": 0.26458516614015937,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C081",
+  "band": 1,
+  "slope": 0.026614256005173295,
+  "rate": 3.0363661645941225,
+  "sigma": 0.30801613842356257,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C082",
+  "band": 1,
+  "slope": -0.0028561672144709143,
+  "rate": 2.1664839821914996,
+  "sigma": 0.34907432478452743,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C083",
+  "band": 3,
+  "slope": 0.02116007331204996,
+  "rate": 3.324510858796013,
+  "sigma": 0.3771190802325,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C084",
+  "band": 2,
+  "slope": 0.019322136007450398,
+  "rate": 3.0723813594456004,
+  "sigma": 0.31051945660617447,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C085",
+  "band": 1,
+  "slope": -0.0013640561088555,
+  "rate": 1.8304627967265366,
+  "sigma": 0.3426532839406782,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C086",
+  "band": 0,
+  "slope": -3.5681051329615986e-05,
+  "rate": 3.707635270023919,
+  "sigma": 0.28857119488653077,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C087",
+  "band": 3,
+  "slope": 0.020375166690130668,
+  "rate": 1.7846821383765372,
+  "sigma": 0.38866517086700636,
+  "dormant_week": 64,
+  "main": "gaming",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C088",
+  "band": 2,
+  "slope": -0.027422856135392297,
+  "rate": 1.4558252999916652,
+  "sigma": 0.2791871095458294,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C089",
+  "band": 1,
+  "slope": 0.03220107579379601,
+  "rate": 3.3820109574910253,
+  "sigma": 0.3596114297768146,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C090",
+  "band": 0,
+  "slope": 0.017358452738013463,
+  "rate": 3.420232398793042,
+  "sigma": 0.3476782794659541,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C091",
+  "band": 0,
+  "slope": -0.0036009192673682276,
+  "rate": 3.3593974437964635,
+  "sigma": 0.25829835061597567,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C092",
+  "band": 1,
+  "slope": -0.004083063009877226,
+  "rate": 2.8494208677698074,
+  "sigma": 0.3971484636199648,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C093",
+  "band": 1,
+  "slope": -0.01681432901363785,
+  "rate": 2.657669210627647,
+  "sigma": 0.3619250172413381,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C094",
+  "band": 2,
+  "slope": 0.019086240342681093,
+  "rate": 2.340493308237615,
+  "sigma": 0.2726654225542845,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C095",
+  "band": 0,
+  "slope": -0.001445648843624578,
+  "rate": 3.254546680270151,
+  "sigma": 0.2505611504187077,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C096",
+  "band": 2,
+  "slope": 0.019620764578788155,
+  "rate": 3.0056573776033075,
+  "sigma": 0.32688789770704796,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C097",
+  "band": 1,
+  "slope": 0.027197778904626255,
+  "rate": 3.157767408638695,
+  "sigma": 0.3319728101854496,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C098",
+  "band": 1,
+  "slope": 0.034575715359118825,
+  "rate": 3.1946790349624714,
+  "sigma": 0.28424037017349674,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C099",
+  "band": 1,
+  "slope": 0.03293682636558899,
+  "rate": 2.1136983062684593,
+  "sigma": 0.3842467806710429,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C100",
+  "band": 0,
+  "slope": 0.025486023515760174,
+  "rate": 2.7939419744276663,
+  "sigma": 0.3801607684722039,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C101",
+  "band": 0,
+  "slope": -0.025633296242042355,
+  "rate": 2.6756308983781247,
+  "sigma": 0.30891406466593796,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C102",
+  "band": 2,
+  "slope": -0.003645806120883444,
+  "rate": 2.5273767782070995,
+  "sigma": 0.35707670295448124,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C103",
+  "band": 0,
+  "slope": -0.03417636474254364,
+  "rate": 2.6768403030482006,
+  "sigma": 0.30553768632060047,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C104",
+  "band": 1,
+  "slope": 0.034185563671495514,
+  "rate": 2.1682094412158315,
+  "sigma": 0.35531254844691074,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C105",
+  "band": 2,
+  "slope": 0.018728737759023357,
+  "rate": 2.4797785061813657,
+  "sigma": 0.38700729866905015,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C106",
+  "band": 0,
+  "slope": -0.003892797203750722,
+  "rate": 2.6033541197530154,
+  "sigma": 0.26430878837645144,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C107",
+  "band": 0,
+  "slope": 0.029777352876072565,
+  "rate": 2.7626694958520894,
+  "sigma": 0.33370620695265363,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C108",
+  "band": 1,
+  "slope": 0.0324652615212207,
+  "rate": 2.0940474419167865,
+  "sigma": 0.349141111595667,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C109",
+  "band": 2,
+  "slope": -0.004612657374368039,
+  "rate": 2.3902221731163857,
+  "sigma": 0.3433652397303982,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C110",
+  "band": 0,
+  "slope": -0.004606822761322272,
+  "rate": 3.797314062943496,
+  "sigma": 0.3896552893849249,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C111",
+  "band": 2,
+  "slope": 0.01809587919364905,
+  "rate": 2.6891959008817894,
+  "sigma": 0.3667593032307124,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C112",
+  "band": 0,
+  "slope": -0.01619735894620254,
+  "rate": 1.974065691464145,
+  "sigma": 0.38054104148429646,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C113",
+  "band": 0,
+  "slope": 0.0006425237682168268,
+  "rate": 3.278937440170169,
+  "sigma": 0.3765039375169583,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C114",
+  "band": 0,
+  "slope": -0.0032625484668693688,
+  "rate": 2.724739902678037,
+  "sigma": 0.2623511537735208,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C115",
+  "band": 1,
+  "slope": -0.0019314455931898657,
+  "rate": 2.085021797361234,
+  "sigma": 0.348354485113496,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C116",
+  "band": 1,
+  "slope": 0.021607090287079214,
+  "rate": 1.7784286277721466,
+  "sigma": 0.26663851857013793,
+  "dormant_week": 41,
+  "main": "outdoor",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C117",
+  "band": 0,
+  "slope": 0.005269812168363755,
+  "rate": 2.4892553865973417,
+  "sigma": 0.3572839109478532,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C118",
+  "band": 2,
+  "slope": 0.03422358519493368,
+  "rate": 2.0256981362419446,
+  "sigma": 0.2975898729673141,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C119",
+  "band": 1,
+  "slope": 0.018826859610450147,
+  "rate": 2.072479896930356,
+  "sigma": 0.2635837154692811,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C120",
+  "band": 0,
+  "slope": 0.0031082741034904335,
+  "rate": 2.627154901405333,
+  "sigma": 0.3191867352313854,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C121",
+  "band": 2,
+  "slope": -0.0014827609614837122,
+  "rate": 3.40242035567019,
+  "sigma": 0.3734840440916366,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C122",
+  "band": 0,
+  "slope": 0.017222805614393044,
+  "rate": 2.7286318651671646,
+  "sigma": 0.32468805918612853,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C123",
+  "band": 0,
+  "slope": -0.015028375586736906,
+  "rate": 2.710084111543373,
+  "sigma": 0.34361119125149986,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C124",
+  "band": 1,
+  "slope": 0.019086088077111544,
+  "rate": 2.965663994684601,
+  "sigma": 0.24382389715191205,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C125",
+  "band": 0,
+  "slope": -0.0010414433436349707,
+  "rate": 4.380366092176518,
+  "sigma": 0.25171049596592665,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C126",
+  "band": 0,
+  "slope": -0.025625649688719145,
+  "rate": 1.8713058101694835,
+  "sigma": 0.3286999988966298,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C127",
+  "band": 2,
+  "slope": -0.018143700766622653,
+  "rate": 2.084902406497184,
+  "sigma": 0.3574236724415156,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C128",
+  "band": 3,
+  "slope": 0.0004476790063360275,
+  "rate": 3.5609351517742134,
+  "sigma": 0.3517263816664297,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C129",
+  "band": 2,
+  "slope": 0.029326127366879437,
+  "rate": 2.5361264533646795,
+  "sigma": 0.24003034456291908,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C130",
+  "band": 0,
+  "slope": 0.0033043349644179395,
+  "rate": 2.9922229195112364,
+  "sigma": 0.32181932428411275,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C131",
+  "band": 0,
+  "slope": -0.0231350123238028,
+  "rate": 2.4610042308351607,
+  "sigma": 0.29605768737892224,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C132",
+  "band": 0,
+  "slope": 0.02482505813562328,
+  "rate": 2.6143419708321436,
+  "sigma": 0.3275722187688411,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C133",
+  "band": 0,
+  "slope": 0.001204787342361592,
+  "rate": 3.074600764179594,
+  "sigma": 0.2612095853058892,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C134",
+  "band": 1,
+  "slope": -0.02540231236723997,
+  "rate": 3.369645364790662,
+  "sigma": 0.3306750812468252,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C135",
+  "band": 3,
+  "slope": 0.00524014569921511,
+  "rate": 1.523397919493696,
+  "sigma": 0.25912169037811117,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C136",
+  "band": 0,
+  "slope": -0.029503528620580498,
+  "rate": 2.606564817649593,
+  "sigma": 0.2810303533757695,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C137",
+  "band": 4,
+  "slope": 0.0033595636180166312,
+  "rate": 1.6671746449592735,
+  "sigma": 0.3742071612491713,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C138",
+  "band": 0,
+  "slope": -0.023268741690748274,
+  "rate": 2.3913300585997086,
+  "sigma": 0.3830061700599686,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C139",
+  "band": 4,
+  "slope": 0.0060466985490241825,
+  "rate": 1.8542115830792196,
+  "sigma": 0.3129215971491543,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C140",
+  "band": 2,
+  "slope": -0.017740414687812976,
+  "rate": 3.165140980121109,
+  "sigma": 0.288986570146966,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C141",
+  "band": 0,
+  "slope": 0.031875003537695915,
+  "rate": 2.3562657112028607,
+  "sigma": 0.37440456702576325,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C142",
+  "band": 1,
+  "slope": -0.004885433875591349,
+  "rate": 2.288676704511797,
+  "sigma": 0.3990490300478944,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C143",
+  "band": 1,
+  "slope": 0.004592394519945752,
+  "rate": 1.9800965968306512,
+  "sigma": 0.28889806667718604,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C144",
+  "band": 1,
+  "slope": -0.03135132836470494,
+  "rate": 2.3036198788137434,
+  "sigma": 0.35533867381929696,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C145",
+  "band": 0,
+  "slope": -0.020456409683011174,
+  "rate": 3.2706256215045593,
+  "sigma": 0.26431135222510854,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C146",
+  "band": 0,
+  "slope": 0.02370219965637633,
+  "rate": 3.3484125131626463,
+  "sigma": 0.2470256511968464,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C147",
+  "band": 0,
+  "slope": -0.022929145325128013,
+  "rate": 2.78629581232056,
+  "sigma": 0.33725560008569955,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C148",
+  "band": 1,
+  "slope": 0.004390051959750368,
+  "rate": 2.75143127276474,
+  "sigma": 0.25385538360592375,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C149",
+  "band": 2,
+  "slope": -0.017362603245867424,
+  "rate": 2.708681336850616,
+  "sigma": 0.25014328759534876,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C150",
+  "band": 2,
+  "slope": -0.015631589398295075,
+  "rate": 2.6962186731377806,
+  "sigma": 0.3100951948512685,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C151",
+  "band": 0,
+  "slope": 0.03086877763350524,
+  "rate": 2.1581086719217684,
+  "sigma": 0.32838706418271046,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C152",
+  "band": 2,
+  "slope": -0.020110518179957182,
+  "rate": 1.4105662369206617,
+  "sigma": 0.30521854021846645,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C153",
+  "band": 0,
+  "slope": -0.00017687397982709893,
+  "rate": 2.2933864876681103,
+  "sigma": 0.24061167152913865,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C154",
+  "band": 2,
+  "slope": 0.017947431513973308,
+  "rate": 2.5744035816407993,
+  "sigma": 0.39669807281431824,
+  "dormant_week": 52,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C155",
+  "band": 1,
+  "slope": -0.0010892856933983376,
+  "rate": 3.0128554487174894,
+  "sigma": 0.34202107601473913,
+  "dormant_week": 58,
+  "main": "outdoor",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C156",
+  "band": 2,
+  "slope": 0.03478287342477143,
+  "rate": 1.8535520598183237,
+  "sigma": 0.3951000695299801,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C157",
+  "band": 0,
+  "slope": 0.015322055560810281,
+  "rate": 2.87072602016982,
+  "sigma": 0.31237217379743776,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C158",
+  "band": 1,
+  "slope": 0.002490230647927887,
+  "rate": 3.902707153104709,
+  "sigma": 0.31515453853115016,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C159",
+  "band": 0,
+  "slope": -0.026248775266710142,
+  "rate": 2.8133534209043893,
+  "sigma": 0.31126572142341613,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C160",
+  "band": 0,
+  "slope": -0.028455901091619138,
+  "rate": 3.682651386629532,
+  "sigma": 0.38232355171415355,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C161",
+  "band": 1,
+  "slope": 0.034328212099795835,
+  "rate": 1.7227595679904302,
+  "sigma": 0.3869503911384181,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C162",
+  "band": 0,
+  "slope": -0.004654648209300198,
+  "rate": 2.9642433919850446,
+  "sigma": 0.35442916425323073,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C163",
+  "band": 1,
+  "slope": -0.0008043234153890999,
+  "rate": 1.9670964374346078,
+  "sigma": 0.27819816542328263,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C164",
+  "band": 2,
+  "slope": -0.015546767959391151,
+  "rate": 2.7458015500707034,
+  "sigma": 0.28985929197681554,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C165",
+  "band": 2,
+  "slope": 0.002039180557542615,
+  "rate": 2.055021942242126,
+  "sigma": 0.3987153247297581,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C166",
+  "band": 4,
+  "slope": 0.017471613873094097,
+  "rate": 1.3,
+  "sigma": 0.36352456987953996,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C167",
+  "band": 4,
+  "slope": 0.003956721866298464,
+  "rate": 2.2441352421233294,
+  "sigma": 0.30985418372843077,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C168",
+  "band": 2,
+  "slope": -0.034148856465017446,
+  "rate": 2.3214452528718588,
+  "sigma": 0.32173099635331365,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C169",
+  "band": 0,
+  "slope": -0.020246501529698757,
+  "rate": 1.9681068849837937,
+  "sigma": 0.33880080537298035,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C170",
+  "band": 1,
+  "slope": -0.015005750455730018,
+  "rate": 3.112036935501657,
+  "sigma": 0.2906406511248409,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C171",
+  "band": 0,
+  "slope": -0.015498054807746891,
+  "rate": 3.5172107405164015,
+  "sigma": 0.39586185539199575,
+  "dormant_week": 44,
+  "main": "routines",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C172",
+  "band": 1,
+  "slope": 0.00019666988103380668,
+  "rate": 2.594590314515035,
+  "sigma": 0.33796761242319656,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C173",
+  "band": 0,
+  "slope": -0.01637383358706175,
+  "rate": 2.866426187198183,
+  "sigma": 0.24090953197072046,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C174",
+  "band": 1,
+  "slope": 0.006706947944248853,
+  "rate": 2.5247936359701084,
+  "sigma": 0.2471688485352096,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C175",
+  "band": 2,
+  "slope": 0.0007685088762202901,
+  "rate": 2.4626052443416686,
+  "sigma": 0.2578328204168998,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C176",
+  "band": 1,
+  "slope": 0.03291098396844629,
+  "rate": 3.1188882403843023,
+  "sigma": 0.3411706070490039,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C177",
+  "band": 0,
+  "slope": 0.025755748958129494,
+  "rate": 3.0207779406641326,
+  "sigma": 0.2939420898780953,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C178",
+  "band": 1,
+  "slope": 0.018911895199176052,
+  "rate": 3.235621097826681,
+  "sigma": 0.3644327558935159,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C179",
+  "band": 2,
+  "slope": -0.031214899980913306,
+  "rate": 1.7374970737679973,
+  "sigma": 0.3979886297825281,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C180",
+  "band": 3,
+  "slope": 0.016420410909488727,
+  "rate": 1.9056709166069812,
+  "sigma": 0.28736375535670355,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C181",
+  "band": 2,
+  "slope": -0.004302216963737079,
+  "rate": 2.9998759155887273,
+  "sigma": 0.3420257880243843,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C182",
+  "band": 0,
+  "slope": 0.0031795629828500786,
+  "rate": 2.274550918161579,
+  "sigma": 0.27349803526601274,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C183",
+  "band": 3,
+  "slope": 0.0008543950615745519,
+  "rate": 3.378311284120116,
+  "sigma": 0.30684155075861064,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C184",
+  "band": 0,
+  "slope": 0.015262675128847452,
+  "rate": 2.9287379580800037,
+  "sigma": 0.2693971548781942,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C185",
+  "band": 2,
+  "slope": -0.018782486776554017,
+  "rate": 2.2909396514211164,
+  "sigma": 0.35255121941948175,
+  "dormant_week": 46,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C186",
+  "band": 2,
+  "slope": -0.019665492949058824,
+  "rate": 2.4605022132810297,
+  "sigma": 0.26739312466509546,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C187",
+  "band": 0,
+  "slope": -0.0024853156478064297,
+  "rate": 1.6787979602067262,
+  "sigma": 0.39830581294157114,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C188",
+  "band": 1,
+  "slope": 0.006690315358795984,
+  "rate": 2.739669561102166,
+  "sigma": 0.3583487303503204,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C189",
+  "band": 0,
+  "slope": 0.015517372159484729,
+  "rate": 2.7492955903233267,
+  "sigma": 0.24783801983413029,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C190",
+  "band": 1,
+  "slope": -0.0040446189210786255,
+  "rate": 2.1904932174011646,
+  "sigma": 0.25673021148749353,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C191",
+  "band": 1,
+  "slope": 0.005802110548473465,
+  "rate": 2.4516182984600823,
+  "sigma": 0.3769807474704062,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C192",
+  "band": 0,
+  "slope": -0.025550022992678723,
+  "rate": 2.5533595472543493,
+  "sigma": 0.3041132284574459,
+  "dormant_week": 55,
+  "main": "gaming",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C193",
+  "band": 1,
+  "slope": 0.031083614570599778,
+  "rate": 1.5878026689141256,
+  "sigma": 0.29720919760776077,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C194",
+  "band": 2,
+  "slope": 0.03247668209477142,
+  "rate": 3.0726363484839387,
+  "sigma": 0.24379664475368215,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C195",
+  "band": 0,
+  "slope": -0.03380327335958494,
+  "rate": 3.5085378299963916,
+  "sigma": 0.3160531482979059,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C196",
+  "band": 0,
+  "slope": -0.0009157768704650361,
+  "rate": 2.4896054256981155,
+  "sigma": 0.36543096363881034,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C197",
+  "band": 1,
+  "slope": -0.03452885177531745,
+  "rate": 3.008974408202063,
+  "sigma": 0.3438320892520329,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C198",
+  "band": 1,
+  "slope": 0.026834606121491425,
+  "rate": 2.469958073303128,
+  "sigma": 0.3984932777379898,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C199",
+  "band": 0,
+  "slope": -0.0021189617966364824,
+  "rate": 1.7282853885098786,
+  "sigma": 0.34199002008996154,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C200",
+  "band": 1,
+  "slope": -0.027010985251708107,
+  "rate": 1.7933640305673078,
+  "sigma": 0.30074699154445195,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C201",
+  "band": 0,
+  "slope": 0.020128289023972876,
+  "rate": 2.8550759058739534,
+  "sigma": 0.2604232990783809,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C202",
+  "band": 1,
+  "slope": -0.024351369109059134,
+  "rate": 3.3010525905350927,
+  "sigma": 0.27551012797723295,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C203",
+  "band": 0,
+  "slope": -0.03026197446138193,
+  "rate": 3.8151805839610335,
+  "sigma": 0.378094659023673,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C204",
+  "band": 1,
+  "slope": 0.024237506543639428,
+  "rate": 2.383892790809776,
+  "sigma": 0.2544345953436451,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C205",
+  "band": 0,
+  "slope": 0.018134926284246237,
+  "rate": 2.8755401560911396,
+  "sigma": 0.28832768107360013,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C206",
+  "band": 0,
+  "slope": 0.015020866341417194,
+  "rate": 3.0293724577958003,
+  "sigma": 0.3367241025542488,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C207",
+  "band": 0,
+  "slope": -0.026642982626537883,
+  "rate": 3.0169391813231146,
+  "sigma": 0.25600685892147157,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C208",
+  "band": 1,
+  "slope": -0.0227619080292255,
+  "rate": 3.215953887671628,
+  "sigma": 0.3217706728730365,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C209",
+  "band": 0,
+  "slope": 0.0235208916662968,
+  "rate": 3.849906488425424,
+  "sigma": 0.2617245185613574,
+  "dormant_week": 59,
+  "main": "skincare",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C210",
+  "band": 0,
+  "slope": -0.01957525455194897,
+  "rate": 2.314200735810189,
+  "sigma": 0.38139051764792375,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C211",
+  "band": 1,
+  "slope": -0.0006396258371264294,
+  "rate": 2.5529685849857784,
+  "sigma": 0.313200806896072,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C212",
+  "band": 1,
+  "slope": 0.022513122599430235,
+  "rate": 2.6275754067155517,
+  "sigma": 0.3570341102842699,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C213",
+  "band": 0,
+  "slope": -0.030200967715222755,
+  "rate": 3.811318030791461,
+  "sigma": 0.27218157345274097,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C214",
+  "band": 0,
+  "slope": 0.026615757377956115,
+  "rate": 3.449216535680618,
+  "sigma": 0.3522956036417451,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C215",
+  "band": 2,
+  "slope": -0.030113957508488675,
+  "rate": 2.301460164951216,
+  "sigma": 0.38972868691536533,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C216",
+  "band": 1,
+  "slope": 0.0016897825162938826,
+  "rate": 2.1307027210168195,
+  "sigma": 0.3719753505902481,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C217",
+  "band": 1,
+  "slope": -0.01864230977755841,
+  "rate": 2.4325899488148544,
+  "sigma": 0.34802039156907416,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C218",
+  "band": 0,
+  "slope": 0.0068916368602488275,
+  "rate": 3.665714922792634,
+  "sigma": 0.3975483438322034,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C219",
+  "band": 1,
+  "slope": 0.0032792223690409376,
+  "rate": 1.6872074656073717,
+  "sigma": 0.3113946467074524,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C220",
+  "band": 0,
+  "slope": 0.027033700200001835,
+  "rate": 2.1588589403096994,
+  "sigma": 0.3355871645822903,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C221",
+  "band": 4,
+  "slope": 0.019100561592125996,
+  "rate": 2.9288476190104498,
+  "sigma": 0.35979066092390904,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C222",
+  "band": 0,
+  "slope": 0.02753429438632846,
+  "rate": 2.308052724748606,
+  "sigma": 0.3218650441608036,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C223",
+  "band": 0,
+  "slope": 0.0018676307294979372,
+  "rate": 1.9262537148131087,
+  "sigma": 0.2723093687785989,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C224",
+  "band": 2,
+  "slope": -0.02179394010851224,
+  "rate": 2.7286012513862743,
+  "sigma": 0.3263283457308345,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C225",
+  "band": 1,
+  "slope": -0.01875333878220742,
+  "rate": 3.3343003628079,
+  "sigma": 0.366138065757671,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C226",
+  "band": 1,
+  "slope": 0.028417099505731437,
+  "rate": 1.819519730215918,
+  "sigma": 0.2508874109373333,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C227",
+  "band": 1,
+  "slope": 0.021841703759353126,
+  "rate": 2.664390734073005,
+  "sigma": 0.3426205886703652,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C228",
+  "band": 0,
+  "slope": -0.01927355646269153,
+  "rate": 2.7238792159159777,
+  "sigma": 0.27942434741210126,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C229",
+  "band": 0,
+  "slope": 0.004934055015893865,
+  "rate": 3.2547606942737457,
+  "sigma": 0.3804673266844295,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C230",
+  "band": 1,
+  "slope": 0.016807481787689097,
+  "rate": 2.396477818045492,
+  "sigma": 0.34692379813427815,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C231",
+  "band": 2,
+  "slope": -0.015400265169194429,
+  "rate": 2.338224231588865,
+  "sigma": 0.3398176704591736,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C232",
+  "band": 2,
+  "slope": -0.025810022659205668,
+  "rate": 3.0001642126821255,
+  "sigma": 0.32845963471940703,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C233",
+  "band": 2,
+  "slope": -0.032914546455347866,
+  "rate": 2.5393481963248865,
+  "sigma": 0.3734454305723216,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C234",
+  "band": 0,
+  "slope": -0.002436530289540575,
+  "rate": 2.17702499784294,
+  "sigma": 0.2721417792155637,
+  "dormant_week": 60,
+  "main": "skincare",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C235",
+  "band": 3,
+  "slope": -0.003127661723839643,
+  "rate": 2.395519499164164,
+  "sigma": 0.39580185904684173,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C236",
+  "band": 1,
+  "slope": -0.0007992015805818788,
+  "rate": 2.3925362815658175,
+  "sigma": 0.321986909621698,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C237",
+  "band": 1,
+  "slope": 0.0050823134021839465,
+  "rate": 2.3961868802480226,
+  "sigma": 0.2883394715775299,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C238",
+  "band": 0,
+  "slope": 0.024406792622753366,
+  "rate": 3.4605912056754295,
+  "sigma": 0.27875702788261436,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C239",
+  "band": 0,
+  "slope": -0.0017058090800740771,
+  "rate": 3.1611905113144685,
+  "sigma": 0.2961584246516339,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C240",
+  "band": 2,
+  "slope": -0.030161646688778534,
+  "rate": 2.037511275022167,
+  "sigma": 0.24351098652390396,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C241",
+  "band": 4,
+  "slope": 0.0013402451608568473,
+  "rate": 2.173216171060569,
+  "sigma": 0.3151715141732136,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C242",
+  "band": 1,
+  "slope": 0.02242495067843975,
+  "rate": 2.5055438944326602,
+  "sigma": 0.3239841188270499,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C243",
+  "band": 2,
+  "slope": -0.03415395352662373,
+  "rate": 2.960408471570515,
+  "sigma": 0.3215250552271886,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C244",
+  "band": 1,
+  "slope": 0.005963341800826623,
+  "rate": 3.2373065045721665,
+  "sigma": 0.38931358659622833,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C245",
+  "band": 0,
+  "slope": 0.0218266367232632,
+  "rate": 3.803976112270942,
+  "sigma": 0.36344521877735625,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C246",
+  "band": 1,
+  "slope": -0.0030213994878188766,
+  "rate": 1.9549987232135129,
+  "sigma": 0.3511285695638869,
+  "dormant_week": 50,
+  "main": "outdoor",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C247",
+  "band": 2,
+  "slope": 0.0006427446827291837,
+  "rate": 2.126108027563138,
+  "sigma": 0.2477707788203831,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C248",
+  "band": 1,
+  "slope": 0.00459930192139055,
+  "rate": 2.374658737017468,
+  "sigma": 0.26578281782398394,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C249",
+  "band": 0,
+  "slope": 0.0018808141772276845,
+  "rate": 3.997473912461967,
+  "sigma": 0.2636466956021277,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C250",
+  "band": 0,
+  "slope": 0.017202558802488853,
+  "rate": 2.4147330670211695,
+  "sigma": 0.33295378312333096,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C251",
+  "band": 0,
+  "slope": 0.028170422598974246,
+  "rate": 3.4799070254506077,
+  "sigma": 0.3392483157388952,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C252",
+  "band": 0,
+  "slope": 0.01641873718888023,
+  "rate": 2.875218507923697,
+  "sigma": 0.29470307226043685,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C253",
+  "band": 1,
+  "slope": -0.002246855648284496,
+  "rate": 2.237704404386387,
+  "sigma": 0.312293855486381,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C254",
+  "band": 0,
+  "slope": -0.018358624049705074,
+  "rate": 2.51987184593041,
+  "sigma": 0.34453915259454504,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C255",
+  "band": 0,
+  "slope": 0.003911910834380331,
+  "rate": 2.8939130767389107,
+  "sigma": 0.3405700361539407,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C256",
+  "band": 0,
+  "slope": 0.020521367565082306,
+  "rate": 3.182491646730955,
+  "sigma": 0.33272869689723134,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C257",
+  "band": 1,
+  "slope": -0.017397358557271318,
+  "rate": 2.927939407154302,
+  "sigma": 0.2607925081036783,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C258",
+  "band": 1,
+  "slope": -0.015298276453758248,
+  "rate": 2.232636303395191,
+  "sigma": 0.24117351535338336,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C259",
+  "band": 0,
+  "slope": 0.03196097132361503,
+  "rate": 3.127506909200433,
+  "sigma": 0.3624868197237644,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C260",
+  "band": 1,
+  "slope": 0.0006151382259063113,
+  "rate": 2.3168137749137596,
+  "sigma": 0.3320707291749878,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C261",
+  "band": 3,
+  "slope": 0.001778388581383932,
+  "rate": 2.3876193727920234,
+  "sigma": 0.3497436355818091,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C262",
+  "band": 2,
+  "slope": 0.004831372706420352,
+  "rate": 3.212358601353939,
+  "sigma": 0.3770260408377567,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C263",
+  "band": 1,
+  "slope": -0.018919365469360495,
+  "rate": 3.179330923741427,
+  "sigma": 0.29566030042048214,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C264",
+  "band": 0,
+  "slope": 0.017524292609723154,
+  "rate": 2.5086521677709053,
+  "sigma": 0.335909204568138,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C265",
+  "band": 1,
+  "slope": -0.001556320088468874,
+  "rate": 3.371540373573721,
+  "sigma": 0.24040289861634773,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C266",
+  "band": 0,
+  "slope": 0.021613180811565547,
+  "rate": 2.1753851952653136,
+  "sigma": 0.35350457180749395,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C267",
+  "band": 0,
+  "slope": 0.019172371122822593,
+  "rate": 2.003978457495885,
+  "sigma": 0.2495053116075123,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C268",
+  "band": 0,
+  "slope": -0.024156822097412607,
+  "rate": 2.806903709985683,
+  "sigma": 0.28729710567983013,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C269",
+  "band": 3,
+  "slope": 0.0026241222744064875,
+  "rate": 2.7571718370447,
+  "sigma": 0.3006224460844894,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C270",
+  "band": 0,
+  "slope": 0.005798343575155796,
+  "rate": 3.541350470496819,
+  "sigma": 0.39058887289902167,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C271",
+  "band": 0,
+  "slope": 0.005738557265030641,
+  "rate": 2.4530376314141282,
+  "sigma": 0.35173529577319657,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C272",
+  "band": 3,
+  "slope": 0.0023009959909107425,
+  "rate": 1.8771305678460892,
+  "sigma": 0.3361387118996892,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C273",
+  "band": 0,
+  "slope": 0.022197758422271563,
+  "rate": 4.415071568933472,
+  "sigma": 0.3705884347828746,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C274",
+  "band": 4,
+  "slope": 0.02195888874207117,
+  "rate": 1.3,
+  "sigma": 0.31224544602175064,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C275",
+  "band": 3,
+  "slope": 0.024230997661769848,
+  "rate": 2.4900533816716885,
+  "sigma": 0.34165919699319103,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C276",
+  "band": 0,
+  "slope": -0.0252084589529529,
+  "rate": 1.863336704965352,
+  "sigma": 0.2451804707990377,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C277",
+  "band": 3,
+  "slope": -0.004373310795633066,
+  "rate": 2.3602736669614903,
+  "sigma": 0.24226818461098656,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C278",
+  "band": 4,
+  "slope": -0.0017413557888775843,
+  "rate": 1.989891359908625,
+  "sigma": 0.3368456466797474,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C279",
+  "band": 1,
+  "slope": -0.015438536081721053,
+  "rate": 2.725908846800879,
+  "sigma": 0.26907876615758586,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C280",
+  "band": 3,
+  "slope": -0.004729411011231671,
+  "rate": 1.9233335573437165,
+  "sigma": 0.32564291392105393,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C281",
+  "band": 1,
+  "slope": -0.028176001588442662,
+  "rate": 3.8403317144609312,
+  "sigma": 0.3927346222067559,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C282",
+  "band": 0,
+  "slope": -0.02080484407510693,
+  "rate": 3.2255852216930254,
+  "sigma": 0.38442725116256193,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C283",
+  "band": 1,
+  "slope": 0.03408853037090793,
+  "rate": 3.1208243925264574,
+  "sigma": 0.2576558186410464,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C284",
+  "band": 3,
+  "slope": -0.031417913835567954,
+  "rate": 2.2243872019109725,
+  "sigma": 0.32394333138519926,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C285",
+  "band": 3,
+  "slope": -0.030500468491297283,
+  "rate": 2.1216781761734023,
+  "sigma": 0.3226738706605213,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C286",
+  "band": 1,
+  "slope": 0.022039846643446187,
+  "rate": 3.49396195090162,
+  "sigma": 0.39806337338649755,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C287",
+  "band": 1,
+  "slope": 0.03039034651478395,
+  "rate": 2.9390009113844995,
+  "sigma": 0.31673740123189564,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C288",
+  "band": 2,
+  "slope": 0.029481836509058543,
+  "rate": 3.022707305505131,
+  "sigma": 0.2727015672049997,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C289",
+  "band": 0,
+  "slope": 0.0013652277715702835,
+  "rate": 3.170307030262298,
+  "sigma": 0.38827757465108365,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C290",
+  "band": 2,
+  "slope": 0.0039898950198155965,
+  "rate": 3.9382623791611975,
+  "sigma": 0.2947836140064226,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C291",
+  "band": 0,
+  "slope": 0.030535831880193195,
+  "rate": 2.537947070503298,
+  "sigma": 0.3528630862821241,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C292",
+  "band": 0,
+  "slope": 0.016099214542479486,
+  "rate": 1.9574497709022163,
+  "sigma": 0.2953935126637613,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C293",
+  "band": 1,
+  "slope": 0.019848440122028476,
+  "rate": 2.1701769980767045,
+  "sigma": 0.2920088763939911,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C294",
+  "band": 1,
+  "slope": -0.028584929824155596,
+  "rate": 1.9446429225066892,
+  "sigma": 0.36563073981655664,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C295",
+  "band": 1,
+  "slope": -0.003753500328846652,
+  "rate": 2.8626735577765543,
+  "sigma": 0.33879905826986306,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C296",
+  "band": 0,
+  "slope": 0.0029951808961105495,
+  "rate": 2.4479161515762735,
+  "sigma": 0.2985978893905574,
+  "dormant_week": null,
+  "main": "cooking",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C297",
+  "band": 1,
+  "slope": 0.019695864530124972,
+  "rate": 2.0960757877970435,
+  "sigma": 0.396143857736475,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C298",
+  "band": 0,
+  "slope": -0.0026966282643523685,
+  "rate": 2.4414749199855597,
+  "sigma": 0.26728691858455694,
+  "dormant_week": null,
+  "main": "outdoor",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C299",
+  "band": 2,
+  "slope": -0.033094254314926276,
+  "rate": 2.4033599642101673,
+  "sigma": 0.3751449870815388,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C300",
+  "band": 0,
+  "slope": 0.004971899640944947,
+  "rate": 3.581942664481315,
+  "sigma": 0.3673754177785696,
+  "dormant_week": null,
+  "main": "fitness",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C301",
+  "band": 1,
+  "slope": 0.02110774889293468,
+  "rate": 1.9222365647058761,
+  "sigma": 0.36967958819272384,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "skincare"
+ },
+ {
+  "creator_id": "C302",
+  "band": 0,
+  "slope": -0.004253464822267554,
+  "rate": 3.2958606185295705,
+  "sigma": 0.28915423953849445,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C303",
+  "band": 2,
+  "slope": 0.02946859364050685,
+  "rate": 2.211486076191244,
+  "sigma": 0.3708036126614934,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C304",
+  "band": 0,
+  "slope": 0.032463142969346465,
+  "rate": 2.6750124594028324,
+  "sigma": 0.3455949798801087,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C305",
+  "band": 0,
+  "slope": 0.0005731863676780987,
+  "rate": 2.0918809426090705,
+  "sigma": 0.3053641944425561,
+  "dormant_week": null,
+  "main": "gaming",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C306",
+  "band": 1,
+  "slope": 0.0063883330437645375,
+  "rate": 2.866542049545481,
+  "sigma": 0.3653650796315389,
+  "dormant_week": 66,
+  "main": "tech",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C307",
+  "band": 2,
+  "slope": -0.019442511369560947,
+  "rate": 2.173373819809628,
+  "sigma": 0.25322579831213754,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "beauty"
+ },
+ {
+  "creator_id": "C308",
+  "band": 3,
+  "slope": 0.002428206457804034,
+  "rate": 2.9030355647609705,
+  "sigma": 0.3278954417024242,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C309",
+  "band": 0,
+  "slope": 0.01696111638820188,
+  "rate": 3.047243202386705,
+  "sigma": 0.2519160056327656,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C310",
+  "band": 0,
+  "slope": -0.03253335807600388,
+  "rate": 2.698909990882257,
+  "sigma": 0.3329984957523327,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C311",
+  "band": 0,
+  "slope": -0.0008599489478103911,
+  "rate": 3.1374927346632764,
+  "sigma": 0.29525588963602706,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C312",
+  "band": 2,
+  "slope": -0.021755699915091815,
+  "rate": 2.0716083798191063,
+  "sigma": 0.25318599355074173,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "fitness"
+ },
+ {
+  "creator_id": "C313",
+  "band": 1,
+  "slope": 0.003254812361655926,
+  "rate": 1.967430573304137,
+  "sigma": 0.26691497625863914,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "cooking"
+ },
+ {
+  "creator_id": "C314",
+  "band": 3,
+  "slope": -0.023935331311933778,
+  "rate": 1.3,
+  "sigma": 0.25968587252252223,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C315",
+  "band": 2,
+  "slope": 0.0029511883764418963,
+  "rate": 2.8938577590645336,
+  "sigma": 0.3576256083176547,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "routines"
+ },
+ {
+  "creator_id": "C316",
+  "band": 3,
+  "slope": -0.0009880028367414478,
+  "rate": 1.7436280501031263,
+  "sigma": 0.275211040113292,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "gaming"
+ },
+ {
+  "creator_id": "C317",
+  "band": 0,
+  "slope": 0.034899595947960674,
+  "rate": 3.2881814947272376,
+  "sigma": 0.26282201885651757,
+  "dormant_week": null,
+  "main": "skincare",
+  "secondary": "tech"
+ },
+ {
+  "creator_id": "C318",
+  "band": 0,
+  "slope": 0.0024988041877227352,
+  "rate": 3.5234597014508475,
+  "sigma": 0.37514358310531964,
+  "dormant_week": null,
+  "main": "beauty",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C319",
+  "band": 3,
+  "slope": -0.002735170152463859,
+  "rate": 2.986553057073153,
+  "sigma": 0.33062972687143344,
+  "dormant_week": null,
+  "main": "routines",
+  "secondary": "outdoor"
+ },
+ {
+  "creator_id": "C320",
+  "band": 2,
+  "slope": 0.0032528621870189347,
+  "rate": 1.7378201671253253,
+  "sigma": 0.27923608905045516,
+  "dormant_week": null,
+  "main": "tech",
+  "secondary": "beauty"
+ }
+]

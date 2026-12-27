@@ -1,0 +1,2 @@
+# Spend It Right needs only numpy. Everything else (trees, naive Bayes, server) is standard library.
+numpy>=1.26
