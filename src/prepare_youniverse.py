@@ -569,6 +569,12 @@ def main(channel_file, video_file, checkpoint_dir=None):
         "source_doi": "10.5281/zenodo.4650046",
         "source_record_url": "https://zenodo.org/records/4650046",
         "license": "CC BY 4.0",
+        "language": "English-only source archive",
+        "dataset_vintage": "Published in 2021; video snapshots were crawled in 2019.",
+        "youtube_authorization": (
+            "No authorization from YouTube itself was obtained or documented for this project; "
+            "CC BY 4.0 is the dataset publisher's license."
+        ),
         "attribution": "Manoel Horta Ribeiro and Robert West, YouNiverse: Large-Scale Channel and Video Metadata from English YouTube, Zenodo, 2021, DOI 10.5281/zenodo.4650046.",
         "changes": "Filtered to one crawl_date, supported subscriber price bands and qualifying channels; retained up to 200 posts per creator using deterministic evenly spaced timeline sampling; retained titles, counts and rule-based topic matches; omitted full descriptions, tags and other source fields.",
         "channel_file": os.path.basename(channel_file),
