@@ -1,44 +1,50 @@
-# Spend It Right — interim competition report
+# Spend It Right — competition readiness report
 
-**Status:** Not a final competition submission. This concise Markdown report records the repository's existing synthetic-data results and the verified data-use blocker. It is not a PDF, and it must not be presented as a real-creator evaluation.
+**Status: incomplete for competition submission.** This report records a verified synthetic-data run and a compliance hold on the proposed real-data source. Synthetic results are not evidence of performance on real creators.
 
-## Data and compliance
+## Data source, licence and use decision
 
-The checked-in dataset is a deterministic synthetic generator output: 320 simulated creators, 58,943 posts, about 16 months, and five simulated rate-card bands. It includes planted content-risk phrases and generated view outcomes; it contains no collected creator records. The current policy review found the planned cross-creator YouTube API collection and derived campaign scores incompatible absent explicit YouTube compliance approval. The proposal requires more than the 30-day non-authorized-data retention window, and cross-owner aggregation is restricted. No YouTube data was collected or used for this work.
+The requested [YouNiverse dataset](https://doi.org/10.5281/zenodo.4650046) declares **CC BY 4.0**. Its README and [paper](https://arxiv.org/abs/2012.10378) document video fields for channel ID, crawl date, title, description, tags, upload date, views, likes, dislikes, duration and category; channel fields include channel ID, name, subscriber count, video count, join date and category. The README documents 72,924,794 English-filtered videos from 136,470 channels and video crawl dates from 2019-10-29 through 2019-11-23.
 
-UCI Facebook Metrics is a CC BY 4.0 alternative for limited tests, but covers one cosmetics-brand page and 500 posts from 2014. It does not satisfy the challenge's minimum creator count, per-creator post count, 12-month coverage or price-band requirements. It has not been adopted. The one-collection-date split rule does not apply to the existing synthetic records; no real-data split is claimed.
+The paper says video metadata was crawled from YouTube. The current [YouTube Terms of Service](https://www.youtube.com/t/terms) prohibit automated service access except for public search engines following `robots.txt` or with YouTube's prior written permission, and restrict use of Service content to uses authorized by YouTube or with prior written permission. The paper does not document such permission and this project has no evidence of it. CC BY from the dataset publisher does not establish YouTube authorization. To avoid relying on unverified permission, **YouNiverse was not downloaded, filtered, retained or used for training or evaluation**. The README and paper also give different ChannelCrawler collection dates. No exact-crawl-date counts were measured, so the required 300 channels, 40+ posts each, 12+ months and 3+ price bands are not verified. See [`DATA_NOTE.md`](../DATA_NOTE.md) for the documented fields and provenance details.
 
-## Method
+All reported model results below come from the repository's deterministic **synthetic** corpus: 320 generated creators, 58,943 posts, 80 topics, five generated rate bands and dates from 2025-08-25 to 2026-12-20. No real creator records are included. The one-collection-date rule was not applied to synthetic post outcomes.
 
-Influencer Intel is a numpy gradient-boosted model trained within this repository. It predicts the log ratio of a post's result to the creator's recent usual result, with an 80% interval. Trend Scout uses a weekly topic-growth forecast. Campaign Auditor combines spike, gap and topic-shift signals with a caption classifier. A deterministic planner applies the rate card, brief fit, risk and budget constraints. The checked-in split uses training, tuning and final-test date windows plus a held-out creator group. These are all synthetic-data methods and scores.
+## Method and evaluation
 
-The rules-based language fallback parses and answers from planner facts at zero API cost. The required prompted-language-model baseline on 200 final-test posts is **not run**: the saved artifact says no API key was set. The fallback is not a language-model baseline, and the planner's deterministic disagreement resolution does not establish that an LLM settled conflicts.
+`python src/run_all.py` regenerates the data, trains the numeric model, selects the Trend Scout method on tuning data, and evaluates on the frozen final window. The split uses training data through 2026-09-03, eight tuning weeks through 2026-10-29, and the final eight weeks from 2026-10-30 through 2026-12-20; 32 creators are held out from training and tuning. The final test was not used for tuning. The reproduced run took about five minutes on this machine; time is host-dependent.
 
-## Existing saved results
+| Synthetic final-test check | Measured result |
+|---|---|
+| Later-post Influencer Intel | MAE 0.3611 vs 0.4023 usual-result baseline; 5,079 posts from 275 creators. Creator-bootstrap mean gain 0.0412, 95% CI [0.0365, 0.0461]. |
+| Unseen creators | MAE 0.3610 vs 0.4051 baseline; 596 posts from 32 creators. Bootstrap gain CI [0.0288, 0.0578] across 31 resampled creators. |
+| Calibrated 80% interval | 78.05% coverage, mean width 1.090; baseline width 1.193 and coverage 76.35%. |
+| Unseen creators, latest three posts only | MAE 0.3880; coverage 74.16%. Report-only result, below the 75% minimum used by this project. |
+| Trend Scout top-10 topic hits | 2.60 of 10 vs 2.00 momentum and 2.00 random baselines across five dates. |
+| Campaign Auditor altered-history test | 8.30 altered creators caught on average vs 5.15 for the largest-jump baseline; 20 synthetic draws. |
+| Spending-plan ablation | 27,361,885 simulated views for the full plan vs 27,191,054 for the planner baseline. Bootstrap mean difference 806; 95% CI [-2,398, 4,607], which includes zero. |
 
-The figures below are copied from the repository's pre-existing `artifacts/results.json` (generated 2026-12-26); training metadata is in `artifacts/train_metrics.json`. The evaluation was not rerun for this change because the intended external data path is blocked. These scores are synthetic and are not independently validated on real creator data.
+These are simulation results only. The spending-plan point estimate is not a reliable lift claim. The five-date Trend Scout ablation selected the same creator/post pairs with or without Trend Scout on every date; its cumulative simulated views were identical at 27,361,885. Trend Scout was selected on tuning data (weighted method: 3.375 hits vs 3.125 for momentum), but did not change these plan selections. This evaluation shows no measured spending-plan benefit from it.
 
-| Test | Saved result | Comparison and interpretation |
-|---|---:|---|
-| Later-post Influencer Intel MAE | 0.3611 vs 0.4023 usual-result baseline | 5,079 posts, 275 creators; creator-bootstrap gain CI [0.0365, 0.0461] |
-| Unseen-creator MAE | 0.3610 vs 0.4051 baseline | 596 posts, 32 held-out creators; saved bootstrap uses 31 creators, CI [0.0288, 0.0578] |
-| Unseen, latest-three-post-only MAE | 0.3880 | Report-only; saved coverage is 74.2%, below the 75% minimum |
-| 80% range, later posts | 78.0% covered; mean width 1.090 | Baseline width 1.193 and coverage 76.4% |
-| Trend Scout top-10 hits | 2.60 of 10 | Momentum and random baselines are both 2.00 |
-| Campaign Auditor altered creators caught | 8.30 of 10 | Largest-jump baseline 5.15; by type: 9.17 spike, 6.17 deletion, 9.25 swap |
-| Spending plan total over five dates | 27,361,885 | Planner baseline 27,191,054; most-followed 20,719,335; no-Trend plan is also 27,361,885 |
-| Auditor stress test total | 21,490,237 with auditor; 19,722,132 without | Synthetic 20%-altered eligible-creator test |
+The evaluation now preserves selected creator/post sets and conflict records in `artifacts/results.json`. One live rules-mode plan record (`spending.live_example`, 2026-12-24) shows a genuine generated disagreement: Influencer Intel expects synthetic creator C283 (Kabir Patel) at 1.06× usual; Campaign Auditor assigns trust 0.56 and flags two ≥3× spikes in 14 days; Trend Scout is neutral at 0.89×, equal to the pool median. The planner keeps C283 because trust exceeds its 0.30 veto threshold, but applies a 0.80 trust multiplier. This is a recorded software output, not a real creator case.
 
-The saved spending-plan bootstrap comparisons are **not clear wins**: every interval includes zero, including the comparison to the planner baseline (mean difference 806; 95% interval [-2,398, 4,607]). The five-date point total is higher, but does not support a reliable performance claim. The saved plan timing is 288 ms mean / 535 ms maximum; saved language-layer API cost is ₹0 because it used the rules fallback. No prompted-LLM speed or cost was measured.
+## Language layer and app
 
-## Agent limits, errors and engineering
+Neither `LLM_API_KEY` nor `OPENAI_API_KEY` was configured. The prompted LLM baseline on 200 final-test posts therefore has **0 posts evaluated**; its cost and speed are **not measured**. The deterministic rules-based fallback costs ₹0 in API fees and is not an LLM result. One direct rules-mode live plan call, including sensitivity checks, measured 7,103.4 ms; the separate evaluation measured planner-only mean 837 ms and max 1,648 ms across five dates. These are local timings, not LLM speed results.
 
-Trend Scout's plan ablation is exactly unchanged across the saved five dates. The code applies a capped multiplier to topic growth relative to the pool median; the repository's prior explanation is that similarly below-median topic forecasts shifted candidate values without changing the rank order. It may add explanation, but this test shows no selected-plan lift. The checked-in evaluation does not preserve a concrete, auditable disagreement example, so none is claimed here.
+Browser plans, chat and approval are isolated by a random HttpOnly browser cookie. Local persistence uses SQLite; Vercel requires Upstash Redis REST settings and fails closed if they are absent. Approval records a decision but spends no money and contacts no creator. The nine local unit tests pass, including persistence across store recreation, visitor isolation, stale-write rejection, fail-closed deployment behavior, the saved agent disagreement and the unchanged Trend Scout ablation. A live Vercel/Upstash deployment was not available, so production persistence is not integration-verified.
 
-Risk labels are planted in templated captions, not human-annotated real content. Creator behaviors and topics are generated; actual campaign outcomes, audience demographics and creator rates are absent. Five plan dates are too few to establish real-world spending gains. The results should be treated as software-development diagnostics only.
+## Requirement status
 
-Browser plans, chat history and approvals now use isolated per-cookie state. Local runs use SQLite; Vercel requires Upstash Redis REST environment variables and fails closed if they are missing. The repository has no production Upstash credentials, so durable Vercel deployment has not been exercised. Approval remains a record only; it spends no money and contacts no creator.
+| Requirement | Status | Evidence |
+|---|---|---|
+| 300+ creators, 40+ posts, 12+ months, 3+ bands from authorized public data | **Missing** | YouNiverse license and documented fields checked; underlying platform permission not verified; no data processed and no coverage counts measured. |
+| Train and run baselines, intervals and agent removals | **Weak** | Reproduced on synthetic data only; final-test intervals and all ablations saved; no real-data validation. |
+| LLM brief/question layer and 200-post baseline | **Missing** | No API key; prompted baseline has 0 evaluated posts and no cost/speed result. Rules fallback is available. |
+| Recorded agent conflict and honest Trend Scout assessment | **Weak** | A real generated plan conflict and resolution are saved; Trend Scout changes no selected plan in five backtest dates. Both are synthetic. |
+| Per-visitor app state, risk/evidence/rejections and approval | **Weak** | Implemented and covered by local tests; live Vercel/Upstash persistence remains unverified. |
+| Reproduction, report, demo and judge Q&A | **Done for the synthetic prototype** | `python src/run_all.py`; this report and PDF are at most six pages; demo and Q&A are in `docs/`. Does not satisfy the missing real-data and LLM requirements. |
 
-## Reproduction and submission gap
+## Actions requiring the project owner
 
-`python src/run_all.py` regenerates the synthetic data, trains the models and writes the evaluation artifacts. It was not run during this update. The 200-post prompted LLM baseline, a real disagreement record, real licensed creator data, and the final PDF remain missing. Do not claim this report satisfies the challenge dataset requirement.
+Provide written YouTube/platform authorization or an applicable official data permission before processing YouNiverse. If the language-model baseline is required, configure `LLM_API_KEY` and the selected model in the local environment, then rerun the documented command and record actual cost and speed. For production persistence, configure Upstash secrets in Vercel and verify the deployed health endpoint and visitor-isolation behavior. Do not put credentials in the repository.

@@ -22,7 +22,7 @@
    "n_posts": 596,
    "n_creators": 32,
    "model_mae": 0.36098425627534,
-   "baseline_mae": 0.40514492327345725,
+   "baseline_mae": 0.4051449232734572,
    "bootstrap": {
     "mean": 0.044191460700293644,
     "ci_low": 0.028825945778133764,
@@ -36,7 +36,7 @@
   "unseen_three_posts_only": {
    "n_posts": 596,
    "model_mae": 0.3880484136329399,
-   "baseline_mae": 0.40514492327345725,
+   "baseline_mae": 0.4051449232734572,
    "range_coverage": 0.7416107382550335,
    "note": "report only; influences no points"
   },
@@ -1582,8 +1582,8 @@
    }
   },
   "planner_timing_ms": {
-   "mean": 810.0820541381836,
-   "max": 1511.9290351867676
+   "mean": 837.2401237487793,
+   "max": 1647.8443145751953
   },
   "llm_cost_per_plan_inr": 0.0,
   "llm_cost_note": "Rules-based language layer has zero API cost. With an LLM key, cost is reported per plan in the app."
@@ -2078,6 +2078,6 @@
     ]
    }
   },
-  "test_seconds": 86.7
+  "test_seconds": 84.8
  }
 }

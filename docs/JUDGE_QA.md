@@ -1,19 +1,23 @@
-# Likely judge questions — evidence-backed answers
+# Likely judge questions — answers from verified results
 
-**Is this ready for the competition data requirement?** No. The checked-in corpus is synthetic: 320 simulated creators, 58,943 posts and five simulated rate bands. It is not publicly collected creator data. YouTube API terms block the planned cross-creator historical use absent explicit approval; no YouTube data was collected for this work.
+**Is this ready for the competition's real-data requirement?** No. The checked-in corpus is synthetic: 320 generated creators, 58,943 posts, about 16 months and five generated rate bands. The required licensed, real creator sample was not assembled.
 
-**Why not use UCI Facebook Metrics instead?** It is CC BY 4.0 and useful for limited testing, but it contains 500 posts from one page in 2014. It cannot provide 300 creators, 40 posts each, 12 months or three price bands. It has not been adopted as a replacement.
+**Why was YouNiverse not used after its license was verified?** Zenodo declares CC BY 4.0 and the dataset README/paper document the relevant fields. The paper also says metadata was crawled from YouTube. YouTube's current Terms of Service restrict automated access and use of Service content absent authorization; the paper and repository do not document written permission. The dataset publisher's CC BY license does not establish that platform permission. We did not download or use it. The exact-date cohort and required coverage remain unmeasured.
 
-**What does the existing model test show?** The saved synthetic evaluation reports MAE 0.3611 vs 0.4023 on later posts and 0.3610 vs 0.4051 on unseen creators. The saved creator-bootstrap intervals are above zero, and later-post range coverage is 78.0% with width 1.090 vs 1.193 for the baseline. These are not real-creator results and were not rerun during this update.
+**What does the model evaluation show?** On the synthetic final test, later-post MAE is 0.3611 vs 0.4023 for the usual-result baseline (5,079 posts, 275 creators; bootstrap gain CI [0.0365, 0.0461]). For unseen creators, MAE is 0.3610 vs 0.4051 (596 posts, 32 creators; bootstrap gain CI [0.0288, 0.0578], resampling 31 creators). The calibrated 80% range covers 78.05% with width 1.090. These results do not demonstrate real-creator accuracy.
 
-**Did Trend Scout improve the spending plan?** No in the saved ablation: removing it leaves the five-date total unchanged at 27,361,885. Its forecast changes candidate values, but did not change their order enough to alter the selected plans. It scores 2.60/10 on topic hits vs 2.00 for momentum and random, so its value is limited to this synthetic task and its explanations.
+**Can you show an actual recorded agent disagreement?** Yes, as a generated synthetic plan output. The live example saved in `artifacts/results.json` is dated 2026-12-24: Intel expects C283 at 1.06× usual; the Auditor assigns trust 0.56 and flags two ≥3× spikes in 14 days; the planner keeps C283 because trust exceeds the 0.30 veto threshold and reduces value with a 0.80 trust multiplier.
 
-**Did the agents prove a spending lift?** No. The full plan's saved total is higher than the planner baseline, but the bootstrap interval for that difference is [-2,398, 4,607], which includes zero. The test has only five simulated plan dates. The auditor stress test reports 21,490,237 vs 19,722,132 under synthetic alteration, but that is not evidence about real campaigns.
+**Did Trend Scout change plans?** No in the measured spending ablation. With and without Trend Scout, the selected creator/post sets are identical on all five backtest dates, and both totals are 27,361,885 simulated views. Its topic-hit score is 2.60 of 10 vs 2.00 for the momentum and random baselines, but this evaluation does not show spending-plan lift.
 
-**Can you show a real agent disagreement?** The planner records agent views and a resolution when a disagreement occurs, and the UI displays it. The saved artifacts do not preserve a specific example. I will not invent one; a populated live plan must be captured and checked before claiming this requirement is met.
+**Did the planner prove a spending lift?** No. The full plan's synthetic total is 27,361,885 vs 27,191,054 for the planner baseline, but the bootstrap interval for the difference is [-2,398, 4,607] and includes zero. There are only five simulated plan dates.
 
-**Was the prompted LLM baseline run on 200 posts?** No. The saved result says it was skipped because no LLM API key was set. The rules fallback is not a prompted model. Existing rules-mode API cost is ₹0; saved planner timing is 288 ms mean and 535 ms maximum. No LLM-baseline speed or cost is available.
+**Was the prompted LLM baseline run on 200 posts?** No. Neither `LLM_API_KEY` nor `OPENAI_API_KEY` was configured, so 0 posts were evaluated. LLM baseline cost and speed are unknown. The rules fallback costs ₹0 in API fees and is not a prompted LLM.
 
-**How does state survive Vercel restarts?** The app stores each browser's plan, chat and approval under a random HttpOnly cookie. Local runs use SQLite. Vercel requires an Upstash Redis REST URL and token; without them, state-changing requests return 503 instead of sharing in-memory state. The repository does not contain production credentials, so a deployed Vercel persistence test is still outstanding.
+**How does browser state behave across restarts?** Plans, chat and approvals are stored per random HttpOnly browser cookie. Local use persists via SQLite. Vercel requires Upstash Redis REST configuration and fails closed if durable storage is missing. Nine local tests pass; no deployed Vercel/Upstash integration test was run.
 
-**Does approval execute a campaign?** No. It records a timestamp and plan totals only. It spends no money and contacts no creator.
+**Does approval execute a campaign?** No. It records human approval in the prototype only; it does not spend money or contact a creator.
+
+**How do I reproduce the reported measurements?** Run `python src/run_all.py`. It deterministically regenerates the synthetic data, trains and evaluates the model, and writes the artifacts. The command does not fetch YouNiverse.
+
+**What is still needed from the project owner?** Written platform authorization or an applicable official data permission for the chosen YouNiverse use; an LLM API key if the 200-post baseline is required; and Upstash/Vercel configuration plus a live persistence verification for production.

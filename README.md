@@ -11,11 +11,12 @@ Run it: `python src/app.py` → open http://127.0.0.1:8765
 ```bash
 python3 -m venv .venv && source .venv/bin/activate   # any Python 3.10+
 pip install -r requirements.txt                      # numpy only
-python src/run_all.py        # data -> models -> tests -> app artifacts (~2 min)
+python src/run_all.py        # synthetic data -> models -> tests -> artifacts (~5 min on the verified run)
 python src/app.py            # web prototype on http://127.0.0.1:8765
+python -m unittest discover -s tests -v
 ```
 
-`python src/run_all.py` is the one command that reproduces the main results (writes `artifacts/results.json`). To run only the app, `artifacts/` is already populated.
+`python src/run_all.py` is the one command that reproduces the checked-in **synthetic** benchmark (writes `artifacts/results.json`, including plan ablations and recorded disagreements). The verified run took about five minutes on this machine; time varies by host. To run only the app, `artifacts/` is already populated.
 
 ## Deploy to Vercel
 
@@ -29,7 +30,7 @@ Import this repository in Vercel with the repository root (`./`) as the project 
 2. **Build the spending plan** — creators to back, posts and rupees for each, expected views with an 80% low–high range, reasons and evidence, strongest rejected candidates and why, agent disagreements and how they were settled, and what new information would change the plan.
 3. **Approve** — the plan is a recommendation; the button records a human approval and spends nothing.
 4. **Ask the manager desk** — plain-language questions and changes:
-   - `Why not C241?` / `Why not <name>?` — uses the rejected list, the fit rule and the planner numbers.
+   - `Why not <a creator shown in Strongest rejected>?` — uses the rejected list, the fit rule and the planner numbers.
    - `Cut the budget to ₹6,00,000` / `raise budget by 20%` / `double the budget` — re-runs the planner and says who was added or dropped; approval resets.
    - `Remove C002` / `drop <name>` — excludes that creator and rebuilds.
    - `Where do the agents disagree?`, `What would change the plan?`, risk/range questions and general summaries.
@@ -51,21 +52,25 @@ Every figure shown or spoken comes from the trained models, the data or the plan
 - **Campaign Auditor veto** below trust 0.30 overrides a positive trend or Intel signal; the creator is rejected and the conflict is shown.
 - Above 0.30, **trust multiplier** `0.55 + 0.45·trust` cuts value for doubted creators; a positive **trend multiplier** raises value for topics forecast to grow faster than the pool median.
 - Conflicts are recorded when: Trend Scout or Influencer Intel favours a creator the auditor doubts (trust < 0.65); Intel favours a creator Trend Scout doubts; or Trend Scout favours a creator whose own expected result is below usual. Each record lists all three agents' views and the rule applied.
-- Ablations in *Test results* show the plan with each agent removed, plus the planner baseline.
+- Ablations in *Test results* show the plan with each agent removed, plus the planner baseline. `artifacts/results.json` preserves selected creator/post sets and full disagreement records, including agent evidence and the planner's resolution.
 
 ## Language layer and cost
 
-- Default: a **rules-based language layer** (`src/llm.py`) reads the brief, detects budget changes, answers questions and composes replies. Cost per plan: **₹0**; speed: reported per plan in the app (about 1–3 s for a full live plan including sensitivity checks).
+- Default: a **rules-based language layer** (`src/llm.py`) reads the brief, detects budget changes, answers questions and composes replies. API cost: **₹0**; the app reports elapsed time per plan.
 - Optional LLM: set `LLM_API_KEY` (or `OPENAI_API_KEY`), `LLM_MODEL`, optional `LLM_BASE_URL` (any OpenAI-compatible chat completions API, e.g. OpenAI or BytePlus ModelArk). Then a language model reads the brief and rephrases answers from planner facts only, and the app reports tokens and rupee cost for each plan. See `.env.example`.
 - The current checked-in benchmark has **not** run the required prompted-language-model baseline on 200 final-test posts. The rules fallback is not that baseline. Do not claim otherwise.
 
 ## Data-use blocker
 
-The official [YouTube API Developer Policies](https://developers.google.com/youtube/terms/developer-policies#e.-handling-youtube-data-and-content) prohibit aggregating API data across unrelated content owners (except the narrow same-owner case), cap storage of non-authorized API data at 30 days, and impose approval requirements for additional derived metrics/data storage. The [policy guide](https://developers.google.com/youtube/terms/developer-policies-guide#additional-policies-for-derived-metrics-and-data-storage) says those additional permissions require an audited developer and explicit approval. This project has no approval evidence, and its cross-creator historical performance scoring is not an allowed use absent that approval. `src/fetch_youtube.py` was not run and must not be used for this task without that approval.
+The official [YouTube API Developer Policies](https://developers.google.com/youtube/terms/developer-policies#e.-handling-youtube-data-and-content) restrict cross-owner aggregation, non-authorized API-data retention, and additional derived metrics/storage. The policy guide says some uses require an audited developer and explicit approval. No such approval is documented here, so `src/fetch_youtube.py` was not run.
 
-The [UCI Facebook Metrics dataset](https://archive.ics.uci.edu/dataset/368/facebook+metrics) is CC BY 4.0, but contains 500 posts from one page in 2014. It does not meet the challenge's 300-creators, 40-posts-per-creator, 12-month or three-price-band requirements. It is documented only as a limited alternative, not adopted. See `DATA_NOTE.md`.
+The requested [YouNiverse dataset](https://doi.org/10.5281/zenodo.4650046) declares CC BY 4.0, and its README and [paper](https://arxiv.org/abs/2012.10378) document channel, video and time-series fields. The paper says its video metadata was crawled from YouTube from 2019-10-29 through 2019-11-23. YouTube's [Terms of Service](https://www.youtube.com/t/terms) prohibit automated service access except public search engines following `robots.txt` or access with prior written permission, and restrict use of Service content to authorized uses or prior written permission. The paper does not document such permission, and this repository has no evidence of it. The dataset publisher's CC BY license does not independently establish platform authorization. We therefore did not download, filter, retain or train on YouNiverse. Exact-date cohort counts and required 300-channel/40-post/12-month/three-band coverage were not measured. The paper and README also report different ChannelCrawler collection dates. See [`DATA_NOTE.md`](DATA_NOTE.md) for the fields and source discrepancy.
 
-## Test results (final test, last 8 weeks; from `artifacts/results.json`)
+The [UCI Facebook Metrics dataset](https://archive.ics.uci.edu/dataset/368/facebook+metrics) is documented only as a limited alternative; it has not been downloaded or adopted because it fails the creator, post-count, time-span and price-band requirements. No substitute dataset was silently selected.
+
+## Synthetic test results (final test, last 8 weeks; rerun 2026-12-29)
+
+These are reproducible results on repository-generated data, **not real creator evidence**. The report explains the split, limits and saved example disagreement.
 
 | Rule | Result | Baseline | Verdict |
 |---|---|---|---|
@@ -76,17 +81,19 @@ The [UCI Facebook Metrics dataset](https://archive.ics.uci.edu/dataset/368/faceb
 | Prompted LLM baseline (200 posts) | not run | — | skipped: no LLM key was set; the rules layer is not a prompted language model. Run `evaluate.py` with `LLM_API_KEY` to fill this row. |
 | Trend Scout — average hits in top 10 (of 10) | **2.60** | last-month growers 2.00; random 2.00 | beats both baselines |
 | Campaign Auditor — altered creators caught (avg of 10) | **8.30** | largest-jump baseline 5.15 | beats baseline; 6+ caught in 20/20 draws (by type: spike 9.17, delete 6.17, swap 9.25) |
-| Spending plan — total actual views, 5 plan dates | **2,73,61,885** | planner baseline 2,71,91,054; most-followed 2,07,19,335 | higher than both baselines |
-| Campaign Auditor stress test (20% of eligible creators altered before each plan date) | **2,14,90,237** earned | without auditor: 1,97,22,132 | auditor protects earnings; altered creators earn zero |
+| Spending plan — total simulated views, 5 plan dates | **2,73,61,885** | planner baseline 2,71,91,054; most-followed 2,07,19,335 | point estimate higher; planner-baseline bootstrap CI includes zero |
+| Campaign Auditor stress test (20% of eligible creators altered before each plan date) | **2,14,90,237** scored | without auditor: 1,97,22,132 | higher in this synthetic test; altered creators are assigned zero views by the test |
 
-Ablation totals (5 dates, actual views): full 2,73,61,885 · Trend Scout removed 2,73,61,885 · Intel removed 2,71,67,063 · Auditor removed 2,68,38,978 · planner baseline 2,71,91,054 · most-followed 2,07,19,335.
+Ablation totals (5 dates, simulated actual views): full 2,73,61,885 · Trend Scout removed 2,73,61,885 · Intel removed 2,71,67,063 · Auditor removed 2,68,38,978 · planner baseline 2,71,91,054 · most-followed 2,07,19,335. The selected creator/post sets are identical with and without Trend Scout on all five dates.
 
-**What the ablation says, plainly.** Campaign Auditor adds the most: it avoids altered creators in the stress test and changes the plan on two backtest dates. Influencer Intel changes the chosen set on two dates and lifts the total a little above the planner baseline (0.6%); with a fixed rate card, follower scale dominates value per rupee, so better lift estimates only flip close calls. Trend Scout did not change the chosen set on the five backtest dates or on the live plan date: its forecast for most topics was below the pool median by similar amounts, so the multiplier shifted value by a few percent without changing the ranking. Its signal still appears in the reasons, the disagreement record and the sensitivity notes. These are limits of this data and rate card, not hidden.
+**What the ablation says, plainly.** Campaign Auditor changes the selected plan on two backtest dates and earns more in the synthetic altered-history test. Influencer Intel changes the selected set on two dates. Trend Scout does not change any selected creator/post set across the five backtest dates; summed simulated views are unchanged. Its forecasts still appear in explanations, but this evaluation does not demonstrate a spending-plan benefit. The spending-plan bootstrap interval against the planner baseline includes zero, so the point total is not evidence of a reliable lift.
+
+One recorded rules-mode live-plan disagreement is saved at `artifacts/results.json` → `spending.live_example.disagreements[0]`: for the synthetic Sunscreen plan dated 2026-12-24, Intel expects C283 (Kabir Patel) to perform at 1.06× usual, while the Auditor assigns trust 0.56 and flags two ≥3× spikes within 14 days. The plan keeps the creator because trust is above the 0.30 veto threshold, but cuts value by a 0.80 trust multiplier. This demonstrates recorded conflict handling only on synthetic data.
 
 ## Reproduce and project layout
 
 ```bash
-python src/run_all.py     # data_gen.py -> train.py -> evaluate.py (~2 min, CPU only, numpy only)
+python src/run_all.py     # data_gen.py -> train.py -> evaluate.py (~5 min on the verified run)
 python src/app.py         # web app (default http://127.0.0.1:8765; set SIR_PORT to change)
 ```
 
@@ -121,11 +128,13 @@ python src/app.py         # web app (default http://127.0.0.1:8765; set SIR_PORT
 - Optional language model for reading/phrasing: whatever the user configures through `LLM_API_KEY` / `LLM_MODEL` (none configured by default; the rules layer runs).
 - Dataset: synthetic, generated by `src/data_gen.py` (see `DATA_NOTE.md`).
 - AI coding tools: Freebuff (original prototype, as documented) and GitHub Copilot App (this readiness work).
+- PDF output: Python Markdown plus Microsoft Edge headless print-to-PDF; install `requirements-report.txt`, then run `python tools/build_report_pdf.py`.
+- Validation and submission tools: Python `unittest` and `py_compile`, Node.js syntax checking, Poppler `pdftotext` for PDF inspection, Git/GitHub CLI, and Microsoft Edge for PDF rendering. No LLM API was called in the verified run.
 
 ## Submission notes
 
-- Reproduction command: `python src/run_all.py` (rebuilds the synthetic dataset, models and saved evaluations; it was not rerun during the current policy-blocked work).
-- Interim report, two-minute demo script and judge Q&A: `docs/REPORT.md`, `docs/DEMO_SCRIPT.md`, `docs/JUDGE_QA.md`. The report is not a final competition report or PDF: it uses the pre-existing synthetic artifacts and states the outstanding data/LLM gaps.
+- Reproduction command: `python src/run_all.py` (rebuilds the synthetic dataset, models and saved evaluations; rerun on 2026-12-29).
+- Evidence report and PDF, two-minute demo script and judge Q&A: `docs/REPORT.md`, `docs/REPORT.pdf`, `docs/DEMO_SCRIPT.md`, `docs/JUDGE_QA.md`. They state the real-data and LLM gaps; the report is not a final real-creator evaluation.
 
 ## Limits stated plainly
 

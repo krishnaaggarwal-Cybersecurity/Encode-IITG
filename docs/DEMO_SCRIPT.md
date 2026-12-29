@@ -1,15 +1,15 @@
-# Two-minute prototype demo script
+# Two-minute prototype demo
 
-**This is an honest prototype demo, not a competition-ready data demonstration.** Say at the start that the current checked-in data is synthetic and that the YouTube collection path is blocked pending explicit compliance approval.
+**State up front:** the shipped corpus and all benchmark numbers are synthetic. YouNiverse's CC BY license and fields were checked, but the project's authorization to reuse its YouTube-originated metadata was not verified, so it was not downloaded or evaluated.
 
 | Time | Demo action and narration |
 |---|---|
-| 0:00–0:15 | Open Spend It Right. “This prototype turns a brief and fixed budget into a reviewable recommendation. The current records and results are synthetic, so they are not claims about real creators.” |
-| 0:15–0:35 | Select the Sunscreen sample and build the plan. Point out budget, planned spend, expected views and the 80% range. Mention the displayed plan time and language-layer cost are measured for this run. |
-| 0:35–0:55 | Open a selected creator's “Evidence used” panel. Point to recent posting count, topic fit, avoided-content checks, Auditor trust and its flags. |
-| 0:55–1:15 | Inspect the rejected-candidate reason and the agent-disagreement panel. Only describe a conflict if the returned plan contains a recorded disagreement and its resolution. If it says none, say so plainly; do not stage or invent one. |
-| 1:15–1:35 | Ask “Why not [a creator shown in Strongest rejected]?” Read the answer and check that its figures match the plan. |
-| 1:35–1:50 | Change the budget to ₹6,00,000 and rebuild through the manager desk. Point out that the approval resets when the plan changes. |
+| 0:00–0:15 | Open Spend It Right. “This is a reviewable campaign-planning prototype. Its current creator records and scores are synthetic, not claims about real creators.” |
+| 0:15–0:35 | Select **Sunscreen for daily use** and build the plan. Point out budget, expected-view range and plan date. The rules-mode example is dated 2026-12-24. |
+| 0:35–0:55 | Open the agent disagreement. Read the saved example: “Intel expects C283 at 1.06× usual; the Auditor assigns 0.56 trust and flags two large spikes. Because trust remains above the 0.30 veto, the planner keeps C283 but discounts value by 0.80.” Show the same record in `artifacts/results.json` → `spending.live_example.disagreements[0]`. This is a generated synthetic example. |
+| 0:55–1:15 | Open a selected creator's evidence panel, then the strongest rejected candidate. Point to recent-post evidence, fit, risk flags and the rejection reason; do not imply those are verified real-world findings. |
+| 1:15–1:35 | Ask “Why not [a creator shown in Strongest rejected]?” Check that the answer uses the displayed rejection reason and plan values. |
+| 1:35–1:50 | Change the budget to ₹6,00,000 and rebuild. Point out that the approval resets when the plan changes. |
 | 1:50–2:00 | Approve the plan. “This records human approval in the prototype only; it spends nothing and contacts no creator.” |
 
-The saved benchmark artifacts do not preserve a concrete disagreement example, and the current sample plan was not regenerated for this script. If the disagreement panel is empty, the demo demonstrates transparency about that limitation, not the required successful disagreement case.
+The prompted LLM baseline was not run because no API key was configured. The rules-based layer handles the demo questions at ₹0 API cost; do not describe it as an LLM.
