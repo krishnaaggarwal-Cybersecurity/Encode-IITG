@@ -416,6 +416,21 @@ def chat_turn(message, state, billing, inputs, baseline):
         reply = _llm_phrase(facts, msg, LLM_INSTANCE)
         return {"reply": reply, "plan": plan, "budget": state["budget"], "brief": brief, "changed": False,
                 "actions": [], "meta": {"llm": LLM_INSTANCE.usage()}}
+    if any(w in low for w in ("content risk", "medical", "extreme diet", "violent",
+                              "adult content", "safety", "safe")):
+        risk_available = any(
+            inp.get("risk_assessment_available", True) for inp in inputs.values()
+        )
+        if not risk_available:
+            facts = ("This dataset has no content-risk labels. The planner did not assess creators "
+                     "for medical claims, violent or adult content, or extreme dieting. No risk flags "
+                     "must not be interpreted as safe; review the source posts before approval.")
+        else:
+            facts = ("Content-risk screening uses the trained labeled-caption classifier. "
+                     "Its estimates are not a guarantee of safety; review source posts before approval.")
+        reply = _llm_phrase(facts, msg, LLM_INSTANCE)
+        return {"reply": reply, "plan": plan, "budget": state["budget"], "brief": brief, "changed": False,
+                "actions": [], "meta": {"llm": LLM_INSTANCE.usage()}}
     if any(w in low for w in ("risk", "range", "uncertain", "low", "safe")):
         e = plan["expected"]
         risky = sorted(plan["creators"], key=lambda c: (c["expected"]["low"] / max(c["expected"]["base"], 1)))[:3]

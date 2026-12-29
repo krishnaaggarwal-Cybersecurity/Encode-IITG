@@ -9,7 +9,8 @@ from datetime import date, timedelta
 
 import numpy as np
 
-from config import (ART_DIR, DATA_END, FINAL_START, LIVE_DATE,
+from config import (ART_DIR, DATASET_META, DATA_END, DATA_SOURCE, FINAL_START,
+                    LIVE_DATE, OBSERVATION_LAG_DAYS,
                     MAX_MEGA, MAX_SHARE_PER_CREATOR, MEGA_FOLLOWERS,
                     PLAN_DATES, SEED, TUNE_START, ensure_dirs)
 from features import (FEATURES, TOPIC_CAT, TOPICS, ContentClassifier,
@@ -117,7 +118,8 @@ def alter_spike(rng, hist):
             out = [dict(p) for p in hist]
             for j in idx:
                 out[j]["views"] = out[j]["views"] * 5
-                out[j]["likes"] = out[j]["likes"] * 5
+                if out[j]["likes"] is not None:
+                    out[j]["likes"] = out[j]["likes"] * 5
             return out
     out = [dict(p) for p in hist]
     for j in range(max(0, n - 2), n):
@@ -221,11 +223,12 @@ class InputBuilder:
         recent = [p for p in hist if p["ord"] > D_ord - 28]
         recent_topics = [sorted(set(TOPIC_CAT.get(t, "other") for t in p["topics"])) for p in recent]
         risk_counts = {}
+        risk_checked = 0
         for p in hist[-20:]:
             lab = self.post_risk.get(p["post_id"])
-            if lab is None:
-                lab = self.clf.predict_one(p["caption"])
-            if lab != "safe":
+            if lab is not None:
+                risk_checked += 1
+            if lab is not None and lab != "safe":
                 risk_counts[lab] = risk_counts.get(lab, 0) + 1
         ar = auditor_report(hist)
         return {
@@ -239,7 +242,8 @@ class InputBuilder:
             "trend_growth": round(trend_growth, 4), "trend_topics": [t for t, _ in mix.most_common(3)],
             "topic_mix": [{"topic": t, "share": round(n / total_mix, 3)} for t, n in mix.most_common(5)],
             "recent_posts_28": len(recent), "recent_topics_28": recent_topics,
-            "risk_flags": risk_counts, "n_risk_checked": max(len(hist[-20:]), 1),
+            "risk_flags": risk_counts, "n_risk_checked": risk_checked,
+            "risk_assessment_available": self.clf is not None,
             "last_post_date": hist[-1]["date"].isoformat(),
         }
 
@@ -262,17 +266,29 @@ def main():
     with open(os.path.join(ART_DIR, "plan_inputs.json"), encoding="utf-8") as f:
         plan_inputs = json.load(f)
     with open(os.path.join(ART_DIR, "content_clf.json"), encoding="utf-8") as f:
-        clf = ContentClassifier.from_json(json.load(f))
-    post_risk = {p["post_id"]: clf.predict_one(p["caption"]) for p in posts}
+        clf_data = json.load(f)
+    clf = None if clf_data.get("status") == "unavailable" else ContentClassifier.from_json(clf_data)
+    post_risk = ({p["post_id"]: clf.predict_one(p["caption"]) for p in posts}
+                 if clf is not None else {})
     topic_dates = build_topic_dates(posts, train_ids)
     trend = TrendScout(posts, method=trend_info["chosen"])
     builder = InputBuilder(creators, by, topic_dates, pack, trend, clf, post_risk)
-    results = {"generated_at": date.today().isoformat()}
+    results = {
+        "generated_at": date.today().isoformat(),
+        "data": {
+            "source": DATA_SOURCE,
+            "collection_date": DATASET_META.get("collection_date"),
+            "data_end": DATA_END.isoformat(),
+            "observation_lag_days": OBSERVATION_LAG_DAYS,
+            "risk_labels_available": bool(DATASET_META.get("risk_labels_available", False)),
+        },
+    }
 
     # ---------------- Influencer Intel ----------------
     print("== Influencer Intel ==")
     Xtr, ytr, mtr = make_rows(by, train_ids, topic_dates, date_max=TUNE_START.toordinal() - 1)
-    Xte, yte, mte = make_rows(by, train_ids, topic_dates, date_min=FINAL_START.toordinal())
+    Xte, yte, mte = make_rows(by, train_ids, topic_dates,
+                              date_min=FINAL_START.toordinal() - 1)
     pb_te = m_med.predict(Xte)
     err_model = np.abs(yte - pb_te)
     err_base = np.abs(yte)
@@ -291,7 +307,8 @@ def main():
             "baseline_range_width": base_width, "baseline_range_coverage": cov_base,
         }
     }
-    Xun, yun, mun = make_rows(by, unseen, topic_dates, date_min=FINAL_START.toordinal())
+    Xun, yun, mun = make_rows(by, unseen, topic_dates,
+                              date_min=FINAL_START.toordinal() - 1)
     pb_un = m_med.predict(Xun)
     em_un, eb_un = np.abs(yun - pb_un), np.abs(yun)
     lo_un = pb_un + SCALE * (m_lo.predict(Xun) - pb_un) - Q
@@ -303,7 +320,8 @@ def main():
         "range_coverage": float(np.mean((yun >= lo_un) & (yun <= hi_un))),
         "range_width": float(np.mean(hi_un - lo_un)),
     }
-    Xun3, yun3, mun3 = make_rows(by, unseen, topic_dates, date_min=FINAL_START.toordinal(), max_prior=3)
+    Xun3, yun3, mun3 = make_rows(by, unseen, topic_dates,
+                                 date_min=FINAL_START.toordinal() - 1, max_prior=3)
     pb_un3 = m_med.predict(Xun3)
     lo_un3 = pb_un3 + SCALE * (m_lo.predict(Xun3) - pb_un3) - Q
     hi_un3 = pb_un3 + SCALE * (m_hi.predict(Xun3) - pb_un3) + Q
@@ -453,7 +471,8 @@ def main():
         fc = trend.forecast(D_ord)
         mod_inputs = dict(inputs)
         for cid, kind in zip(sorted(alt_ids), kinds):
-            hist = [dict(p) for p in by[cid] if p["ord"] < D_ord]
+            history_cutoff = D_ord - max(1, OBSERVATION_LAG_DAYS)
+            hist = [dict(p) for p in by[cid] if p["ord"] <= history_cutoff]
             hist = make_altered(rng, hist, cid, kind, creators, by)
             new_inp = builder.build(cid, hist, D_ord, fc)
             if new_inp is not None:
@@ -466,8 +485,6 @@ def main():
             caught = 0
             for c in p.get("creators", []):
                 cid = c["creator_id"]
-                if cid in alt_ids:
-                    continue  # altered creator earns zero
                 tot += actual_window_views(by, cid, D_ord, c["posts"])
             bought_alt = [c["creator_id"] for c in p.get("creators", []) if c["creator_id"] in alt_ids]
             row[name] = round(tot, 1)
@@ -483,6 +500,21 @@ def main():
         "per_date": [{"date": r["date"], "totals": r["totals"],
                       "plans": r["plans"], "disagreements": r["disagreements"],
                       "full_expected": r["full_expected"], "full_spent": r["full_spent"]} for r in per_date],
+        "selection_changes": {
+            variant: {
+                "dates": [
+                    row["date"] for row in per_date
+                    if sorted((p["creator_id"], p["posts"]) for p in row["plans"]["full"])
+                    != sorted((p["creator_id"], p["posts"]) for p in row["plans"][variant])
+                ],
+                "n_changed_dates": sum(
+                    sorted((p["creator_id"], p["posts"]) for p in row["plans"]["full"])
+                    != sorted((p["creator_id"], p["posts"]) for p in row["plans"][variant])
+                    for row in per_date
+                ),
+            }
+            for variant in variants if variant != "full"
+        },
         "live_example": {
             "date": LIVE_DATE.isoformat(),
             "disagreements": make_plan(
@@ -491,7 +523,11 @@ def main():
         },
         "totals": totals_by_variant,
         "bootstrap_full_vs": boot,
-        "altered_test": {"per_date": altered_rows, "totals": alt_tot},
+        "altered_test": {
+            "per_date": altered_rows,
+            "totals": alt_tot,
+            "note": "Injected history corruptions are an algorithmic stress scenario; no observed outcomes were set to zero.",
+        },
         "planner_timing_ms": {"mean": float(np.mean(timing)), "max": float(np.max(timing))},
         "llm_cost_per_plan_inr": 0.0,
         "llm_cost_note": "Rules-based language layer has zero API cost. With an LLM key, cost is reported per plan in the app.",
@@ -510,9 +546,16 @@ def run_llm_baseline(creators, by, mte, mun, yte, pb_te, yun, pb_un, unseen):
     """Prompted language model baseline on 200 final-test posts (100 trained + 100 unseen)."""
     llm = LLM_INSTANCE
     if not llm.available:
-        return {"status": "skipped",
+        return {"status": "missing",
                 "reason": "No LLM API key set (set LLM_API_KEY). The rules fallback is not a prompted language model.",
-                "n_posts": 0}
+                "n_requested": 200, "n_posts": 0}
+    if len(mte) < 100 or len(mun) < 100:
+        return {"status": "insufficient_final_rows",
+                "reason": "The frozen final test does not contain 100 posts in each creator group.",
+                "n_requested": 200, "n_posts": 0,
+                "trained_final_rows": len(mte), "unseen_final_rows": len(mun)}
+    started = time.time()
+    usage_before = llm.usage()
     rng = np.random.default_rng(SEED + 11)
     idx_t = rng.choice(len(mte), size=min(100, len(mte)), replace=False).tolist()
     idx_u = rng.choice(len(mun), size=min(100, len(mun)), replace=False).tolist()
@@ -522,7 +565,9 @@ def run_llm_baseline(creators, by, mte, mun, yte, pb_te, yun, pb_un, unseen):
         for i in idxs:
             m = meta[i]
             cid = m["creator_id"]
-            hist = [p for p in by[cid] if p["ord"] < date.fromisoformat(m["date"]).toordinal()]
+            prediction_ord = date.fromisoformat(m["date"]).toordinal()
+            history_cutoff = prediction_ord - max(1, OBSERVATION_LAG_DAYS)
+            hist = [p for p in by[cid] if p["ord"] <= history_cutoff]
             prev10 = [int(p["views"]) for p in hist[-10:]]
             samples.append({"post_id": m["post_id"], "creator_id": cid, "source": source,
                             "date": m["date"], "caption": next(p["caption"] for p in by[cid] if p["post_id"] == m["post_id"]),
@@ -556,15 +601,35 @@ def run_llm_baseline(creators, by, mte, mun, yte, pb_te, yun, pb_un, unseen):
                 preds_llm.append((s, float(d["pred"]), float(d["low"]), float(d["high"])))
                 parsed += 1
     if not preds_llm:
-        return {"status": "failed", "reason": "LLM returned no parsable answers", "last_error": llm.last_error}
+        usage_after = llm.usage()
+        return {"status": "failed", "reason": "LLM returned no parsable answers",
+                "last_error": llm.last_error, "n_requested": len(samples),
+                "n_posts": 0, "usage": _usage_delta(usage_before, usage_after),
+                "elapsed_seconds": round(time.time() - started, 2)}
     err_llm = float(np.mean([abs(y - p) for _, y, p, _, _ in preds_llm]))
     err_model = float(np.mean([abs(s["y"] - s["model_pred"]) for s, _, _, _ in preds_llm]))
     cov = float(np.mean([lo <= s["y"] <= hi for s, _, lo, hi in preds_llm]))
-    return {"status": "done", "model": llm.cfg["model"], "n_posts": len(preds_llm),
+    usage_after = llm.usage()
+    usage = _usage_delta(usage_before, usage_after)
+    elapsed = time.time() - started
+    return {"status": "done", "model": llm.cfg["model"], "n_requested": len(samples),
+            "n_posts": len(preds_llm),
             "llm_mae": err_llm, "our_model_same_posts_mae": err_model,
             "llm_range_coverage": cov,
             "prompt": "See src/evaluate.py run_llm_baseline (caption, date, 10 earlier results, usual; no creator name)",
-            "usage": llm.usage(), "parsed": parsed}
+            "usage": usage, "elapsed_seconds": round(elapsed, 2),
+            "posts_per_second": round(len(preds_llm) / elapsed, 3) if elapsed else 0.0,
+            "parsed": parsed}
+
+
+def _usage_delta(before, after):
+    return {
+        "calls": after["calls"] - before["calls"],
+        "prompt_tokens": after["prompt_tokens"] - before["prompt_tokens"],
+        "completion_tokens": after["completion_tokens"] - before["completion_tokens"],
+        "cost_usd": round(after["cost_usd"] - before["cost_usd"], 6),
+        "cost_inr": round(after["cost_inr"] - before["cost_inr"], 4),
+    }
 
 
 if __name__ == "__main__":

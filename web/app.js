@@ -33,7 +33,8 @@ function renderPlan(p,approved,meta){
   ${p.creators.map((c,i)=>card(`${i+1}. ${esc(c.name)} <span class="creator-handle">${esc(c.handle)} · ${esc(c.creator_id)}</span>`,
     `<p><b>${rs(c.cost)}</b> for ${c.posts} post(s), ${num(c.followers)} followers</p>
      <p>Expected per post: <b>${num(c.expected.base)}</b> (80% range ${num(c.expected.low)} to ${num(c.expected.high)})</p>
-     <p class="risk-line">Campaign Auditor trust: <b>${num((c.agents?.campaign_auditor?.trust??0)*100)}%</b>${c.agents?.campaign_auditor?.flags?.length?` · ${c.agents.campaign_auditor.flags.map(esc).join('; ')}`:' · no flags recorded'}</p>
+     <p class="risk-line"><b>Content risk:</b> ${esc(c.evidence?.avoided_content||'Not scored: no labeled content-risk data is available.')} Review source posts before approval.</p>
+     <p class="risk-line"><b>Campaign Auditor anomaly trust:</b> ${num((c.agents?.campaign_auditor?.trust??0)*100)}%${c.agents?.campaign_auditor?.flags?.length?` · ${c.agents.campaign_auditor.flags.map(esc).join('; ')}`:' · no anomaly flags recorded'}</p>
      <details class="evidence-details"><summary>Evidence used</summary>${tree(c.evidence)}</details>
      <ul class="reasons">${c.reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)).join('')}
   ${card('Where the agents disagreed',p.disagreements.map(d=>`<div class="conflict"><b>${esc(d.name)} (${esc(d.creator_id)})</b>: ${esc(d.split)}${tree(d.agents)}<p>${esc(d.resolution)}</p></div>`).join('')||'No disagreements in this plan.')}
@@ -84,7 +85,10 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
 });
 (async()=>{
   const m=await api('/api/meta');
-  $('#topBadges').innerHTML=['Plan date '+m.plan_date,m.llm_mode==='llm'?'Language model on':'Rules fallback · no key'].map(x=>`<span class="badge">${esc(x)}</span>`).join('');
+  const riskStatus=m.train_metrics?.content_classifier?.status==='unavailable'||m.dataset_meta?.risk_labels_available===false
+    ?'Content risk unscored · review before approval'
+    :m.train_metrics?.content_classifier?.status==='evaluated'?'Content risk classifier available':'Content risk status unknown';
+  $('#topBadges').innerHTML=['Plan date '+m.plan_date,m.llm_mode==='llm'?'Language model on':'Rules fallback · no key',riskStatus].map(x=>`<span class="badge">${esc(x)}</span>`).join('');
   chips('#sampleRow',m.samples.map(s=>[s.name,s.text]),v=>$('#briefText').value=v);
   chips('#chatSuggest',['Where do the agents disagree?','What would change the plan?','Cut the budget to ₹6,00,000'].map(x=>[x,x]),ask);
   $('#tab-results').innerHTML=fold(m.results);
