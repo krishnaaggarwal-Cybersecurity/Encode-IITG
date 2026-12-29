@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from datetime import date
+from unittest import mock
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,6 +68,85 @@ class YouNiversePreparationTests(unittest.TestCase):
         self.assertIn("crawl_date", fields)
         self.assertEqual(stats[collection_day]["UC1"][0], 2)
         self.assertEqual(set(found["UC1"]), {"old", "cutoff-day"})
+
+    def test_snapshot_scan_resumes_from_last_durable_checkpoint(self):
+        rows = [
+            self.video_row("one", "2019-11-23", "2018-11-01"),
+            self.video_row("two", "2019-11-23", "2018-11-02"),
+            self.video_row("three", "2019-11-23", "2018-11-03"),
+            self.video_row("four", "2019-11-23", "2018-11-04"),
+        ]
+        with tempfile.TemporaryDirectory() as temp:
+            path = os.path.join(temp, "videos.jsonl.gz")
+            checkpoint = os.path.join(temp, "snapshot.json")
+            with gzip.open(path, "wt", encoding="utf-8") as output:
+                for row in rows:
+                    output.write(json.dumps(row) + "\n")
+
+            original = prepare.parse_json_line
+            calls = [0]
+
+            def fail_after_checkpoint(line):
+                calls[0] += 1
+                if calls[0] == 3:
+                    raise RuntimeError("simulated interruption")
+                return original(line)
+
+            with mock.patch.object(prepare, "parse_json_line", fail_after_checkpoint):
+                with self.assertRaisesRegex(RuntimeError, "simulated interruption"):
+                    prepare.collect_snapshot_stats(
+                        path, {"UC1": {}}, checkpoint_path=checkpoint,
+                        checkpoint_interval=2,
+                    )
+
+            stats, _, count, _ = prepare.collect_snapshot_stats(
+                path, {"UC1": {}}, checkpoint_path=checkpoint,
+                checkpoint_interval=2,
+            )
+
+        self.assertEqual(count, 4)
+        self.assertEqual(stats[date(2019, 11, 23)]["UC1"][0], 4)
+
+    def test_sample_scan_resumes_without_losing_checkpointed_posts(self):
+        rows = [
+            self.video_row(str(index), "2019-11-23", "2018-11-%02d" % index)
+            for index in range(1, 5)
+        ]
+        patterns = [("#gaming", re.compile(r"(?<![a-z0-9])gaming(?![a-z0-9])", re.I))]
+        collection_day = date(2019, 11, 23)
+        with tempfile.TemporaryDirectory() as temp:
+            path = os.path.join(temp, "videos.jsonl.gz")
+            checkpoint = os.path.join(temp, "sample.json")
+            spool = os.path.join(temp, "sample.jsonl")
+            with gzip.open(path, "wt", encoding="utf-8") as output:
+                for row in rows:
+                    output.write(json.dumps(row) + "\n")
+
+            original = prepare.parse_json_line
+            calls = [0]
+
+            def fail_after_checkpoint(line):
+                calls[0] += 1
+                if calls[0] == 3:
+                    raise RuntimeError("simulated interruption")
+                return original(line)
+
+            with mock.patch.object(prepare, "parse_json_line", fail_after_checkpoint):
+                with self.assertRaisesRegex(RuntimeError, "simulated interruption"):
+                    prepare.collect_sample_posts(
+                        path, ["UC1"], collection_day, patterns,
+                        checkpoint_path=checkpoint, spool_path=spool,
+                        checkpoint_interval=2,
+                    )
+
+            found, count = prepare.collect_sample_posts(
+                path, ["UC1"], collection_day, patterns,
+                checkpoint_path=checkpoint, spool_path=spool,
+                checkpoint_interval=2,
+            )
+
+        self.assertEqual(count, 4)
+        self.assertEqual(set(found["UC1"]), {"1", "2", "3", "4"})
 
     def test_selects_largest_qualifying_date_and_latest_tie(self):
         channels = {}

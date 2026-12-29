@@ -1,11 +1,11 @@
 """Prepare an attributed, single-snapshot YouNiverse sample.
 
 Usage:
-    python src/prepare_youniverse.py CHANNELS.tsv.gz VIDEOS.jsonl.gz
+    python src/prepare_youniverse.py CHANNELS.tsv.gz VIDEOS.jsonl.gz [CHECKPOINT_DIR]
 
-The video archive is streamed twice; only aggregated channel/date statistics
-and the final sampled posts are held in memory. Raw archives are never copied
-into the repository.
+The video archive is streamed twice. Durable checkpoints default to a
+"youniverse-preparation" directory beside the video archive; the second pass
+uses a restartable JSONL spool. Raw archives are never copied into the repo.
 """
 import csv
 import gzip
@@ -34,6 +34,7 @@ MIN_CREATORS = 300
 MAX_POSTS = 200
 MIN_POSTS = 40
 MIN_SPAN_DAYS = 365
+CHECKPOINT_INTERVAL = 5_000_000
 COLLECTION_START = date(2019, 10, 29)
 COLLECTION_END = date(2019, 11, 23)
 PRICE_BANDS = [
@@ -58,6 +59,63 @@ SOURCE_ARCHIVES = {
     },
 }
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def atomic_json(path, value):
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix=".checkpoint.", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as output:
+            json.dump(value, output, separators=(",", ":"))
+            output.flush()
+            os.fsync(output.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.remove(temporary)
+
+
+def source_identity(path):
+    name = os.path.basename(path)
+    expected = SOURCE_ARCHIVES.get(name)
+    return {
+        "file": name,
+        "size_bytes": os.path.getsize(path),
+        "md5": expected["md5"] if expected else None,
+    }
+
+
+def stats_to_json(stats):
+    return {
+        day.isoformat(): {channel_id: values for channel_id, values in channels.items()}
+        for day, channels in stats.items()
+    }
+
+
+def stats_from_json(value):
+    return {
+        date.fromisoformat(day): {
+            channel_id: list(values) for channel_id, values in channels.items()
+        }
+        for day, channels in value.items()
+    }
+
+
+def load_checkpoint(path, source, phase, parameters):
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as checkpoint_file:
+        checkpoint = json.load(checkpoint_file)
+    if (checkpoint.get("version") != 1
+            or checkpoint.get("source") != source
+            or checkpoint.get("phase") != phase
+            or checkpoint.get("parameters") != parameters):
+        raise ValueError(
+            "checkpoint does not match the current source or preparation settings: %s"
+            % path
+        )
+    return checkpoint
 
 
 def parse_date(value):
@@ -138,13 +196,47 @@ def verify_archive(path):
     return {"file": name, "size_bytes": actual_size, "md5": actual_md5}
 
 
-def collect_snapshot_stats(video_path, channels):
+def collect_snapshot_stats(video_path, channels, checkpoint_path=None,
+                           checkpoint_interval=CHECKPOINT_INTERVAL):
     stats = {}
     video_fields = None
     lines = 0
     missing_required = 0
+    offset = 0
+    source_info = source_identity(video_path)
+    parameters = {
+        "collection_start": COLLECTION_START.isoformat(),
+        "collection_end": COLLECTION_END.isoformat(),
+        "min_posts": MIN_POSTS,
+        "min_span_days": MIN_SPAN_DAYS,
+    }
+    if checkpoint_path:
+        checkpoint = load_checkpoint(checkpoint_path, source_info, "snapshot-stats", parameters)
+        if checkpoint:
+            stats = stats_from_json(checkpoint["stats"])
+            video_fields = checkpoint["video_fields"]
+            lines = checkpoint["rows"]
+            missing_required = checkpoint["missing_required"]
+            offset = checkpoint["offset"]
+            print("resuming snapshot scan after %d rows" % lines, flush=True)
+
+    def save_progress(source_file):
+        atomic_json(checkpoint_path, {
+            "version": 1,
+            "source": source_info,
+            "phase": "snapshot-stats",
+            "parameters": parameters,
+            "offset": source_file.tell(),
+            "rows": lines,
+            "missing_required": missing_required,
+            "video_fields": video_fields,
+            "stats": stats_to_json(stats),
+        })
+
     started = time.time()
     with gzip.open(video_path, "rb") as source:
+        if offset:
+            source.seek(offset)
         for line in source:
             lines += 1
             row = parse_json_line(line)
@@ -154,30 +246,32 @@ def collect_snapshot_stats(video_path, channels):
                 if missing:
                     raise ValueError("video file is missing required fields: %s" % sorted(missing))
             channel_id = row.get("channel_id")
-            if channel_id not in channels:
-                continue
-            collection_day = parse_date(row.get("crawl_date"))
-            if collection_day is None or not COLLECTION_START <= collection_day <= COLLECTION_END:
-                continue
-            if not valid_result(row):
-                missing_required += 1
-                continue
-            data_end = collection_day - timedelta(days=30)
-            upload_day = parse_date(row["upload_date"])
-            if upload_day > data_end:
-                continue
-            day_stats = stats.setdefault(collection_day, {})
-            ord_day = upload_day.toordinal()
-            channel_stats = day_stats.get(channel_id)
-            if channel_stats is None:
-                day_stats[channel_id] = [1, ord_day, ord_day]
-            else:
-                channel_stats[0] += 1
-                channel_stats[1] = min(channel_stats[1], ord_day)
-                channel_stats[2] = max(channel_stats[2], ord_day)
+            if channel_id in channels:
+                collection_day = parse_date(row.get("crawl_date"))
+                if collection_day is not None and COLLECTION_START <= collection_day <= COLLECTION_END:
+                    if not valid_result(row):
+                        missing_required += 1
+                    else:
+                        data_end = collection_day - timedelta(days=30)
+                        upload_day = parse_date(row["upload_date"])
+                        if upload_day <= data_end:
+                            day_stats = stats.setdefault(collection_day, {})
+                            ord_day = upload_day.toordinal()
+                            channel_stats = day_stats.get(channel_id)
+                            if channel_stats is None:
+                                day_stats[channel_id] = [1, ord_day, ord_day]
+                            else:
+                                channel_stats[0] += 1
+                                channel_stats[1] = min(channel_stats[1], ord_day)
+                                channel_stats[2] = max(channel_stats[2], ord_day)
+            if checkpoint_path and lines % checkpoint_interval == 0:
+                save_progress(source)
+                print("saved snapshot checkpoint at %d rows" % lines, flush=True)
             if lines % 1_000_000 == 0:
                 elapsed = max(time.time() - started, 0.001)
                 print("video rows %d (%.0f rows/s)" % (lines, lines / elapsed), flush=True)
+        if checkpoint_path:
+            save_progress(source)
     if video_fields is None:
         raise ValueError("video file is empty")
     return stats, video_fields, lines, missing_required
@@ -277,44 +371,101 @@ def topics_in(text, patterns):
     return [topic for topic, pattern in patterns if pattern.search(text)]
 
 
-def collect_sample_posts(video_path, selected, collection_day, patterns):
+def collect_sample_posts(video_path, selected, collection_day, patterns,
+                         checkpoint_path=None, spool_path=None,
+                         checkpoint_interval=CHECKPOINT_INTERVAL):
     selected_set = set(selected)
     data_end = collection_day - timedelta(days=30)
     found = {channel_id: {} for channel_id in selected}
     lines = 0
+    offset = 0
+    spool_offset = 0
+    source_info = source_identity(video_path)
+    parameters = {
+        "collection_day": collection_day.isoformat(),
+        "selected": sorted(selected),
+        "snapshot_cutoff_days": 30,
+    }
+    if checkpoint_path and not spool_path:
+        raise ValueError("sample checkpointing requires a spool path")
+    if checkpoint_path:
+        checkpoint = load_checkpoint(checkpoint_path, source_info, "sample-posts", parameters)
+        if checkpoint:
+            lines = checkpoint["rows"]
+            offset = checkpoint["offset"]
+            spool_offset = checkpoint["spool_offset"]
+            if not os.path.exists(spool_path):
+                raise FileNotFoundError("sample checkpoint spool is missing: %s" % spool_path)
+        else:
+            os.makedirs(os.path.dirname(os.path.abspath(spool_path)), exist_ok=True)
+
+    def save_progress(source_file, spool_file):
+        spool_file.flush()
+        os.fsync(spool_file.fileno())
+        atomic_json(checkpoint_path, {
+            "version": 1,
+            "source": source_info,
+            "phase": "sample-posts",
+            "parameters": parameters,
+            "offset": source_file.tell(),
+            "rows": lines,
+            "spool_offset": spool_file.tell(),
+        })
+
     started = time.time()
     with gzip.open(video_path, "rb") as source:
-        for line in source:
-            lines += 1
-            if lines % 5_000_000 == 0:
-                elapsed = max(time.time() - started, 0.001)
-                print("output scan rows %d (%.0f rows/s)" % (lines, lines / elapsed), flush=True)
-            row = parse_json_line(line)
-            channel_id = row.get("channel_id")
-            if channel_id not in selected_set or parse_date(row.get("crawl_date")) != collection_day:
-                continue
-            if not valid_result(row):
-                continue
-            upload_day = parse_date(row["upload_date"])
-            if upload_day > data_end:
-                continue
-            post_id = row["display_id"]
-            if post_id in found[channel_id]:
-                continue
-            title = str(row.get("title") or "").strip()
-            text = " ".join((title, str(row.get("tags") or ""), str(row.get("description") or "")))
-            found[channel_id][post_id] = {
-                "post_id": post_id,
-                "date": upload_day.isoformat(),
-                "ord": upload_day.toordinal(),
-                "caption": title,
-                "views": int(row["view_count"]),
-                "likes": (int(row["like_count"])
-                          if not isinstance(row.get("like_count"), bool)
-                          and isinstance(row.get("like_count"), (int, float))
-                          and math.isfinite(row["like_count"]) and row["like_count"] >= 0 else ""),
-                "topics": topics_in(text, patterns),
-            }
+        if offset:
+            source.seek(offset)
+        spool_mode = "r+b" if checkpoint_path and os.path.exists(spool_path) else "w+b"
+        with (open(spool_path, spool_mode) if checkpoint_path else tempfile.TemporaryFile()) as spool:
+            if checkpoint_path:
+                spool.truncate(spool_offset)
+                spool.seek(spool_offset)
+            for line in source:
+                lines += 1
+                row = parse_json_line(line)
+                channel_id = row.get("channel_id")
+                if (channel_id in selected_set
+                        and parse_date(row.get("crawl_date")) == collection_day
+                        and valid_result(row)):
+                    upload_day = parse_date(row["upload_date"])
+                    if upload_day <= data_end:
+                        post_id = row["display_id"]
+                        title = str(row.get("title") or "").strip()
+                        text = " ".join((title, str(row.get("tags") or ""),
+                                         str(row.get("description") or "")))
+                        post = {
+                            "post_id": post_id,
+                            "date": upload_day.isoformat(),
+                            "ord": upload_day.toordinal(),
+                            "caption": title,
+                            "views": int(row["view_count"]),
+                            "likes": (int(row["like_count"])
+                                      if not isinstance(row.get("like_count"), bool)
+                                      and isinstance(row.get("like_count"), (int, float))
+                                      and math.isfinite(row["like_count"])
+                                      and row["like_count"] >= 0 else ""),
+                            "topics": topics_in(text, patterns),
+                        }
+                        if checkpoint_path:
+                            spool.write((json.dumps([channel_id, post_id, post],
+                                                    separators=(",", ":")) + "\n").encode())
+                        elif post_id not in found[channel_id]:
+                            found[channel_id][post_id] = post
+                if checkpoint_path and lines % checkpoint_interval == 0:
+                    save_progress(source, spool)
+                    print("saved sample checkpoint at %d rows" % lines, flush=True)
+                if lines % 5_000_000 == 0:
+                    elapsed = max(time.time() - started, 0.001)
+                    print("output scan rows %d (%.0f rows/s)" % (
+                        lines, lines / elapsed), flush=True)
+            if checkpoint_path:
+                save_progress(source, spool)
+    if checkpoint_path:
+        with open(spool_path, "rb") as spool:
+            for line in spool:
+                channel_id, post_id, post = parse_json_line(line)
+                found[channel_id].setdefault(post_id, post)
     return found, lines
 
 
@@ -332,21 +483,30 @@ def downsample_timeline(posts, limit=MAX_POSTS):
     return [posts[i * last_index // (limit - 1)] for i in range(limit)]
 
 
-def main(channel_file, video_file):
+def main(channel_file, video_file, checkpoint_dir=None):
     output_dir = os.path.join(ROOT, "data_real")
     if os.path.exists(output_dir):
         raise FileExistsError("refusing to overwrite existing data_real directory")
     verified_archives = [verify_archive(channel_file), verify_archive(video_file)]
+    if checkpoint_dir is None:
+        checkpoint_dir = os.path.join(os.path.dirname(os.path.abspath(video_file)),
+                                      "youniverse-preparation")
+    os.makedirs(checkpoint_dir, exist_ok=True)
     channels, channel_fields = read_channels(channel_file)
     print("valid channels in supported bands:", len(channels), flush=True)
-    stats, video_fields, scanned_rows, missing_required = collect_snapshot_stats(video_file, channels)
+    stats, video_fields, scanned_rows, missing_required = collect_snapshot_stats(
+        video_file, channels,
+        checkpoint_path=os.path.join(checkpoint_dir, "snapshot-stats.json"),
+    )
     collection_day, eligible, band_counts, diagnostics = choose_collection_date(stats, channels)
     selected, allocations = select_channels(eligible, band_counts, channels)
     categories, patterns, topic_category = load_topic_patterns()
     print("selected collection date:", collection_day.isoformat(), flush=True)
     print("eligible by band:", band_counts, "| selected:", allocations, flush=True)
     found, output_scan_rows = collect_sample_posts(
-        video_file, selected, collection_day, patterns
+        video_file, selected, collection_day, patterns,
+        checkpoint_path=os.path.join(checkpoint_dir, "sample-posts.json"),
+        spool_path=os.path.join(checkpoint_dir, "sample-posts.jsonl"),
     )
 
     creators = []
@@ -478,6 +638,9 @@ def main(channel_file, video_file):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("usage: python src/prepare_youniverse.py CHANNELS.tsv.gz VIDEOS.jsonl.gz")
+    if len(sys.argv) not in (3, 4):
+        raise SystemExit(
+            "usage: python src/prepare_youniverse.py CHANNELS.tsv.gz VIDEOS.jsonl.gz "
+            "[CHECKPOINT_DIR]"
+        )
     main(*sys.argv[1:])
