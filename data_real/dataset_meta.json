@@ -1,0 +1,368 @@
+{
+ "source": "YouNiverse",
+ "source_doi": "10.5281/zenodo.4650046",
+ "source_record_url": "https://zenodo.org/records/4650046",
+ "license": "CC BY 4.0",
+ "language": "English-only source archive",
+ "dataset_vintage": "Published in 2021; video snapshots were crawled in 2019.",
+ "youtube_authorization": "No authorization from YouTube itself was obtained or documented for this project; CC BY 4.0 is the dataset publisher's license.",
+ "attribution": "Manoel Horta Ribeiro and Robert West, YouNiverse: Large-Scale Channel and Video Metadata from English YouTube, Zenodo, 2021, DOI 10.5281/zenodo.4650046.",
+ "changes": "Filtered to one crawl_date, supported subscriber price bands and qualifying channels; retained up to 200 posts per creator using deterministic evenly spaced timeline sampling; retained titles, counts and rule-based topic matches; omitted full descriptions, tags and other source fields.",
+ "channel_file": "df_channels_en.tsv.gz",
+ "video_file": "yt_metadata_en.jsonl.gz",
+ "verified_source_archives": [
+  {
+   "file": "df_channels_en.tsv.gz",
+   "size_bytes": 5960728,
+   "md5": "aa4d90892aeaae40089b5825c87607c8"
+  },
+  {
+   "file": "yt_metadata_en.jsonl.gz",
+   "size_bytes": 13636127630,
+   "md5": "0514b2ee52ffaa2c9c27c539038feb60"
+  }
+ ],
+ "channel_fields": [
+  "category_cc",
+  "join_date",
+  "channel",
+  "name_cc",
+  "subscribers_cc",
+  "videos_cc",
+  "subscriber_rank_sb",
+  "weights"
+ ],
+ "video_fields": [
+  "categories",
+  "channel_id",
+  "crawl_date",
+  "description",
+  "dislike_count",
+  "display_id",
+  "duration",
+  "like_count",
+  "tags",
+  "title",
+  "upload_date",
+  "view_count"
+ ],
+ "collection_window": {
+  "start": "2019-10-29",
+  "end": "2019-11-23"
+ },
+ "collection_date": "2019-11-03",
+ "collection_date_selection": "Highest qualifying creator count within the documented window; latest date wins ties.",
+ "data_start": "2006-06-10",
+ "data_end": "2019-10-04",
+ "snapshot_cutoff_days": 30,
+ "observation_lag_days": 7,
+ "n_creators": 320,
+ "n_eligible_creators_before_sample": 7179,
+ "n_posts": 52878,
+ "n_posts_before_timeline_sampling": 191401,
+ "min_posts_per_creator": 43,
+ "max_posts_per_creator": 200,
+ "n_posts_without_likes": 1227,
+ "n_posts_without_topic_matches": 36927,
+ "min_creator_span_days": 387,
+ "max_creator_span_days": 4863,
+ "first_post_date": "2006-06-10",
+ "last_post_date": "2019-10-04",
+ "price_bands": {
+  "labels": [
+   "10000-49999",
+   "50000-249999",
+   "250000-999999",
+   "1000000+"
+  ],
+  "eligible_before_sample": [
+   3748,
+   2174,
+   875,
+   382
+  ],
+  "sampled": [
+   169,
+   96,
+   39,
+   16
+  ],
+  "rate_card_prices_inr": [
+   12000,
+   40000,
+   120000,
+   300000
+  ]
+ },
+ "topic_method": "Case-insensitive whole-term matches against the repository topic taxonomy in video title, tags and description; these are inferred features, not source labels.",
+ "json_parser": "orjson",
+ "risk_labels_available": false,
+ "risk_labels_complete": false,
+ "risk_label_note": "YouNiverse does not provide content-risk labels; no risk labels were inferred or generated.",
+ "seed": 42,
+ "video_rows_scanned_first_pass": 72924794,
+ "video_rows_scanned_output_pass": 72924794,
+ "candidate_rows_missing_required_fields": 654,
+ "observed_collection_dates": [
+  {
+   "date": "2019-10-31",
+   "eligible_creators": 6562,
+   "eligible_by_band": [
+    3496,
+    1961,
+    780,
+    325
+   ]
+  },
+  {
+   "date": "2019-11-06",
+   "eligible_creators": 1126,
+   "eligible_by_band": [
+    576,
+    341,
+    133,
+    76
+   ]
+  },
+  {
+   "date": "2019-11-19",
+   "eligible_creators": 6828,
+   "eligible_by_band": [
+    3635,
+    2055,
+    832,
+    306
+   ]
+  },
+  {
+   "date": "2019-11-03",
+   "eligible_creators": 7179,
+   "eligible_by_band": [
+    3748,
+    2174,
+    875,
+    382
+   ]
+  },
+  {
+   "date": "2019-11-17",
+   "eligible_creators": 5556,
+   "eligible_by_band": [
+    2925,
+    1676,
+    685,
+    270
+   ]
+  },
+  {
+   "date": "2019-11-13",
+   "eligible_creators": 3504,
+   "eligible_by_band": [
+    1851,
+    1041,
+    437,
+    175
+   ]
+  },
+  {
+   "date": "2019-10-30",
+   "eligible_creators": 6454,
+   "eligible_by_band": [
+    3295,
+    1991,
+    819,
+    349
+   ]
+  },
+  {
+   "date": "2019-11-22",
+   "eligible_creators": 3774,
+   "eligible_by_band": [
+    1995,
+    1130,
+    457,
+    192
+   ]
+  },
+  {
+   "date": "2019-11-20",
+   "eligible_creators": 5553,
+   "eligible_by_band": [
+    2933,
+    1658,
+    679,
+    283
+   ]
+  },
+  {
+   "date": "2019-11-08",
+   "eligible_creators": 4759,
+   "eligible_by_band": [
+    2563,
+    1397,
+    575,
+    224
+   ]
+  },
+  {
+   "date": "2019-11-05",
+   "eligible_creators": 1557,
+   "eligible_by_band": [
+    807,
+    492,
+    175,
+    83
+   ]
+  },
+  {
+   "date": "2019-11-12",
+   "eligible_creators": 4593,
+   "eligible_by_band": [
+    2413,
+    1403,
+    555,
+    222
+   ]
+  },
+  {
+   "date": "2019-11-04",
+   "eligible_creators": 6898,
+   "eligible_by_band": [
+    3677,
+    2035,
+    823,
+    363
+   ]
+  },
+  {
+   "date": "2019-11-11",
+   "eligible_creators": 4658,
+   "eligible_by_band": [
+    2479,
+    1398,
+    532,
+    249
+   ]
+  },
+  {
+   "date": "2019-11-01",
+   "eligible_creators": 6405,
+   "eligible_by_band": [
+    3344,
+    1907,
+    832,
+    322
+   ]
+  },
+  {
+   "date": "2019-11-07",
+   "eligible_creators": 4481,
+   "eligible_by_band": [
+    2353,
+    1350,
+    546,
+    232
+   ]
+  },
+  {
+   "date": "2019-11-02",
+   "eligible_creators": 7086,
+   "eligible_by_band": [
+    3724,
+    2087,
+    915,
+    360
+   ]
+  },
+  {
+   "date": "2019-11-15",
+   "eligible_creators": 3502,
+   "eligible_by_band": [
+    1817,
+    1070,
+    438,
+    177
+   ]
+  },
+  {
+   "date": "2019-11-18",
+   "eligible_creators": 4735,
+   "eligible_by_band": [
+    2565,
+    1367,
+    585,
+    218
+   ]
+  },
+  {
+   "date": "2019-11-14",
+   "eligible_creators": 4902,
+   "eligible_by_band": [
+    2597,
+    1425,
+    600,
+    280
+   ]
+  },
+  {
+   "date": "2019-11-21",
+   "eligible_creators": 2666,
+   "eligible_by_band": [
+    1427,
+    790,
+    307,
+    142
+   ]
+  },
+  {
+   "date": "2019-11-23",
+   "eligible_creators": 2731,
+   "eligible_by_band": [
+    1475,
+    803,
+    311,
+    142
+   ]
+  },
+  {
+   "date": "2019-11-10",
+   "eligible_creators": 3135,
+   "eligible_by_band": [
+    1653,
+    920,
+    391,
+    171
+   ]
+  },
+  {
+   "date": "2019-11-16",
+   "eligible_creators": 2503,
+   "eligible_by_band": [
+    1332,
+    755,
+    292,
+    124
+   ]
+  },
+  {
+   "date": "2019-10-29",
+   "eligible_creators": 1539,
+   "eligible_by_band": [
+    772,
+    482,
+    190,
+    95
+   ]
+  },
+  {
+   "date": "2019-11-09",
+   "eligible_creators": 5,
+   "eligible_by_band": [
+    5,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}
