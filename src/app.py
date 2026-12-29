@@ -198,14 +198,12 @@ class Handler(BaseHTTPRequestHandler):
             cookie = None
         if cookie and SESSION_ID_RE.fullmatch(cookie):
             self.session_id = cookie
-            self.new_session = False
         else:
             self.session_id = str(uuid.uuid4())
-            self.new_session = True
         return self.session_id
 
     def _session_cookie(self):
-        if not getattr(self, "new_session", False):
+        if not hasattr(self, "session_id"):
             return
         secure = os.environ.get("VERCEL") == "1" or self.headers.get("X-Forwarded-Proto") == "https"
         value = "%s=%s; Path=/; Max-Age=%d; HttpOnly; SameSite=Lax" % (

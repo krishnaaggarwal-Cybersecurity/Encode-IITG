@@ -1,7 +1,10 @@
 import json
 import os
+import sqlite3
 import tempfile
+import time
 import unittest
+from unittest.mock import patch
 
 from src.session_store import (
     SESSION_TTL_SECONDS,
@@ -48,26 +51,47 @@ class SQLiteSessionStoreTests(unittest.TestCase):
             self.store.save(SESSION_A, stale)
         self.assertEqual(self.store.load(SESSION_A)["brief"], {"brand": "new"})
 
+    def test_active_reads_refresh_the_session_expiration(self):
+        store = SQLiteSessionStore(self.path, ttl_seconds=60)
+        store.save(SESSION_A, store.load(SESSION_A))
+        with sqlite3.connect(self.path) as db:
+            before = db.execute(
+                "SELECT expires_at FROM sessions WHERE session_id = ?", (SESSION_A,)
+            ).fetchone()[0]
+
+        with patch("src.session_store.time.time", return_value=time.time() + 10):
+            store.load(SESSION_A)
+
+        with sqlite3.connect(self.path) as db:
+            after = db.execute(
+                "SELECT expires_at FROM sessions WHERE session_id = ?", (SESSION_A,)
+            ).fetchone()[0]
+        self.assertEqual(after, before + 10)
+
 
 class UpstashSessionStoreTests(unittest.TestCase):
     def test_save_uses_compare_and_set_with_ttl(self):
         store = UpstashSessionStore("https://example.upstash.io", "test-token")
         commands = []
+        stored = {"revision": 4, "plan_id": 0}
         def fake_command(command):
             commands.append(command)
-            return None if command[0] == "GET" else 1
+            return json.dumps(stored) if command[0] == "GET" else 1
         store._command = fake_command
         state = store.load(SESSION_A)
         state["plan_id"] = 1
 
         saved = store.save(SESSION_A, state)
 
-        self.assertEqual(saved["_revision"], 1)
+        self.assertEqual(saved["_revision"], 5)
         self.assertEqual(commands[0][0], "GET")
-        self.assertEqual(commands[1][0], "EVAL")
-        self.assertEqual(commands[1][3], "spend-it-right:session:" + SESSION_A)
-        self.assertEqual(commands[1][-1], str(SESSION_TTL_SECONDS))
-        self.assertEqual(json.loads(commands[1][5])["plan_id"], 1)
+        self.assertEqual(commands[1], ["EXPIRE", "spend-it-right:session:" + SESSION_A,
+                                       str(SESSION_TTL_SECONDS)])
+        self.assertEqual(commands[2][0], "EVAL")
+        self.assertEqual(commands[2][3], "spend-it-right:session:" + SESSION_A)
+        self.assertEqual(commands[2][4], "4")
+        self.assertEqual(commands[2][-1], str(SESSION_TTL_SECONDS))
+        self.assertEqual(json.loads(commands[2][5])["plan_id"], 1)
 
     def test_vercel_without_durable_store_fails_closed(self):
         self.assertIsNone(create_session_store({"VERCEL": "1"}))

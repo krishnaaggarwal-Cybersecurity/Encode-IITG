@@ -75,6 +75,11 @@ class SQLiteSessionStore:
                 "WHERE session_id = ? AND expires_at > ?",
                 (session_id, now),
             ).fetchone()
+            if row is not None:
+                db.execute(
+                    "UPDATE sessions SET expires_at = ? WHERE session_id = ?",
+                    (now + self.ttl_seconds, session_id),
+                )
         if row is None:
             return empty_state()
         return _state_with_revision(json.loads(row["state_json"]), row["revision"])
@@ -149,6 +154,8 @@ class UpstashSessionStore:
     def load(self, session_id):
         raw = self._command(["GET", self._key(session_id)])
         if raw is None:
+            return empty_state()
+        if int(self._command(["EXPIRE", self._key(session_id), str(self.ttl_seconds)]) or 0) != 1:
             return empty_state()
         stored = json.loads(raw)
         revision = int(stored.pop("revision", 0))
