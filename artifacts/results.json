@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26",
+ "generated_at": "2026-12-29",
  "intel": {
   "trained_creators": {
    "n_posts": 5079,
@@ -8,13 +8,13 @@
    "baseline_mae": 0.40231877809241423,
    "bootstrap": {
     "mean": 0.041170434046464546,
-    "ci_low": 0.03652347467762419,
+    "ci_low": 0.0365234746776242,
     "ci_high": 0.04607160711045769,
     "clear_win": true,
     "n_creators": 275
    },
    "range_coverage": 0.7804685961803505,
-   "range_width": 1.09014999203626,
+   "range_width": 1.0901499920362598,
    "baseline_range_width": 1.1932261912347888,
    "baseline_range_coverage": 0.7635361291592834
   },
@@ -22,11 +22,11 @@
    "n_posts": 596,
    "n_creators": 32,
    "model_mae": 0.36098425627534,
-   "baseline_mae": 0.40514492327345714,
+   "baseline_mae": 0.40514492327345725,
    "bootstrap": {
-    "mean": 0.04419146070029365,
+    "mean": 0.044191460700293644,
     "ci_low": 0.028825945778133764,
-    "ci_high": 0.057818533645073916,
+    "ci_high": 0.05781853364507391,
     "clear_win": true,
     "n_creators": 31
    },
@@ -35,8 +35,8 @@
   },
   "unseen_three_posts_only": {
    "n_posts": 596,
-   "model_mae": 0.38804841363293985,
-   "baseline_mae": 0.40514492327345714,
+   "model_mae": 0.3880484136329399,
+   "baseline_mae": 0.40514492327345725,
    "range_coverage": 0.7416107382550335,
    "note": "report only; influences no points"
   },
@@ -516,6 +516,190 @@
      "planner_baseline": 6089377,
      "most_followed": 5119922
     },
+    "plans": {
+     "full": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C247",
+       "posts": 3
+      },
+      {
+       "creator_id": "C288",
+       "posts": 1
+      }
+     ],
+     "no_trend": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C247",
+       "posts": 3
+      },
+      {
+       "creator_id": "C288",
+       "posts": 1
+      }
+     ],
+     "no_intel": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C247",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C288",
+       "posts": 1
+      }
+     ],
+     "no_auditor": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C247",
+       "posts": 3
+      },
+      {
+       "creator_id": "C288",
+       "posts": 1
+      }
+     ],
+     "planner_baseline": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C247",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C288",
+       "posts": 1
+      }
+     ],
+     "most_followed": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C269",
+       "posts": 1
+      },
+      {
+       "creator_id": "C319",
+       "posts": 1
+      },
+      {
+       "creator_id": "C031",
+       "posts": 1
+      },
+      {
+       "creator_id": "C215",
+       "posts": 1
+      }
+     ]
+    },
+    "disagreements": [
+     {
+      "creator_id": "C137",
+      "name": "Diya Das",
+      "split": "Trend Scout favours, Influencer Intel doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d71.02 over 4 weeks (pool median \u00d70.96)",
+       "influencer_intel": "expected 2188005 views per post (0.96x usual)",
+       "campaign_auditor": "trust 0.84"
+      },
+      "resolution": "Trend bonus (x1.03) applied but the creator's own expected result stays below their usual; kept for topic reach.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C241",
+      "name": "Karan Kapoor",
+      "split": "Trend Scout favours, Influencer Intel doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d71.04 over 4 weeks (pool median \u00d70.96)",
+       "influencer_intel": "expected 2127319 views per post (0.96x usual)",
+       "campaign_auditor": "trust 0.85"
+      },
+      "resolution": "Trend bonus (x1.05) applied but the creator's own expected result stays below their usual; kept for topic reach.",
+      "chosen": true
+     }
+    ],
     "full_expected": {
      "low": 3326461.3,
      "base": 5789750.5,
@@ -533,6 +717,178 @@
      "planner_baseline": 6350622,
      "most_followed": 5009690
     },
+    "plans": {
+     "full": [
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C002",
+       "posts": 1
+      },
+      {
+       "creator_id": "C288",
+       "posts": 1
+      }
+     ],
+     "no_trend": [
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C002",
+       "posts": 1
+      },
+      {
+       "creator_id": "C288",
+       "posts": 1
+      }
+     ],
+     "no_intel": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C288",
+       "posts": 3
+      },
+      {
+       "creator_id": "C312",
+       "posts": 1
+      }
+     ],
+     "no_auditor": [
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C288",
+       "posts": 3
+      },
+      {
+       "creator_id": "C108",
+       "posts": 3
+      }
+     ],
+     "planner_baseline": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C002",
+       "posts": 1
+      },
+      {
+       "creator_id": "C288",
+       "posts": 1
+      }
+     ],
+     "most_followed": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C269",
+       "posts": 1
+      },
+      {
+       "creator_id": "C319",
+       "posts": 1
+      },
+      {
+       "creator_id": "C031",
+       "posts": 1
+      },
+      {
+       "creator_id": "C215",
+       "posts": 1
+      }
+     ]
+    },
+    "disagreements": [
+     {
+      "creator_id": "C303",
+      "name": "Rohan Das",
+      "split": "Trend Scout favours, Influencer Intel doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d71.02 over 4 weeks (pool median \u00d70.96)",
+       "influencer_intel": "expected 139701 views per post (0.86x usual)",
+       "campaign_auditor": "trust 0.85"
+      },
+      "resolution": "Trend bonus (x1.04) applied but the creator's own expected result stays below their usual; kept for topic reach.",
+      "chosen": true
+     }
+    ],
     "full_expected": {
      "low": 3051496.0,
      "base": 5276352.0,
@@ -550,6 +906,170 @@
      "planner_baseline": 5093513,
      "most_followed": 3818901
     },
+    "plans": {
+     "full": [
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      }
+     ],
+     "no_trend": [
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      }
+     ],
+     "no_intel": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      }
+     ],
+     "no_auditor": [
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      }
+     ],
+     "planner_baseline": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      }
+     ],
+     "most_followed": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C269",
+       "posts": 1
+      },
+      {
+       "creator_id": "C319",
+       "posts": 1
+      },
+      {
+       "creator_id": "C031",
+       "posts": 1
+      },
+      {
+       "creator_id": "C215",
+       "posts": 1
+      }
+     ]
+    },
+    "disagreements": [
+     {
+      "creator_id": "C303",
+      "name": "Rohan Das",
+      "split": "Trend Scout favours, Influencer Intel doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.99 over 4 weeks (pool median \u00d70.94)",
+       "influencer_intel": "expected 151455 views per post (0.93x usual)",
+       "campaign_auditor": "trust 0.84"
+      },
+      "resolution": "Trend bonus (x1.03) applied but the creator's own expected result stays below their usual; kept for topic reach.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C283",
+      "name": "Kabir Patel",
+      "split": "Trend Scout favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d71.04 over 4 weeks (pool median \u00d70.94)",
+       "influencer_intel": "expected 56185 views per post (0.95x usual)",
+       "campaign_auditor": "trust 0.62 (sudden jump: 2 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.83 and trend multiplier 1.06. Auditor veto applies below 0.30.",
+      "chosen": true
+     }
+    ],
     "full_expected": {
      "low": 3175678.8,
      "base": 5491940.2,
@@ -567,6 +1087,145 @@
      "planner_baseline": 5978286,
      "most_followed": 4857735
     },
+    "plans": {
+     "full": [
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      }
+     ],
+     "no_trend": [
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      }
+     ],
+     "no_intel": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      }
+     ],
+     "no_auditor": [
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C043",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      }
+     ],
+     "planner_baseline": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      }
+     ],
+     "most_followed": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C241",
+       "posts": 1
+      },
+      {
+       "creator_id": "C269",
+       "posts": 1
+      },
+      {
+       "creator_id": "C319",
+       "posts": 1
+      },
+      {
+       "creator_id": "C031",
+       "posts": 1
+      },
+      {
+       "creator_id": "C215",
+       "posts": 1
+      }
+     ]
+    },
+    "disagreements": [],
     "full_expected": {
      "low": 2946334.7,
      "base": 5089143.8,
@@ -584,6 +1243,209 @@
      "planner_baseline": 3679256,
      "most_followed": 1913087
     },
+    "plans": {
+     "full": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C079",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C288",
+       "posts": 1
+      },
+      {
+       "creator_id": "C212",
+       "posts": 2
+      }
+     ],
+     "no_trend": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C079",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C288",
+       "posts": 1
+      },
+      {
+       "creator_id": "C212",
+       "posts": 2
+      }
+     ],
+     "no_intel": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C079",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C043",
+       "posts": 1
+      },
+      {
+       "creator_id": "C301",
+       "posts": 2
+      }
+     ],
+     "no_auditor": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C079",
+       "posts": 3
+      },
+      {
+       "creator_id": "C043",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C002",
+       "posts": 1
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C288",
+       "posts": 1
+      },
+      {
+       "creator_id": "C212",
+       "posts": 2
+      }
+     ],
+     "planner_baseline": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C002",
+       "posts": 2
+      },
+      {
+       "creator_id": "C303",
+       "posts": 3
+      },
+      {
+       "creator_id": "C079",
+       "posts": 3
+      },
+      {
+       "creator_id": "C043",
+       "posts": 3
+      },
+      {
+       "creator_id": "C283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C194",
+       "posts": 1
+      },
+      {
+       "creator_id": "C301",
+       "posts": 2
+      }
+     ],
+     "most_followed": [
+      {
+       "creator_id": "C137",
+       "posts": 1
+      },
+      {
+       "creator_id": "C278",
+       "posts": 1
+      },
+      {
+       "creator_id": "C269",
+       "posts": 1
+      },
+      {
+       "creator_id": "C319",
+       "posts": 1
+      },
+      {
+       "creator_id": "C314",
+       "posts": 1
+      },
+      {
+       "creator_id": "C215",
+       "posts": 1
+      }
+     ]
+    },
+    "disagreements": [],
     "full_expected": {
      "low": 2405997.9,
      "base": 4154730.5,
@@ -592,6 +1454,23 @@
     "full_spent": 1000000.0
    }
   ],
+  "live_example": {
+   "date": "2026-12-24",
+   "disagreements": [
+    {
+     "creator_id": "C283",
+     "name": "Kabir Patel",
+     "split": "Influencer Intel favours, Campaign Auditor doubts",
+     "agents": {
+      "trend_scout": "topic growth \u00d70.89 over 4 weeks (pool median \u00d70.89)",
+      "influencer_intel": "expected 52183 views per post (1.06x usual)",
+      "campaign_auditor": "trust 0.56 (sudden jump: 2 post(s) at 3x or more of usual within 14 days)"
+     },
+     "resolution": "Kept, but value cut by trust multiplier 0.80 and trend multiplier 1.00. Auditor veto applies below 0.30.",
+     "chosen": true
+    }
+   ]
+  },
   "totals": {
    "full": 27361885,
    "no_trend": 27361885,
@@ -703,8 +1582,8 @@
    }
   },
   "planner_timing_ms": {
-   "mean": 288.14239501953125,
-   "max": 535.1471900939941
+   "mean": 810.0820541381836,
+   "max": 1511.9290351867676
   },
   "llm_cost_per_plan_inr": 0.0,
   "llm_cost_note": "Rules-based language layer has zero API cost. With an LLM key, cost is reported per plan in the app."
@@ -1199,6 +2078,6 @@
     ]
    }
   },
-  "test_seconds": 27.7
+  "test_seconds": 86.7
  }
 }

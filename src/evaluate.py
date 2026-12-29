@@ -420,6 +420,7 @@ def main():
                                    for c in plans[v].get("creators", []))
         row["plans"] = {v: [{"creator_id": c["creator_id"], "posts": c["posts"]}
                             for c in plans[v].get("creators", [])] for v in variants}
+        row["disagreements"] = plans["full"].get("disagreements", [])
         row["full_expected"] = plans["full"].get("expected", {})
         row["full_spent"] = plans["full"].get("spent", 0)
         per_date.append(row)
@@ -480,7 +481,14 @@ def main():
     results["spending"] = {
         "brief": BRIEF_BACKTEST, "budget": BUDGET,
         "per_date": [{"date": r["date"], "totals": r["totals"],
+                      "plans": r["plans"], "disagreements": r["disagreements"],
                       "full_expected": r["full_expected"], "full_spent": r["full_spent"]} for r in per_date],
+        "live_example": {
+            "date": LIVE_DATE.isoformat(),
+            "disagreements": make_plan(
+                plan_inputs[LIVE_DATE.isoformat()], BRIEF_BACKTEST, BUDGET, baseline
+            ).get("disagreements", []),
+        },
         "totals": totals_by_variant,
         "bootstrap_full_vs": boot,
         "altered_test": {"per_date": altered_rows, "totals": alt_tot},

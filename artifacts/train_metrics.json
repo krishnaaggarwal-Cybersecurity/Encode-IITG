@@ -15,7 +15,7 @@
   "model": 0.33983096511852834,
   "baseline": 0.3783226790265211
  },
- "calibration_offset": 0.30416697938764137,
+ "calibration_offset": 0.3041669793876413,
  "range_scale": 0.44999999999999996,
  "tuning_coverage": 0.8000304367676153,
  "baseline_range": {
@@ -75,5 +75,5 @@
   "topic_share": 1443.96,
   "log_creator_mean": 147.5
  },
- "train_seconds": 58.0
+ "train_seconds": 198.0
 }
