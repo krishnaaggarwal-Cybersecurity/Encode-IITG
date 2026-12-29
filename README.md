@@ -1,5 +1,7 @@
 # Spend It Right — creator spending planner
 
+> **Competition status: incomplete.** The checked-in dataset and saved scores are synthetic, not publicly collected creator data. On 2026-12-29, the intended YouTube API collection/use was checked against YouTube's current policies and found incompatible absent explicit compliance approval. No YouTube data was collected in this work. Do not present the synthetic results as evidence on real creators.
+
 An AI system that takes a campaign brief and a fixed budget, and returns a creator spending plan a brand manager can question, trust and approve. Three agents (Trend Scout, Influencer Intel, Campaign Auditor) answer different questions, a planner settles their disagreements and splits the budget, and a language layer reads the brief and answers follow-up questions.
 
 Run it: `python src/app.py` → open http://127.0.0.1:8765
@@ -18,6 +20,8 @@ python src/app.py            # web prototype on http://127.0.0.1:8765
 ## Deploy to Vercel
 
 Import this repository in Vercel with the repository root (`./`) as the project root and the **Other** framework preset. No build command is needed: Vercel installs `requirements.txt` and serves `api/index.py`. The checked-in `vercel.json` routes the frontend and API through that function, and includes the app's data and artifacts in its bundle. After deployment, `/api/health` should return `{"ok":true,...}`.
+
+**Persistent visitor state is required on Vercel.** Create an Upstash Redis database (for example through the Vercel marketplace integration) and set `KV_REST_API_URL` and `KV_REST_API_TOKEN` for the deployment. `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are also accepted. Do not commit these values. Without durable storage, `/api/health` returns 503 and plan/chat/approval writes fail closed rather than sharing ephemeral process state. Locally, sessions use the ignored `data/sessions.sqlite3` file. Plans expire after 30 days; the browser identifier is a random, HttpOnly, SameSite cookie (Secure on HTTPS). There is no account login: state is isolated per browser cookie, not synchronized across a visitor's devices.
 
 ## What the app does
 
@@ -53,6 +57,13 @@ Every figure shown or spoken comes from the trained models, the data or the plan
 
 - Default: a **rules-based language layer** (`src/llm.py`) reads the brief, detects budget changes, answers questions and composes replies. Cost per plan: **₹0**; speed: reported per plan in the app (about 1–3 s for a full live plan including sensitivity checks).
 - Optional LLM: set `LLM_API_KEY` (or `OPENAI_API_KEY`), `LLM_MODEL`, optional `LLM_BASE_URL` (any OpenAI-compatible chat completions API, e.g. OpenAI or BytePlus ModelArk). Then a language model reads the brief and rephrases answers from planner facts only, and the app reports tokens and rupee cost for each plan. See `.env.example`.
+- The current checked-in benchmark has **not** run the required prompted-language-model baseline on 200 final-test posts. The rules fallback is not that baseline. Do not claim otherwise.
+
+## Data-use blocker
+
+The official [YouTube API Developer Policies](https://developers.google.com/youtube/terms/developer-policies#e.-handling-youtube-data-and-content) prohibit aggregating API data across unrelated content owners (except the narrow same-owner case), cap storage of non-authorized API data at 30 days, and impose approval requirements for additional derived metrics/data storage. The [policy guide](https://developers.google.com/youtube/terms/developer-policies-guide#additional-policies-for-derived-metrics-and-data-storage) says those additional permissions require an audited developer and explicit approval. This project has no approval evidence, and its cross-creator historical performance scoring is not an allowed use absent that approval. `src/fetch_youtube.py` was not run and must not be used for this task without that approval.
+
+The [UCI Facebook Metrics dataset](https://archive.ics.uci.edu/dataset/368/facebook+metrics) is CC BY 4.0, but contains 500 posts from one page in 2014. It does not meet the challenge's 300-creators, 40-posts-per-creator, 12-month or three-price-band requirements. It is documented only as a limited alternative, not adopted. See `DATA_NOTE.md`.
 
 ## Test results (final test, last 8 weeks; from `artifacts/results.json`)
 
@@ -104,11 +115,17 @@ python src/app.py         # web app (default http://127.0.0.1:8765; set SIR_PORT
 
 ## Declared tools, libraries and models
 
-- Python 3, numpy (all models and the server use the standard library otherwise).
+- Python 3.10+, numpy (all models and the server use the standard library otherwise); browser client is vanilla HTML/CSS/JavaScript.
+- Session persistence: SQLite locally; Upstash Redis REST API on Vercel (deployment configuration required).
 - No pre-trained model is used for the numeric predictions; Influencer Intel is trained from scratch in this repository.
 - Optional language model for reading/phrasing: whatever the user configures through `LLM_API_KEY` / `LLM_MODEL` (none configured by default; the rules layer runs).
 - Dataset: synthetic, generated by `src/data_gen.py` (see `DATA_NOTE.md`).
-- AI coding tool: built with Freebuff.
+- AI coding tools: Freebuff (original prototype, as documented) and GitHub Copilot App (this readiness work).
+
+## Submission notes
+
+- Reproduction command: `python src/run_all.py` (rebuilds the synthetic dataset, models and saved evaluations; it was not rerun during the current policy-blocked work).
+- Interim report, two-minute demo script and judge Q&A: `docs/REPORT.md`, `docs/DEMO_SCRIPT.md`, `docs/JUDGE_QA.md`. The report is not a final competition report or PDF: it uses the pre-existing synthetic artifacts and states the outstanding data/LLM gaps.
 
 ## Limits stated plainly
 
