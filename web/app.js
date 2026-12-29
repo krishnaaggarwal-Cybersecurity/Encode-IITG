@@ -14,24 +14,27 @@ const stat=(k,v,s,c='')=>`<div class="stat ${c}"><div class="kv">${k}</div><div 
 
 function renderChips(b){
   if(!b)return;
-  $('#briefChips').innerHTML=[b.goal,b.audience,...(b.categories||b.topics||[]),...(b.avoid_risks||[]).map(a=>'Avoid: '+a.replace(/_/g,' '))]
+  $('#briefChips').innerHTML=[b.goal,b.audience,...(b.target_categories||b.categories||b.topics||[]),...(b.avoid_risks||[]).map(a=>'Avoid: '+a.replace(/_/g,' '))]
     .filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('');
 }
-function renderPlan(p,approved){
+function renderPlan(p,approved,meta){
   const el=$('#tab-plan');
   if(p.error){el.innerHTML=`<div class="error-box">${esc(p.error)}</div>`;return;}
   const e=p.expected;
   el.innerHTML=`<div class="hero">
     ${stat('Budget',rs(p.budget),'for this plan')}
     ${stat('Planned spend',rs(p.spent),rs(p.left)+' unspent')}
-    ${stat('Expected views',num(e.base),`per-post lows add to ${num(e.low)}, highs to ${num(e.high)}`)}
+    ${stat('Expected views',num(e.base),`80% range ${num(e.low)}–${num(e.high)}`)}
     ${stat('Creators',p.n_creators,p.n_mega+' with 10 lakh+ followers')}</div>
+  ${meta?.llm?`<p class="plan-meta">Plan built in ${esc(meta.elapsed_ms)} ms · language layer: ${esc(meta.llm.mode)}, ${esc(meta.llm.model)} · cost ${rs(meta.llm.cost_inr)}</p>`:''}
   <div class="card approve-row" id="approval"></div>
   ${card('What would change this plan',`<ul class="reasons">${p.what_would_change.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)}
   <h2>Creators to back</h2>
   ${p.creators.map((c,i)=>card(`${i+1}. ${esc(c.name)} <span class="creator-handle">${esc(c.handle)} · ${esc(c.creator_id)}</span>`,
     `<p><b>${rs(c.cost)}</b> for ${c.posts} post(s), ${num(c.followers)} followers</p>
      <p>Expected per post: <b>${num(c.expected.base)}</b> (80% range ${num(c.expected.low)} to ${num(c.expected.high)})</p>
+     <p class="risk-line">Campaign Auditor trust: <b>${num((c.agents?.campaign_auditor?.trust??0)*100)}%</b>${c.agents?.campaign_auditor?.flags?.length?` · ${c.agents.campaign_auditor.flags.map(esc).join('; ')}`:' · no flags recorded'}</p>
+     <details class="evidence-details"><summary>Evidence used</summary>${tree(c.evidence)}</details>
      <ul class="reasons">${c.reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)).join('')}
   ${card('Where the agents disagreed',p.disagreements.map(d=>`<div class="conflict"><b>${esc(d.name)} (${esc(d.creator_id)})</b>: ${esc(d.split)}${tree(d.agents)}<p>${esc(d.resolution)}</p></div>`).join('')||'No disagreements in this plan.')}
   ${card('Strongest rejected',p.rejected.map(r=>`<p><b>${esc(r.name)}</b> (${esc(r.creator_id)}): ${esc(r.reason)}</p>`).join(''))}`;
@@ -51,7 +54,7 @@ async function build(){
   const b=$('#buildBtn'); b.disabled=true; b.textContent='Building…';
   try{
     const d=await api('/api/plan',{brief_text:$('#briefText').value,budget:$('#budgetInput').value});
-    renderChips(d.brief); renderPlan(d.plan,d.approved);
+    renderChips(d.brief); renderPlan(d.plan,d.approved,d.meta);
   }catch(x){$('#tab-plan').innerHTML=`<div class="error-box">${esc(x.message)}</div>`;}
   b.disabled=false; b.textContent='Build spending plan';
 }
@@ -66,7 +69,7 @@ async function ask(message){
       d=await api('/api/chat',{message});
     }
     say(d.reply,'assistant bot');
-    if(d.changed){renderChips(d.brief);renderPlan(d.plan,d.approved);$('#budgetInput').value=d.budget;}
+    if(d.changed){renderChips(d.brief);renderPlan(d.plan,d.approved,d.state?.plan_meta);$('#budgetInput').value=d.budget;}
   }catch(x){say(x.message,'assistant bot');}
 }
 const chips=(box,items,fn)=>items.forEach(([label,value])=>{
@@ -86,6 +89,15 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   chips('#chatSuggest',['Where do the agents disagree?','What would change the plan?','Cut the budget to ₹6,00,000'].map(x=>[x,x]),ask);
   $('#tab-results').innerHTML=fold(m.results);
   $('#tab-data').innerHTML=fold({dataset:m.dataset_meta,split:m.split,limits:m.constraints,rate_card:m.rate_card});
-  $('#briefText').value=m.samples[0].text;
-  build();
+  const saved=await api('/api/state');
+  if(saved.plan){
+    $('#briefText').value=saved.brief?.brief_text||m.samples[0].text;
+    $('#budgetInput').value=saved.budget;
+    renderChips(saved.brief);
+    renderPlan(saved.plan,saved.approved,saved.plan_meta);
+    (saved.history||[]).forEach(item=>say(item.text,item.role==='manager'?'manager user':'assistant bot'));
+  }else{
+    $('#briefText').value=m.samples[0].text;
+    build();
+  }
 })().catch(x=>$('#tab-plan').innerHTML=`<div class="error-box">${esc(x.message)}</div>`);

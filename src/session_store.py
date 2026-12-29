@@ -26,6 +26,7 @@ def empty_state():
         "budget": 1_000_000,
         "exclude": [],
         "plan": None,
+        "plan_meta": None,
         "plan_id": 0,
         "approved": None,
         "prev_budget": 1_000_000,
