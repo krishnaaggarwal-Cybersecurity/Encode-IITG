@@ -85,6 +85,10 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
 });
 (async()=>{
   const m=await api('/api/meta');
+  const dataset=m.dataset_meta||{};
+  $('#dataNotice').innerHTML=dataset.source==='YouNiverse'
+    ?`<strong>Historical English-only data:</strong> YouNiverse, ${esc(dataset.collection_date||'collection date unavailable')} snapshot; CC BY 4.0. No authorization from YouTube itself is documented for this project. Content risk is unscored; review original sources before acting.`
+    :'<strong>Synthetic demonstration data:</strong> benchmark results do not establish performance on real creators.';
   const riskStatus=m.train_metrics?.content_classifier?.status==='unavailable'||m.dataset_meta?.risk_labels_available===false
     ?'Content risk unscored · review before approval'
     :m.train_metrics?.content_classifier?.status==='evaluated'?'Content risk classifier available':'Content risk status unknown';
@@ -92,7 +96,7 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   chips('#sampleRow',m.samples.map(s=>[s.name,s.text]),v=>$('#briefText').value=v);
   chips('#chatSuggest',['Where do the agents disagree?','What would change the plan?','Cut the budget to ₹6,00,000'].map(x=>[x,x]),ask);
   $('#tab-results').innerHTML=fold(m.results);
-  $('#tab-data').innerHTML=fold({dataset:m.dataset_meta,split:m.split,limits:m.constraints,rate_card:m.rate_card});
+  $('#tab-data').innerHTML=fold({dataset:dataset,split:m.split,limits:m.constraints,rate_card:m.rate_card});
   const saved=await api('/api/state');
   if(saved.plan){
     $('#briefText').value=saved.brief?.brief_text||m.samples[0].text;
