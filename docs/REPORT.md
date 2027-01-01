@@ -1,50 +1,40 @@
 # Spend It Right — competition readiness report
 
-**Status: incomplete for competition submission.** This report records a verified synthetic-data run and a compliance hold on the proposed real-data source. Synthetic results are not evidence of performance on real creators.
+**Status: real-data prototype evaluated; competition/platform authorization remains unresolved.** The current artifacts use a sampled YouNiverse dataset, not the repository's synthetic data. Results below are measured from this sample and are not claims about current YouTube performance or causal campaign lift.
 
-## Data source, licence and use decision
+## Dataset and provenance
 
-The requested [YouNiverse dataset](https://doi.org/10.5281/zenodo.4650046) declares **CC BY 4.0**. Its README and [paper](https://arxiv.org/abs/2012.10378) document video fields for channel ID, crawl date, title, description, tags, upload date, views, likes, dislikes, duration and category; channel fields include channel ID, name, subscriber count, video count, join date and category. The README documents 72,924,794 English-filtered videos from 136,470 channels and video crawl dates from 2019-10-29 through 2019-11-23.
+Source: [YouNiverse](https://doi.org/10.5281/zenodo.4650046), by Manoel Horta Ribeiro and Robert West, Zenodo 2021, licensed by the publisher under **CC BY 4.0**. The English-only source files inspected were `df_channels_en.tsv.gz` and `yt_metadata_en.jsonl.gz`. Their fields include channel `channel`, `name_cc`, `subscribers_cc`, and video `channel_id`, `crawl_date`, `display_id`, `upload_date`, `view_count`, `like_count`, `title`, `tags`, and `description`, among others. See [`DATA_NOTE.md`](../DATA_NOTE.md) for all field names, attribution, archive checksums, filtering, and coverage.
 
-The paper says video metadata was crawled from YouTube. The current [YouTube Terms of Service](https://www.youtube.com/t/terms) prohibit automated service access except for public search engines following `robots.txt` or with YouTube's prior written permission, and restrict use of Service content to uses authorized by YouTube or with prior written permission. The paper does not document such permission and this project has no evidence of it. CC BY from the dataset publisher does not establish YouTube authorization. To avoid relying on unverified permission, **YouNiverse was not downloaded, filtered, retained or used for training or evaluation**. The README and paper also give different ChannelCrawler collection dates. No exact-crawl-date counts were measured, so the required 300 channels, 40+ posts each, 12+ months and 3+ price bands are not verified. See [`DATA_NOTE.md`](../DATA_NOTE.md) for the documented fields and provenance details.
+One exact video crawl date was used: **2019-11-03**, within the required 2019-10-29–2019-11-23 window. Applying the 30-day cutoff gives data through **2019-10-04**. The output has **320 creators, 52,878 posts, at least 43 posts per creator, 387+ days of coverage, and four populated follower-price bands** (169 / 96 / 39 / 16). Missing likes and unmatched topics remain missing; YouNiverse has no content-risk labels, so none were generated and no absent label is treated as “safe.”
 
-All reported model results below come from the repository's deterministic **synthetic** corpus: 320 generated creators, 58,943 posts, 80 topics, five generated rate bands and dates from 2025-08-25 to 2026-12-20. No real creator records are included. The one-collection-date rule was not applied to synthetic post outcomes.
+**No YouTube authorization was obtained or documented.** CC BY 4.0 is the dataset publisher's license and does not establish YouTube authorization. Platform authorization and competition-policy review remain open; the data is historical and English-only.
 
-## Method and evaluation
+## Evaluation protocol and results
 
-`python src/run_all.py` regenerates the data, trains the numeric model, selects the Trend Scout method on tuning data, and evaluates on the frozen final window. The split uses training data through 2026-09-03, eight tuning weeks through 2026-10-29, and the final eight weeks from 2026-10-30 through 2026-12-20; 32 creators are held out from training and tuning. The final test was not used for tuning. The reproduced run took about five minutes on this machine; time is host-dependent.
+The split is frozen: training through 2019-06-14; tuning 2019-06-15–2019-08-09; final test 2019-08-10–2019-10-04. Thirty-two creators are held out from training/tuning. The seven-day observation lag is applied. Model early stopping and trend-method selection use tuning data only; the final window is not used for tuning.
 
-| Synthetic final-test check | Measured result |
+| Final-test measure | Result |
 |---|---|
-| Later-post Influencer Intel | MAE 0.3611 vs 0.4023 usual-result baseline; 5,079 posts from 275 creators. Creator-bootstrap mean gain 0.0412, 95% CI [0.0365, 0.0461]. |
-| Unseen creators | MAE 0.3610 vs 0.4051 baseline; 596 posts from 32 creators. Bootstrap gain CI [0.0288, 0.0578] across 31 resampled creators. |
-| Calibrated 80% interval | 78.05% coverage, mean width 1.090; baseline width 1.193 and coverage 76.35%. |
-| Unseen creators, latest three posts only | MAE 0.3880; coverage 74.16%. Report-only result, below the 75% minimum used by this project. |
-| Trend Scout top-10 topic hits | 2.60 of 10 vs 2.00 momentum and 2.00 random baselines across five dates. |
-| Campaign Auditor altered-history test | 8.30 altered creators caught on average vs 5.15 for the largest-jump baseline; 20 synthetic draws. |
-| Spending-plan ablation | 27,361,885 simulated views for the full plan vs 27,191,054 for the planner baseline. Bootstrap mean difference 806; 95% CI [-2,398, 4,607], which includes zero. |
+| Influencer Intel, training-seen creators | 1,417 posts / 231 creators; MAE 0.8439 vs 0.8862 usual-result baseline; creator-bootstrap gain 0.0419, 95% CI [0.0156, 0.0762] |
+| Held-out creators | 175 posts / 32 creators; MAE 0.7987 vs 0.8270 baseline; gain 95% CI [-0.0175, 0.0709] across 23 bootstrap creators, including zero |
+| Held-out creators, latest three prior posts only | MAE 0.8313 vs 0.8270 baseline |
+| Trained-creator 80% interval | 81.37% coverage; mean width 2.797 vs baseline width 3.640 |
+| Trend Scout | Tuning selected `smooth12`; final top-10 hit rate 1.00 vs momentum 1.80 and random expectation 2.10 |
+| Spending plan, five dates | Full plan: 2,694,240 observed views; planner baseline and most-followed baseline: 4,045,952 each |
 
-These are simulation results only. The spending-plan point estimate is not a reliable lift claim. The five-date Trend Scout ablation selected the same creator/post pairs with or without Trend Scout on every date; its cumulative simulated views were identical at 27,361,885. Trend Scout was selected on tuning data (weighted method: 3.375 hits vs 3.125 for momentum), but did not change these plan selections. This evaluation shows no measured spending-plan benefit from it.
+Trend Scout and Influencer Intel removals changed no selected creator/post sets over the five dates. Removing the Auditor changed selections on all five. The full planner underperformed the planner and most-followed baselines by observed views; these results do not support a spending-lift claim. Only five plan dates were evaluated.
 
-The evaluation now preserves selected creator/post sets and conflict records in `artifacts/results.json`. One live rules-mode plan record (`spending.live_example`, 2026-12-24) shows a genuine generated disagreement: Influencer Intel expects synthetic creator C283 (Kabir Patel) at 1.06× usual; Campaign Auditor assigns trust 0.56 and flags two ≥3× spikes in 14 days; Trend Scout is neutral at 0.89×, equal to the pool median. The planner keeps C283 because trust exceeds its 0.30 veto threshold, but applies a 0.80 trust multiplier. This is a recorded software output, not a real creator case.
+In a distinct Auditor stress test, 20 artificial spike/deletion/topic-swap perturbations caught 3.45 of 10 altered histories on average versus 2.10 for the largest-jump heuristic; it caught six or more in 0/20 draws. This tests algorithm behavior under injected corruption, not real-world labeled audit accuracy.
 
-## Language layer and app
+## LLM, app and validation
 
-Neither `LLM_API_KEY` nor `OPENAI_API_KEY` was configured. The prompted LLM baseline on 200 final-test posts therefore has **0 posts evaluated**; its cost and speed are **not measured**. The deterministic rules-based fallback costs ₹0 in API fees and is not an LLM result. One direct rules-mode live plan call, including sensitivity checks, measured 7,103.4 ms; the separate evaluation measured planner-only mean 837 ms and max 1,648 ms across five dates. These are local timings, not LLM speed results.
+No `LLM_API_KEY` or `OPENAI_API_KEY` was configured. The prompted LLM baseline evaluated **0/200 posts**; LLM quality, speed, and cost are unmeasured. The rules-based language fallback is not an LLM result. Twenty-one local tests passed. Vercel/Upstash production persistence was not integration-tested; deployment requires the documented Upstash settings.
 
-Browser plans, chat and approval are isolated by a random HttpOnly browser cookie. Local persistence uses SQLite; Vercel requires Upstash Redis REST settings and fails closed if they are absent. Approval records a decision but spends no money and contacts no creator. The nine local unit tests pass, including persistence across store recreation, visitor isolation, stale-write rejection, fail-closed deployment behavior, the saved agent disagreement and the unchanged Trend Scout ablation. A live Vercel/Upstash deployment was not available, so production persistence is not integration-verified.
+Run `python src/run_all.py` to train and evaluate using `data_real/`; run `python -m unittest discover -s tests -v` for tests. The generated synthetic dataset under `data/` is separate and was not used for these results.
 
-## Requirement status
+## Remaining owner actions
 
-| Requirement | Status | Evidence |
-|---|---|---|
-| 300+ creators, 40+ posts, 12+ months, 3+ bands from authorized public data | **Missing** | YouNiverse license and documented fields checked; underlying platform permission not verified; no data processed and no coverage counts measured. |
-| Train and run baselines, intervals and agent removals | **Weak** | Reproduced on synthetic data only; final-test intervals and all ablations saved; no real-data validation. |
-| LLM brief/question layer and 200-post baseline | **Missing** | No API key; prompted baseline has 0 evaluated posts and no cost/speed result. Rules fallback is available. |
-| Recorded agent conflict and honest Trend Scout assessment | **Weak** | A real generated plan conflict and resolution are saved; Trend Scout changes no selected plan in five backtest dates. Both are synthetic. |
-| Per-visitor app state, risk/evidence/rejections and approval | **Weak** | Implemented and covered by local tests; live Vercel/Upstash persistence remains unverified. |
-| Reproduction, report, demo and judge Q&A | **Done for the synthetic prototype** | `python src/run_all.py`; this report and PDF are at most six pages; demo and Q&A are in `docs/`. Does not satisfy the missing real-data and LLM requirements. |
-
-## Actions requiring the project owner
-
-Provide written YouTube/platform authorization or an applicable official data permission before processing YouNiverse. If the language-model baseline is required, configure `LLM_API_KEY` and the selected model in the local environment, then rerun the documented command and record actual cost and speed. For production persistence, configure Upstash secrets in Vercel and verify the deployed health endpoint and visitor-isolation behavior. Do not put credentials in the repository.
+1. Obtain and document applicable written YouTube/platform authorization or official permission before treating this sample as approved for the intended use or competition submission.
+2. If the prompted 200-post baseline is required, provide an LLM API key and run it; report measured cost and latency.
+3. Before production, configure Vercel/Upstash and verify deployed persistence and visitor isolation.

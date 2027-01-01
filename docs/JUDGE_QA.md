@@ -1,23 +1,23 @@
-# Likely judge questions — answers from verified results
+# Likely judge questions — answers from measured results
 
-**Is this ready for the competition's real-data requirement?** No. The checked-in corpus is synthetic: 320 generated creators, 58,943 posts, about 16 months and five generated rate bands. The required licensed, real creator sample was not assembled.
+**What data does this build use?** A filtered English-only YouNiverse sample: 320 creators and 52,878 posts from 2006-06-10 through 2019-10-04, selected from one 2019-11-03 crawl date. The sample has four populated follower-price bands. It is historical and not representative of current YouTube.
 
-**Why was YouNiverse not used after its license was verified?** Zenodo declares CC BY 4.0 and the dataset README/paper document the relevant fields. The paper also says metadata was crawled from YouTube. YouTube's current Terms of Service restrict automated access and use of Service content absent authorization; the paper and repository do not document written permission. The dataset publisher's CC BY license does not establish that platform permission. We did not download or use it. The exact-date cohort and required coverage remain unmeasured.
+**What license and authorization apply?** The Zenodo dataset record declares CC BY 4.0. No YouTube authorization was obtained or documented by this project; the dataset publisher's license does not establish it. Applicable platform and competition-policy review remains open.
 
-**What does the model evaluation show?** On the synthetic final test, later-post MAE is 0.3611 vs 0.4023 for the usual-result baseline (5,079 posts, 275 creators; bootstrap gain CI [0.0365, 0.0461]). For unseen creators, MAE is 0.3610 vs 0.4051 (596 posts, 32 creators; bootstrap gain CI [0.0288, 0.0578], resampling 31 creators). The calibrated 80% range covers 78.05% with width 1.090. These results do not demonstrate real-creator accuracy.
+**Were the real source fields inspected?** Yes. The channel TSV has fields including `channel`, `name_cc`, and `subscribers_cc`; video JSONL has `channel_id`, `crawl_date`, `display_id`, `upload_date`, `view_count`, `like_count`, `title`, `tags`, and `description`. Full names and archive checksums are in `DATA_NOTE.md`.
 
-**Can you show an actual recorded agent disagreement?** Yes, as a generated synthetic plan output. The live example saved in `artifacts/results.json` is dated 2026-12-24: Intel expects C283 at 1.06× usual; the Auditor assigns trust 0.56 and flags two ≥3× spikes in 14 days; the planner keeps C283 because trust exceeds the 0.30 veto threshold and reduces value with a 0.80 trust multiplier.
+**What does evaluation show?** On the final window, the model's later-post MAE is 0.8439 vs 0.8862 for the usual-result baseline (1,417 posts / 231 creators; gain 95% CI [0.0156, 0.0762]). On held-out creators it is 0.7987 vs 0.8270 (175 posts / 32 creators; gain interval [-0.0175, 0.0709], which includes zero). The trained-creator 80% interval covers 81.37%, with width 2.797 vs baseline width 3.640.
 
-**Did Trend Scout change plans?** No in the measured spending ablation. With and without Trend Scout, the selected creator/post sets are identical on all five backtest dates, and both totals are 27,361,885 simulated views. Its topic-hit score is 2.60 of 10 vs 2.00 for the momentum and random baselines, but this evaluation does not show spending-plan lift.
+**Did Trend Scout or the planner demonstrate a benefit?** No. Trend Scout reached 1.00 top-10 hits vs 1.80 for momentum and 2.10 random expectation on the final dates, and removing it changed no plan selections. Full-plan views were 2,694,240 vs 4,045,952 for both the planner baseline and most-followed baseline across five dates. No spending-lift claim is supported.
 
-**Did the planner prove a spending lift?** No. The full plan's synthetic total is 27,361,885 vs 27,191,054 for the planner baseline, but the bootstrap interval for the difference is [-2,398, 4,607] and includes zero. There are only five simulated plan dates.
+**What did the Auditor test establish?** In 20 controlled injected-history stress draws, it caught 3.45 of 10 altered histories on average vs 2.10 for a largest-jump heuristic, and caught six or more in 0/20 draws. This is not a labeled real-world audit evaluation.
 
-**Was the prompted LLM baseline run on 200 posts?** No. Neither `LLM_API_KEY` nor `OPENAI_API_KEY` was configured, so 0 posts were evaluated. LLM baseline cost and speed are unknown. The rules fallback costs ₹0 in API fees and is not a prompted LLM.
+**Are content-risk labels available?** No. YouNiverse has no such labels. The risk classifier is unavailable; missing data is not labeled safe and no risk labels were generated.
 
-**How does browser state behave across restarts?** Plans, chat and approvals are stored per random HttpOnly browser cookie. Local use persists via SQLite. Vercel requires Upstash Redis REST configuration and fails closed if durable storage is missing. Nine local tests pass; no deployed Vercel/Upstash integration test was run.
+**Was the prompted LLM baseline run on 200 posts?** No. No `LLM_API_KEY` or `OPENAI_API_KEY` was set, so 0/200 posts were evaluated. Its cost and latency are unknown. The rules fallback is not an LLM.
 
-**Does approval execute a campaign?** No. It records human approval in the prototype only; it does not spend money or contact a creator.
+**Is approval an actual campaign commitment?** No. It records a human decision in the prototype only. It spends no money and contacts no creator.
 
-**How do I reproduce the reported measurements?** Run `python src/run_all.py`. It deterministically regenerates the synthetic data, trains and evaluates the model, and writes the artifacts. The command does not fetch YouNiverse.
+**How do I reproduce the results?** Run `python src/run_all.py` to train and evaluate using `data_real/`, then `python -m unittest discover -s tests -v`. The synthetic dataset under `data/` is separate and was not used for these results.
 
-**What is still needed from the project owner?** Written platform authorization or an applicable official data permission for the chosen YouNiverse use; an LLM API key if the 200-post baseline is required; and Upstash/Vercel configuration plus a live persistence verification for production.
+**What remains before production or submission?** Obtain and document applicable platform authorization/official permission, run the LLM baseline if required, and configure and verify Vercel/Upstash persistence. No live deployment integration test was run.

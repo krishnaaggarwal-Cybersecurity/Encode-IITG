@@ -1,6 +1,6 @@
 # Spend It Right — creator spending planner
 
-> **Competition status: incomplete.** The checked-in dataset and saved scores are synthetic, not publicly collected creator data. On 2026-12-29, the intended YouTube API collection/use was checked against YouTube's current policies and found incompatible absent explicit compliance approval. No YouTube data was collected in this work. Do not present the synthetic results as evidence on real creators.
+> **Competition status: real-data prototype, authorization unresolved.** The active benchmark uses a filtered, English-only YouNiverse sample from 2019. The dataset publisher declares CC BY 4.0, but this project has no documented YouTube authorization. Results are historical sample backtests, not current creator forecasts or causal campaign evidence. See [DATA_NOTE.md](DATA_NOTE.md).
 
 An AI system that takes a campaign brief and a fixed budget, and returns a creator spending plan a brand manager can question, trust and approve. Three agents (Trend Scout, Influencer Intel, Campaign Auditor) answer different questions, a planner settles their disagreements and splits the budget, and a language layer reads the brief and answers follow-up questions.
 
@@ -11,12 +11,12 @@ Run it: `python src/app.py` → open http://127.0.0.1:8765
 ```bash
 python3 -m venv .venv && source .venv/bin/activate   # any Python 3.10+
 pip install -r requirements.txt                      # numpy only
-python src/run_all.py        # synthetic data -> models -> tests -> artifacts (~5 min on the verified run)
+python src/run_all.py        # data_real/ -> models and evaluation artifacts
 python src/app.py            # web prototype on http://127.0.0.1:8765
 python -m unittest discover -s tests -v
 ```
 
-`python src/run_all.py` is the one command that reproduces the checked-in **synthetic** benchmark (writes `artifacts/results.json`, including plan ablations and recorded disagreements). The verified run took about five minutes on this machine; time varies by host. To run only the app, `artifacts/` is already populated.
+`python src/run_all.py` uses `data_real/` when present, trains and evaluates the sample, and writes model/split/evaluation artifacts. The separate generated corpus under `data/` is available only when explicitly selected with `SIR_DATA_SOURCE=synthetic`; it is not mixed into current results. To run only the app, `artifacts/` is already populated.
 
 ## Deploy to Vercel
 
@@ -44,7 +44,7 @@ Every figure shown or spoken comes from the trained models, the data or the plan
 |---|---|---|---|
 | **Trend Scout** | Which topics will grow over the next 4 weeks? | Weekly topic post counts → recency-weighted, damped log-linear trend on recent weeks, projected 4 weeks; growth = (next 4 weeks + 5) / (last 4 weeks + 5). Method picked on the tuning-period backtest from 9 candidates. | `src/features.py` (`TrendScout`) |
 | **Influencer Intel** | How will this creator's next posts do vs their usual posts? | **Trained in this project**: gradient-boosted decision trees in numpy (`src/model.py`). Target `log((views+1)/(usual+1))`. L1/median model for the point forecast, quantile models at 10% and 90%, conformal 80% range calibrated on tuning. 26 features from earlier posts (usual level, recency ratios, slopes, volatility, gaps, cadence, own-topic lift, topic momentum, caption features, fit) — no follower count. Works for unseen creators from their own earlier posts. | `src/model.py`, `src/features.py` |
-| **Campaign Auditor** | Can we trust this creator's numbers, and do they fit the brief? | Anomaly score from three signals: spike (posts at ≥3× the previous median inside 14 days), hole (largest gap vs history span), topic break (cosine shift between last 5 posts and earlier history). Trust = 1 − (0.50·spike + 0.32·gap + 0.42·shift); planner veto below 0.30. Content classifier: multinomial naive Bayes on caption words/bigrams (trained on training-period risk labels) flags avoided content; fit rule frozen: ≥3 posts in the last 28 days, ≥50% topic fit, ≤10% avoided content. | `src/features.py` (`auditor_report`, `ContentClassifier`) |
+| **Campaign Auditor** | Can we trust this creator's numbers, and do they fit the brief? | Anomaly score from three signals: spike (posts at ≥3× the previous median inside 14 days), hole (largest gap vs history span), topic break (cosine shift between last 5 posts and earlier history). Trust = 1 − (0.50·spike + 0.32·gap + 0.42·shift); planner veto below 0.30. Content classifier can run only when risk labels exist; YouNiverse supplies none, so content-risk assessment is unavailable and missing labels are not treated as safe. | `src/features.py` (`auditor_report`, `ContentClassifier`) |
 | **Planner** | Who gets how many posts and rupees? | Value per post = (0.65·base + 0.35·low) × trust multiplier (0.55–1.00) × trend multiplier (0.80–1.25 vs the pool median forecast). Greedy value-per-rupee selection + local search (add / move / 2-for-1 / 1-for-2) under: ≥4 creators, ≤2 mega creators (10,00,000+), ≤3 posts per creator, ≤35% of budget per creator, total ≤ budget. Uncertainty matters: equal expected results with different risk get different value. | `src/planner.py` |
 
 ## How disagreements are settled (recorded in each plan)
@@ -58,42 +58,36 @@ Every figure shown or spoken comes from the trained models, the data or the plan
 
 - Default: a **rules-based language layer** (`src/llm.py`) reads the brief, detects budget changes, answers questions and composes replies. API cost: **₹0**; the app reports elapsed time per plan.
 - Optional LLM: set `LLM_API_KEY` (or `OPENAI_API_KEY`), `LLM_MODEL`, optional `LLM_BASE_URL` (any OpenAI-compatible chat completions API, e.g. OpenAI or BytePlus ModelArk). Then a language model reads the brief and rephrases answers from planner facts only, and the app reports tokens and rupee cost for each plan. See `.env.example`.
-- The current checked-in benchmark has **not** run the required prompted-language-model baseline on 200 final-test posts. The rules fallback is not that baseline. Do not claim otherwise.
+- The prompted-language-model baseline evaluated **0/200** final-test posts because no API key was set. Its cost and latency are unknown. The rules fallback is not that baseline.
 
-## Data-use blocker
+## Data source, license and limits
 
-The official [YouTube API Developer Policies](https://developers.google.com/youtube/terms/developer-policies#e.-handling-youtube-data-and-content) restrict cross-owner aggregation, non-authorized API-data retention, and additional derived metrics/storage. The policy guide says some uses require an audited developer and explicit approval. No such approval is documented here, so `src/fetch_youtube.py` was not run.
+The active data is a filtered [YouNiverse dataset](https://doi.org/10.5281/zenodo.4650046) by Manoel Horta Ribeiro and Robert West, published under **CC BY 4.0**. The sample uses the English-only `df_channels_en.tsv.gz` and `yt_metadata_en.jsonl.gz` archives. Their actual source field names, checksums, attribution, filtering and coverage are recorded in [`DATA_NOTE.md`](DATA_NOTE.md).
 
-The requested [YouNiverse dataset](https://doi.org/10.5281/zenodo.4650046) declares CC BY 4.0, and its README and [paper](https://arxiv.org/abs/2012.10378) document channel, video and time-series fields. The paper says its video metadata was crawled from YouTube from 2019-10-29 through 2019-11-23. YouTube's [Terms of Service](https://www.youtube.com/t/terms) prohibit automated service access except public search engines following `robots.txt` or access with prior written permission, and restrict use of Service content to authorized uses or prior written permission. The paper does not document such permission, and this repository has no evidence of it. The dataset publisher's CC BY license does not independently establish platform authorization. We therefore did not download, filter, retain or train on YouNiverse. Exact-date cohort counts and required 300-channel/40-post/12-month/three-band coverage were not measured. The paper and README also report different ChannelCrawler collection dates. See [`DATA_NOTE.md`](DATA_NOTE.md) for the fields and source discrepancy.
+The sample uses one video crawl date, 2019-11-03, inside the 2019-10-29–2019-11-23 window. After the 30-day cutoff, it contains 320 channels and 52,878 posts dated through 2019-10-04, at least 43 posts per channel, and four populated follower-price bands. `data_real/` contains the prepared sample, not the original compressed archives.
 
-The [UCI Facebook Metrics dataset](https://archive.ics.uci.edu/dataset/368/facebook+metrics) is documented only as a limited alternative; it has not been downloaded or adopted because it fails the creator, post-count, time-span and price-band requirements. No substitute dataset was silently selected.
+**No YouTube authorization was obtained or documented.** CC BY 4.0 is the dataset publisher's license; it does not establish YouTube authorization. This and competition-policy review remain unresolved. The source is historical and English-only; do not imply current performance, authorization, demographics, or causal lift. The synthetic corpus in `data/` remains separate and is not used for current artifacts.
 
-## Synthetic test results (final test, last 8 weeks; rerun 2026-12-29)
+## Real-data test results (frozen final window)
 
-These are reproducible results on repository-generated data, **not real creator evidence**. The report explains the split, limits and saved example disagreement.
+The split is training through 2019-06-14, tuning 2019-06-15–2019-08-09, and final test 2019-08-10–2019-10-04. Thirty-two creators are held out from training/tuning; the seven-day observation lag is applied. Model and trend choices use tuning data, never the final test.
 
-| Rule | Result | Baseline | Verdict |
-|---|---|---|---|
-| Influencer Intel — error on later posts (MAE, log target) | **0.3611** | usual result 0.4023 | clear win: 95% bootstrap CI of gain [+0.0365, +0.0461] (275 creators) |
-| Influencer Intel — unseen creators (full earlier history) | **0.3610** | usual result 0.4051 | clear win: CI [+0.0288, +0.0578] (31 creators with posts) |
-| Influencer Intel — unseen creators, only latest 3 earlier posts (reported) | **0.3880** | 0.4051 | report only |
-| 80% ranges | **78.0%** inside, width **1.090** | width 1.193 (covers 76.4%) | inside 75–85% and narrower |
-| Prompted LLM baseline (200 posts) | not run | — | skipped: no LLM key was set; the rules layer is not a prompted language model. Run `evaluate.py` with `LLM_API_KEY` to fill this row. |
-| Trend Scout — average hits in top 10 (of 10) | **2.60** | last-month growers 2.00; random 2.00 | beats both baselines |
-| Campaign Auditor — altered creators caught (avg of 10) | **8.30** | largest-jump baseline 5.15 | beats baseline; 6+ caught in 20/20 draws (by type: spike 9.17, delete 6.17, swap 9.25) |
-| Spending plan — total simulated views, 5 plan dates | **2,73,61,885** | planner baseline 2,71,91,054; most-followed 2,07,19,335 | point estimate higher; planner-baseline bootstrap CI includes zero |
-| Campaign Auditor stress test (20% of eligible creators altered before each plan date) | **2,14,90,237** scored | without auditor: 1,97,22,132 | higher in this synthetic test; altered creators are assigned zero views by the test |
+| Test | Result | Interpretation |
+|---|---|---|
+| Seen creators, 1,417 posts / 231 creators | MAE 0.8439 vs 0.8862 usual-result baseline; gain 95% creator-bootstrap CI [0.0156, 0.0762] | Improvement on this final sample |
+| Held-out creators, 175 posts / 32 creators | MAE 0.7987 vs 0.8270 baseline; gain CI [-0.0175, 0.0709] | Interval includes zero |
+| Held-out, latest three prior posts | MAE 0.8313 vs 0.8270 baseline | No observed improvement |
+| Trained-creator 80% interval | 81.37% coverage; width 2.797 vs baseline width 3.640 | Coverage in this test window |
+| Trend Scout top-10 hits | 1.00 vs momentum 1.80 and random expectation 2.10 | Underperforms both on final dates |
+| Plan views across five dates | Full: 2,694,240; planner baseline: 4,045,952; most-followed: 4,045,952 | Full plan underperforms the baselines |
+| Auditor injected-history stress test | 3.45 / 10 altered histories caught vs 2.10 baseline; 0 / 20 draws caught 6+ | Controlled corruption test only, not labeled real-world audit accuracy |
 
-Ablation totals (5 dates, simulated actual views): full 2,73,61,885 · Trend Scout removed 2,73,61,885 · Intel removed 2,71,67,063 · Auditor removed 2,68,38,978 · planner baseline 2,71,91,054 · most-followed 2,07,19,335. The selected creator/post sets are identical with and without Trend Scout on all five dates.
-
-**What the ablation says, plainly.** Campaign Auditor changes the selected plan on two backtest dates and earns more in the synthetic altered-history test. Influencer Intel changes the selected set on two dates. Trend Scout does not change any selected creator/post set across the five backtest dates; summed simulated views are unchanged. Its forecasts still appear in explanations, but this evaluation does not demonstrate a spending-plan benefit. The spending-plan bootstrap interval against the planner baseline includes zero, so the point total is not evidence of a reliable lift.
-
-One recorded rules-mode live-plan disagreement is saved at `artifacts/results.json` → `spending.live_example.disagreements[0]`: for the synthetic Sunscreen plan dated 2026-12-24, Intel expects C283 (Kabir Patel) to perform at 1.06× usual, while the Auditor assigns trust 0.56 and flags two ≥3× spikes within 14 days. The plan keeps the creator because trust is above the 0.30 veto threshold, but cuts value by a 0.80 trust multiplier. This demonstrates recorded conflict handling only on synthetic data.
+Trend Scout and Influencer Intel removals changed no selected creator/post sets across the five dates. Removing the Auditor changed selections on all five. The full planner underperformed the planner and most-followed baselines by observed views; this evaluation does not support a spending-lift claim. A recorded plan disagreement and its resolution are saved under `artifacts/results.json` → `spending.live_example`; these outputs are from the real-data sample.
 
 ## Reproduce and project layout
 
 ```bash
-python src/run_all.py     # data_gen.py -> train.py -> evaluate.py (~5 min on the verified run)
+python src/run_all.py     # uses data_real/ -> train.py -> evaluate.py
 python src/app.py         # web app (default http://127.0.0.1:8765; set SIR_PORT to change)
 ```
 
@@ -112,12 +106,13 @@ python src/app.py         # web app (default http://127.0.0.1:8765; set SIR_PORT
     llm.py         rules-based language layer + optional OpenAI-compatible LLM
     app.py         HTTP server + API (/api/meta, /api/plan, /api/chat, /api/approve)
     run_all.py     one command to reproduce main results
-  data/            generated dataset + data note inputs
+  data/            separate generated synthetic dataset and risk-label fixture
+  data_real/       filtered YouNiverse sample used by current artifacts
   artifacts/       split.json, model.pkl, plan_inputs.json, results.json, train_metrics.json
   web/             index.html, styles.css, app.js (no build step)
   requirements.txt numpy dependency
   vercel.json      Python function bundle and frontend/API routing
-  DATA_NOTE.md     sources, licence, dates, gaps, split dates, seed, unseen creators
+  DATA_NOTE.md     source fields, license, authorization gap, sample, split and results
 ```
 
 ## Declared tools, libraries and models
@@ -126,20 +121,20 @@ python src/app.py         # web app (default http://127.0.0.1:8765; set SIR_PORT
 - Session persistence: SQLite locally; Upstash Redis REST API on Vercel (deployment configuration required).
 - No pre-trained model is used for the numeric predictions; Influencer Intel is trained from scratch in this repository.
 - Optional language model for reading/phrasing: whatever the user configures through `LLM_API_KEY` / `LLM_MODEL` (none configured by default; the rules layer runs).
-- Dataset: synthetic, generated by `src/data_gen.py` (see `DATA_NOTE.md`).
+- Dataset: prepared YouNiverse sample under `data_real/`; separate synthetic generator is `src/data_gen.py`.
 - AI coding tools: Freebuff (original prototype, as documented) and GitHub Copilot App (this readiness work).
 - PDF output: Python Markdown plus Microsoft Edge headless print-to-PDF; install `requirements-report.txt`, then run `python tools/build_report_pdf.py`.
-- Validation and submission tools: Python `unittest` and `py_compile`, Node.js syntax checking, Poppler `pdftotext` for PDF inspection, Git/GitHub CLI, and Microsoft Edge for PDF rendering. No LLM API was called in the verified run.
+- Validation and submission tools: Python `unittest` and `py_compile`, Node.js syntax checking, Poppler `pdftotext` for PDF inspection, Git/GitHub CLI, and Microsoft Edge for PDF rendering. No LLM API was called in this run.
 
 ## Submission notes
 
-- Reproduction command: `python src/run_all.py` (rebuilds the synthetic dataset, models and saved evaluations; rerun on 2026-12-29).
-- Evidence report and PDF, two-minute demo script and judge Q&A: `docs/REPORT.md`, `docs/REPORT.pdf`, `docs/DEMO_SCRIPT.md`, `docs/JUDGE_QA.md`. They state the real-data and LLM gaps; the report is not a final real-creator evaluation.
+- Reproduction command: `python src/run_all.py` (uses `data_real/`, then trains and evaluates).
+- Evidence report and PDF, two-minute demo script and judge Q&A: `docs/REPORT.md`, `docs/REPORT.pdf`, `docs/DEMO_SCRIPT.md`, `docs/JUDGE_QA.md`.
 
 ## Limits stated plainly
 
 - Past posts suggest what may work; they do not prove what will. The plan is a recommendation for a person to approve.
-- The dataset is synthetic, so scores show the method beats the baselines on this dataset, not on live campaigns.
+- The source is filtered, historical, and English-only; scores do not establish current performance, authorization, demographics, or causal lift.
 - Audience details guide topic choice and wording only; the data has no audience demographics.
-- The LLM baseline row stays "skipped" until an LLM key is set.
-- Trend Scout's forecasts are noisy by design (weekly counts with a persistent trend); its average top-10 hit is 2.6 of 10, better than both baselines but far from perfect.
+- The LLM baseline evaluated 0/200 posts because no key was set.
+- Trend Scout reached 1.00 top-10 hits versus 1.80 for momentum and 2.10 random expectation on the final dates.

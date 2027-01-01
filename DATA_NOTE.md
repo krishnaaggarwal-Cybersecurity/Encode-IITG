@@ -1,87 +1,66 @@
 # Data note — Spend It Right
 
-Frozen before the final test; the split, seed and unseen-creator list do not change without approval.
+## Status and source
 
-## Data-use decision and current blocker (checked 2026-12-29)
+The active benchmark uses a filtered sample of the YouNiverse public dataset, not the generated data in `data/`. The source is the English-language YouNiverse release by Manoel Horta Ribeiro and Robert West, Zenodo DOI [10.5281/zenodo.4650046](https://doi.org/10.5281/zenodo.4650046), published under **CC BY 4.0**. Cite the authors and source and describe changes when reusing the sample.
 
-The checked-in dataset is generated synthetic data. This work did not run `src/fetch_youtube.py`, download YouNiverse, or collect YouTube data. Two distinct paths are blocked:
+The dataset is English-only and its YouTube metadata is from 2019. **No YouTube authorization was obtained or documented for this project.** CC BY 4.0 is the dataset publisher's license; it does not establish YouTube authorization. Platform authorization and competition-policy review therefore remain unresolved. Do not describe the data as current, authorized by YouTube, or representative of today's creators.
 
-### YouTube API collection path
+## Source archives and inspected fields
 
-The planned YouTube API workflow is blocked pending explicit YouTube API compliance approval:
+The raw archives are kept outside the repository and are not committed. The source record identifies these compressed files and checksums:
 
-- The [YouTube API Developer Policies, III.E.2](https://developers.google.com/youtube/terms/developer-policies#e.-handling-youtube-data-and-content) prohibit aggregating API Data across unrelated content owners, except for channels under the same YouTube-recognized content owner and viewable only by that owner.
-- Under [III.E.4](https://developers.google.com/youtube/terms/developer-policies#e.-handling-youtube-data-and-content), non-authorized API data can be stored for no more than 30 calendar days. A 12-month historical dataset and final evaluation cannot be retained as requested on that basis.
-- The [Developer Policies Guide](https://developers.google.com/youtube/terms/developer-policies-guide#additional-policies-for-derived-metrics-and-data-storage) restricts additional derived metrics and data storage to audited developers with explicit approval (policy text says this applies starting 2026-06-01). No such approval is documented for this project. The proposed cross-creator view forecasting, creator scoring and campaign recommendations fall within the intended derived/aggregated use.
+| Archive | Bytes | MD5 |
+|---|---:|---|
+| `df_channels_en.tsv.gz` | 5,960,728 | `aa4d90892aeaae40089b5825c87607c8` |
+| `yt_metadata_en.jsonl.gz` | 13,636,127,630 | `0514b2ee52ffaa2c9c27c539038feb60` |
 
-### YouNiverse static-dataset path
+The channel TSV header inspected by the preparation code is `category_cc`, `join_date`, `channel`, `name_cc`, `subscribers_cc`, `videos_cc`, `subscriber_rank_sb`, `weights`. The video JSONL records contain `categories`, `channel_id`, `crawl_date`, `description`, `dislike_count`, `display_id`, `duration`, `like_count`, `tags`, `title`, `upload_date`, `view_count`. The script validates required fields and archive size/checksum before preparing a sample.
 
-**YouNiverse was checked as a public-dataset candidate but not processed.** Its [Zenodo record](https://doi.org/10.5281/zenodo.4650046) declares CC BY 4.0, and the dataset README and [associated paper](https://arxiv.org/abs/2012.10378) describe the fields and collection. The paper says video metadata was downloaded from YouTube for channels selected from ChannelCrawler and was crawled from 2019-10-29 to 2019-11-23. YouTube's [Terms of Service](https://www.youtube.com/t/terms) prohibit automated access to the service except by public search engines following `robots.txt` or with YouTube's prior written permission, and restrict use of Service content to uses authorized by YouTube or with prior written permission. The paper describes collection but does not document such permission; this repository has no evidence of it. The dataset publisher's CC BY license does not itself establish permission from YouTube to use the underlying service data. To avoid relying on an authorization we cannot verify, we did not download, filter, retain, train on, or evaluate with YouNiverse. This is a compliance hold, not a claim that the dataset publisher's license is invalid.
+The prepared sample retains channel ID/name/subscriber count and video ID, upload date, title, views, likes, plus inferred topic matches. Topics are whole-term matches against the repository taxonomy in title, tags, and description; they are not source-provided labels. Full descriptions, tags, dislikes, duration, and other source fields are not retained in `data_real/`.
 
-### YouNiverse fields and coverage checked from its documentation
+## Sample construction and coverage
 
-- The Zenodo record declares CC BY 4.0. Attribute Manoel Horta Ribeiro and Robert West, *YouNiverse: Large-Scale Channel and Video Metadata from English-Speaking YouTube* (ICWSM 2021), DOI `10.5281/zenodo.4650046`, and describe changes if the data is ever authorized for use.
-- Video metadata documentation lists `channel_id`, `crawl_date`, `title`, `description`, `tags`, `upload_date`, `view_count`, `like_count`, `dislike_count`, `duration`, `categories`, and `display_id`; the English-filtered file is documented as 72,924,794 videos from 136,470 channels, with video crawl dates 2019-10-29 through 2019-11-23.
-- Channel metadata documentation lists `channel`, `name_cc`, `subscribers_cc`, `videos_cc`, `join_date`, `category_cc`, `subscriber_rank_sb`, and `weights`. The README says the English channel file contains 136,470 rows, collected from ChannelCrawler on 2019-10-27, with over 10,000 subscribers and over 10 videos. The paper instead dates ChannelCrawler collection to 2019-09-12 through 2019-09-17 and SocialBlade rank collection to 2019-09-27; this provenance discrepancy is unresolved.
-- Weekly time-series documentation lists `channel`, `category`, `datetime`, `views`, `delta_views`, `subs`, `delta_subs`, `videos`, `delta_videos`, and `activity`. The README reports 18,872,499 points from 153,550 channels, from early January 2015 through September 2019, with uneven coverage averaging 2.8 years per channel.
-- Since channels below 10,000 subscribers are excluded, the lowest challenge rate band is absent. Documentation alone does not establish that the remaining data contains 300 channels with 40+ posts spanning at least 12 months in three rate bands. Nor does it establish that one exact video crawl date contains that coverage. Those counts require a permitted data inspection and were not measured.
-- The challenge's single-collection-date rule would require an exact `crawl_date` cohort, a split cutoff 30 days before that snapshot, and the required seven-day history lag. No cohort was selected and no split was produced.
+The preparation script streams the video archive, selects one exact `crawl_date` within 2019-10-29 through 2019-11-23, and chooses the date with the most qualifying channels (latest date wins ties). It applies a 30-day snapshot cutoff, requires at least 40 posts over at least 365 days, samples channels across available follower-price bands, and keeps at most 200 evenly spaced posts per channel with a fixed seed. The selected collection date is **2019-11-03**; eligible observations end **2019-10-04**. The model additionally applies a seven-day observation lag.
 
-No YouTube collection, training, or evaluation was attempted. The YouNiverse candidate remains on hold until written platform authorization or an applicable official data permission can be verified. This is not permission to silently switch datasets. A possible limited alternative is [UCI Facebook Metrics](https://archive.ics.uci.edu/dataset/368/facebook+metrics), licensed CC BY 4.0: 500 posts from one cosmetics-brand Facebook page during 2014. It is useful only for limited code experiments; it fails the minimum creator count, per-creator post count, time-span and price-band requirements. It has not been downloaded or adopted.
-
-The problem statement's one-collection-date split rule was not applied: these are synthetic per-post outcomes, not observations collected on one date. If a future licensed, approved source is collected once, the split origin must be 30 days before collection; report the snapshot date and only use earlier-post results published at least 7 days before each prediction date, as the problem statement requires. Do not infer this note as permission to collect data.
-
-## Source and licence
-
-- **Source.** A synthetic dataset generated by `src/data_gen.py`. YouNiverse was later reviewed as a candidate but not used because platform authorization could not be verified (see the data-use decision above). No real public dataset is included in this branch.
-- **Licence.** Team-owned synthetic data, free to share and reproduce. It contains no real person's data, no real handles and no private information.
-- **Deterministic.** Generated with seed `42`; rerunning `python src/data_gen.py` recreates the same files.
-
-## Size and coverage
-
-| Item | Value |
-|---|---|
+| Measure | Prepared sample |
+|---|---:|
 | Creators | 320 |
-| Posts | 58,943 |
-| Posts per creator | 65 to 311 |
-| Dates covered | 2025-08-25 to 2026-12-20 (about 16 months) |
-| Follower snapshot date | 2026-12-24 |
-| Topics | 80 hashtag topics in 8 categories (skincare, beauty, outdoor, gaming, tech, fitness, cooking, routines) |
-| Result measure | views (likes also stored; not used as a target) |
-| Price bands | ₹5,000: 129 creators · ₹12,000: 93 · ₹40,000: 59 · ₹1,20,000: 28 · ₹3,00,000: 11 |
-| Risk-labelled captions | `data/risk_labels.csv`: captions with planted medical-claim, violent/adult or extreme-dieting phrases (training signal for the content classifier) |
+| Posts | 52,878 |
+| Posts per creator | 43–200 |
+| Creator observation span | 387–4,863 days |
+| Date range | 2006-06-10–2019-10-04 |
+| Qualifying creators before sampling | 7,179 |
+| Sample by follower-price band | 10,000–49,999: 169; 50,000–249,999: 96; 250,000–999,999: 39; 1,000,000+: 16 |
+| Posts without likes | 1,227 (left missing) |
+| Posts without a topic match | 36,927 (left without a topic) |
 
-Files: `data/creators.csv` (creator_id, name, handle, followers, main_category), `data/posts.csv` (post_id, creator_id, date, caption, views, likes, topics), `data/topics.json`, `data/risk_labels.csv`, `data/dataset_meta.json`.
+The under-10,000 follower band has no source channels because of the source archive's inclusion threshold. The four populated bands meet the three-band minimum; no missing observations or risk labels were invented.
 
-## What the generator simulates
+## Split and evaluation
 
-- Topic popularity follows a persistent growth regime (autocorrelated weekly trend, occasional regime turn), so topic growth is forecastable from history and topic growth is partly predictable. Post volume by topic follows popularity.
-- Each creator has a follower band, a long-run trajectory (rising, falling or flat), persistent short-run momentum (a good week tends to be followed by good weeks), a posting rate, a reach factor and per-post noise.
-- Caption features (question, emoji, video/review/tutorial/unboxing/routine/giveaway words, length) change results, so the model can learn from text-derived signals.
-- A small share of captions carry planted claim phrases for the avoid-content classifier.
+The split is frozen in `artifacts/split.json`. Of 320 creators, 32 are held out from training and tuning. The temporal split is training through 2019-06-14, tuning 2019-06-15–2019-08-09, and final test 2019-08-10–2019-10-04. Trend-method selection and model early stopping use tuning only; final-test data is not used for tuning. The saved plan-ablation dates are 2019-08-10, 2019-08-17, 2019-08-24, 2019-08-31, and 2019-09-07.
 
-## Known gaps
+| Final-test measure | Result |
+|---|---|
+| Later-post model, 231 creators / 1,417 posts | MAE 0.8439 vs 0.8862 usual-result baseline; creator-bootstrap gain 0.0419, 95% CI [0.0156, 0.0762] |
+| Held-out creators, 32 / 175 posts | MAE 0.7987 vs 0.8270 baseline; gain CI [-0.0175, 0.0709] across 23 bootstrap creators, so the interval includes zero |
+| Held-out creators with only the latest three prior posts | MAE 0.8313 vs 0.8270 baseline; report-only |
+| Trained-creator 80% interval | 81.37% coverage; mean width 2.797 vs baseline width 3.640 |
+| Trend Scout | Tuning selected `smooth12`; final top-10 hit rate 1.00 vs momentum 1.80 and random expectation 2.10 |
+| Spending plans, five dates | 2,694,240 observed views for the full plan vs 4,045,952 for planner-baseline and most-followed plans |
 
-- Synthetic data: absolute accuracy and totals do not transfer to real campaigns.
-- No audience ages, gender or demographics; brief audience details guide topics and wording only. The system never claims audience facts.
-- One follower snapshot at the end; follower growth over time is not observed.
-- No platform column, no paid-promotion label, no creator contact or private data.
-- Caption vocabulary is template-based and topic mix follows creator interests; real creators drift across topics more freely.
-- The planted claim phrases are cleaner than real claim language.
+Trend Scout and Influencer Intel removals changed no selected creator/post sets in these five plans. Removing the Auditor changed selections on all five dates. The full plan's observed view total is lower than those two baselines; this evaluation does not support a spending-lift claim. The sample contains only five plan dates, so treat plan comparisons as limited.
 
-## Split (frozen)
+The Auditor's separate stress test injects artificial spike, deletion, or topic-swap history corruptions: it caught 3.45 of 10 altered creators on average versus 2.10 for the largest-jump heuristic over 20 draws, and caught six or more in 0/20 draws. This is a controlled algorithmic stress test, not a labeled real-world audit evaluation.
 
-- **Training:** posts up to 2026-09-03.
-- **Tuning:** 2026-09-03 to 2026-10-29 (8 weeks).
-- **Final test:** 2026-10-30 to 2026-12-20 (the last 8 weeks; follower snapshot 2026-12-24).
-- **Trend Scout / spending-plan dates:** 2026-10-29, 2026-11-05, 2026-11-12, 2026-11-19, 2026-11-26.
-- **Random seed:** 42.
-- **Unseen creators (10%, 32):** C026, C029, C040, C057, C060, C073, C115, C127, C129, C139, C142, C144, C155, C157, C158, C173, C191, C203, C207, C218, C222, C225, C230, C239, C245, C253, C258, C260, C290, C293, C295, C315. They are left out of training and tuning rows.
+## Labels, LLM and known gaps
 
-## Causality rules followed
+- The source supplies no content-risk labels. `risk_labels_available` is false; the classifier is unavailable and missing labels are not treated as safe. No risk labels were inferred or generated.
+- No `LLM_API_KEY` or `OPENAI_API_KEY` was set for this run. The prompted LLM baseline evaluated 0 of 200 posts; its quality, speed, and cost are unmeasured. The deterministic rules layer is not an LLM baseline.
+- Results apply only to this English-only, historical, filtered sample. They do not establish current reach, audience demographics, platform authorization, or causal campaign lift.
+- The generated dataset under `data/` remains a separate synthetic fallback. It was not used for the current model/evaluation artifacts.
 
-- A model row for a post uses only that creator's posts published before the post date.
-- Topic momentum uses only training-creator posts from the 4 weeks and 4 weeks before the prediction date.
-- Trend Scout and plan builds use only posts dated before the prediction date.
-- Follower counts are used only for the rate card and the most-followed baseline; they are never a model input.
-- A post counts for scoring only when the creator has at least 10 allowed earlier posts.
+## Reproduction
+
+`python src/run_all.py` uses `data_real/` automatically when present and writes the model, split, plan inputs, and evaluation results under `artifacts/`. Run `python -m unittest discover -s tests -v` for the local test suite. `src/prepare_youniverse.py` documents the resumable, streaming preparation command; keep both source archives and its checkpoint directory outside the repository.
