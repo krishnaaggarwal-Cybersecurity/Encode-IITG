@@ -70,6 +70,8 @@ The sample uses one video crawl date, 2019-11-03, inside the 2019-10-29–2019-1
 
 The project owner reports that required YouTube/platform and competition permissions have been granted. Permission documents are not included in this repository; cite the owner's report as such unless supporting evidence is supplied with the submission. CC BY 4.0 is the dataset publisher's license and does not itself establish YouTube authorization. The source is historical and English-only; do not imply current performance, demographics, or causal lift. The synthetic corpus in `data/` remains separate and is not used for current artifacts.
 
+Other public datasets were screened but not mixed into the benchmark: the TikTok longitudinal release is CC BY-NC 4.0 and covers less than 12 months, while a YouTube trending series lacks displayed creator/follower fields and had no visible license on its card. Details and links are in [`DATA_NOTE.md`](DATA_NOTE.md). The current YouNiverse sample is free to download under CC BY 4.0 with attribution, but that license is not YouTube authorization.
+
 ## Real-data test results (frozen final window)
 
 The split is training through 2019-06-14, tuning 2019-06-15–2019-08-09, and final test 2019-08-10–2019-10-04. Thirty-two creators are held out from training/tuning; the seven-day observation lag is applied. Model and trend choices use tuning data, never the final test.

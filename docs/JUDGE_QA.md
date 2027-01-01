@@ -4,6 +4,8 @@
 
 **What license and authorization apply?** The Zenodo dataset record declares CC BY 4.0. The project owner reports that required YouTube/platform and competition permissions were granted on 2027-01-01. Supporting authorization documents are not included in this repository, so the claim is owner-reported rather than independently verified here. CC BY 4.0 is the dataset publisher's license, not YouTube authorization.
 
+**Why not use the TikTok or YouTube alternatives?** The TikTok 1M panel has useful day-by-day engagement and follower fields, but its card declares CC BY-NC 4.0 and it covers about nine months, not the 12+ months sought. The 200K version is shorter. The reviewed YouTube trending dataset is limited to trending videos, lacks creator/follower fields in its displayed schema, and had no visible license on its card. They were not imported; see `DATA_NOTE.md`.
+
 **Were the real source fields inspected?** Yes. The channel TSV has fields including `channel`, `name_cc`, and `subscribers_cc`; video JSONL has `channel_id`, `crawl_date`, `display_id`, `upload_date`, `view_count`, `like_count`, `title`, `tags`, and `description`. Full names and archive checksums are in `DATA_NOTE.md`.
 
 **What does evaluation show?** On the final window, the model's later-post MAE is 0.8439 vs 0.8862 for the usual-result baseline (1,417 posts / 231 creators; gain 95% CI [0.0156, 0.0762]). On held-out creators it is 0.7987 vs 0.8270 (175 posts / 32 creators; gain interval [-0.0175, 0.0709], which includes zero). The trained-creator 80% interval covers 81.37%, with width 2.797 vs baseline width 3.640.

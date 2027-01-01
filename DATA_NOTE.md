@@ -6,6 +6,18 @@ The active benchmark uses a filtered sample of the YouNiverse public dataset, no
 
 The dataset is English-only and its YouTube metadata is from 2019. **The project owner reports (2027-01-01) that all required YouTube/platform and competition permissions have been granted.** Supporting authorization documents are not included in this repository, so this is recorded as an owner report, not independently verified evidence. CC BY 4.0 is the dataset publisher's license; it does not itself establish YouTube authorization. Do not describe the data as current or representative of today's creators.
 
+## Alternative dataset review (2027-01-01)
+
+The following public alternatives were screened but are not part of the benchmark. Public access or a dataset license does not by itself establish the rights to collect or reuse platform data.
+
+| Candidate | Relevant fields and coverage reported by its publisher | Decision |
+|---|---|---|
+| [TikTok Creator and Video Engagement (1M)](https://huggingface.co/datasets/lingbow/tiktok-video-engagement-1m) | Publisher reports 1,035,817 videos, 4,926 creators, video dates 2024-06-09–2025-03-20, daily video engagement through day 30, and daily creator follower counts. A fixed-age forecast could use day-7 signals to predict day-30 plays. | Technically promising, but its card declares CC BY-NC 4.0, it covers about nine months rather than 12+, and the card does not establish that 300 creators each meet the 40-post rule or that all follower tiers are populated. The license is non-commercial and does not establish TikTok authorization. Not imported. |
+| [TikTok Creator and Video Engagement (200K)](https://huggingface.co/datasets/lingbow/tiktok-video-engagement-200k) | Smaller release from the same project, with model-derived content features and shorter video-date coverage (2024-06-24–2024-11-09). | Also CC BY-NC 4.0; shorter coverage and derived fields make it a weaker substitute. Not imported. |
+| [YouTube trending-video time series](https://huggingface.co/datasets/jettisonthenet/timeseries_trending_youtube_videos_2019-04-15_to_2020-04-15) | Dataset card displays 1.54M rows and video ID, timestamp, views, likes, and comments over 2019-04-15–2020-04-15. | Trending-only sample; the displayed schema has no creator ID or follower count for creator history or rate tiers. No license was visible on the card during this review. Not used pending rights clarification. |
+
+YouNiverse remains the active benchmark because its Zenodo record is open under CC BY 4.0 and the prepared sample meets the project's historical creator-count, post-count, time-span, and four-tier requirements. This is a dataset-selection rationale, not a claim that YouNiverse is current or that its publisher's license grants YouTube permissions. No alternative data was downloaded or added.
+
 ## Source archives and inspected fields
 
 The raw archives are not committed. The checked-in preparation manifest records these source archive sizes and checksums, and the preparation code verifies them before writing `data_real/`. The live Zenodo record reports the same values. In this session, the 5.96 MB channel archive was downloaded, fully MD5-checked, and its header inspected. The 13.6 GB video archive was not fully re-downloaded or rehashed in this session; only its first JSONL record was inspected from a partial range. Its committed manifest records a checksum match and two full scans of 72,924,794 rows from the earlier preparation run.

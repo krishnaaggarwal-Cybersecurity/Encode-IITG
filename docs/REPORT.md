@@ -10,6 +10,15 @@ One exact video crawl date was used: **2019-11-03**, within the required 2019-10
 
 **Authorization status:** the project owner reports that all required YouTube/platform and competition permissions have been granted (2027-01-01). Supporting documents are not in this repository; this remains an owner report rather than independently verified evidence. CC BY 4.0 is the dataset publisher's license and does not itself establish YouTube authorization. The data is historical and English-only.
 
+### Alternative-source screen
+
+The active benchmark uses YouNiverse because its Zenodo record is open under CC BY 4.0 and the prepared sample satisfies this project's creator, post-history, time-span, and four-tier requirements. Two public alternatives were checked but not imported:
+
+- The [TikTok 1M creator/video panel](https://huggingface.co/datasets/lingbow/tiktok-video-engagement-1m) reports daily engagement through day 30 and creator-day follower counts, but declares CC BY-NC 4.0 and covers about nine months. The [200K release](https://huggingface.co/datasets/lingbow/tiktok-video-engagement-200k) is shorter and adds model-derived content fields. Neither is an unrestricted-use replacement or establishes TikTok authorization.
+- The [YouTube trending time series](https://huggingface.co/datasets/jettisonthenet/timeseries_trending_youtube_videos_2019-04-15_to_2020-04-15) reports views, likes, comments, timestamps, and video IDs, but is trending-only; the displayed fields do not support creator/follower tiers, and no license was visible on its card during review.
+
+These are screening conclusions from the linked cards and project documentation, not legal determinations. No alternative dataset was downloaded. Public availability is not by itself proof of permission to reuse underlying platform data. See [`DATA_NOTE.md`](../DATA_NOTE.md) for the recorded comparison.
+
 ## Evaluation protocol and results
 
 The split is frozen: training through 2019-06-14; tuning 2019-06-15–2019-08-09; final test 2019-08-10–2019-10-04. Thirty-two creators are held out from training/tuning. The seven-day observation lag is applied. Model early stopping and trend-method selection use tuning data only; the final window is not used for tuning.
