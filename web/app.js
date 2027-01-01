@@ -11,6 +11,55 @@ const tree=o=>o===null||typeof o!=='object'?esc(typeof o==='number'?+o.toFixed(4
 const fold=o=>Object.entries(o||{}).map(([k,v])=>`<details class="card"><summary>${nice(k)}</summary>${tree(v)}</details>`).join('');
 const card=(title,html)=>`<section class="card"><div class="card-head"><h2>${title}</h2></div>${html}</section>`;
 const stat=(k,v,s,c='')=>`<div class="stat ${c}"><div class="kv">${k}</div><div class="big-num">${v}</div><div class="sub-line">${s}</div></div>`;
+const resultCard=(title,value,note,kind='')=>`<section class="result-card ${kind}"><h4>${esc(title)}</h4><div class="big-num">${esc(value)}</div><p class="sub-line">${esc(note)}</p></section>`;
+const fixed=(v,n=4)=>Number(v).toFixed(n);
+const percent=v=>(Number(v)*100).toFixed(1)+'%';
+
+function renderResults(r){
+  const intel=r?.intel||{}, seen=intel.trained_creators, unseen=intel.unseen_creators;
+  if(!seen||!unseen)return fold(r);
+  const seenGain=seen.bootstrap||{}, unseenGain=unseen.bootstrap||{};
+  const tiers=intel.trained_creator_follower_band_slices||[];
+  const weakTier=tiers.find(x=>x.follower_band==='50000-249999');
+  const trend=r.trend||{}, spending=r.spending||{}, totals=spending.totals||{};
+  const changes=spending.selection_changes||{}, auditor=r.auditor||{};
+  const llm=intel.llm_baseline||{};
+  const sourceDate=r.data?.collection_date||'unavailable';
+  const endDate=r.data?.data_end||'unavailable';
+  const cards=[
+    resultCard('Seen-creator log-ratio MAE: model vs baseline',
+      `${fixed(seen.model_mae)} vs ${fixed(seen.baseline_mae)}`,
+      `${num(seen.n_posts)} posts / ${num(seen.n_creators)} creators · gain ${fixed(seenGain.mean)}; 95% creator-bootstrap CI ${fixed(seenGain.ci_low)} to ${fixed(seenGain.ci_high)}.`),
+    resultCard('Held-out log-ratio MAE: model vs baseline',
+      `${fixed(unseen.model_mae)} vs ${fixed(unseen.baseline_mae)}`,
+      `${num(unseen.n_posts)} posts / ${num(unseen.n_creators)} creators · gain CI ${fixed(unseenGain.ci_low)} to ${fixed(unseenGain.ci_high)}; includes zero.`),
+    resultCard('Seen-creator interval coverage',
+      percent(seen.range_coverage),
+      `Nominal 80% interval · mean width ${fixed(seen.range_width)} vs ${fixed(seen.baseline_range_width)} baseline.`),
+    weakTier&&resultCard('Calibration warning: 50k–249,999 tier',
+      percent(weakTier.range_coverage),
+      `${num(weakTier.n_posts)} posts / ${num(weakTier.n_creators)} creators; below the nominal 80% interval target.`,'warning'),
+    resultCard('Trend Scout top-10 hits',
+      `${fixed(trend.avg_hits,2)} vs ${fixed(trend.momentum_avg_hits,2)} momentum`,
+      `Random expectation ${fixed(trend.random_avg,2)} · ${num((trend.dates||[]).length)} final dates; Scout underperformed both.`),
+    resultCard('Observed next-28-day views across five dates',
+      `${num(totals.full)} vs ${num(totals.planner_baseline)}`,
+      'Full plan vs planner baseline; the full plan also trailed the most-followed baseline. Not evidence of causal lift.'),
+    resultCard('Agent-removal sensitivity',
+      `${num(changes.no_trend?.n_changed_dates||0)} / 5; ${num(changes.no_intel?.n_changed_dates||0)} / 5`,
+      `Dates changed after removing Trend Scout / Influencer Intel. Removing Auditor changed ${num(changes.no_auditor?.n_changed_dates||0)} / 5.`),
+    resultCard('Auditor injected-history test',
+      `${fixed(auditor.ours?.avg_caught_out_of_10,2)} / 10 vs ${fixed(auditor.baseline?.avg_caught_out_of_10,2)} / 10`,
+      `${num(auditor.ours?.draws?.length||0)} artificial stress draws; not a labeled real-world audit evaluation.`),
+    resultCard('Prompted LLM baseline',
+      `${num(llm.n_posts||0)} / ${num(llm.n_requested||200)} posts`,
+      llm.status==='missing'?'Not run: no LLM API key was configured; cost and latency are unknown.':'Status: '+(llm.status||'unknown')),
+  ].filter(Boolean).join('');
+  return `<h2 class="results-title">Measured results</h2>
+    <p class="results-caveat" role="note">Historical YouNiverse snapshot: crawl ${esc(sourceDate)}, observations through ${esc(endDate)}. Model MAE is on log((views + 1) / (usual + 1)); positive bootstrap gain means lower error than the usual-result baseline. These are sample backtests, not current creator forecasts or causal campaign evidence.</p>
+    <div class="result-grid" role="region" aria-label="Benchmark summary">${cards}</div>
+    <details class="card"><summary>Full metrics and evaluation details</summary>${fold(r)}</details>`;
+}
 
 function renderChips(b){
   if(!b)return;
@@ -119,7 +168,7 @@ tabButtons.forEach((t,i)=>{
   $('#topBadges').innerHTML=['Plan date '+m.plan_date,m.llm_mode==='llm'?'Language model on':'Rules fallback · no key',riskStatus].map(x=>`<span class="badge">${esc(x)}</span>`).join('');
   chips('#sampleRow',m.samples.map(s=>[s.name,s.text]),v=>$('#briefText').value=v);
   chips('#chatSuggest',['Where do the agents disagree?','What would change the plan?','Cut the budget to ₹6,00,000'].map(x=>[x,x]),ask);
-  $('#tab-results').innerHTML=fold(m.results);
+  $('#tab-results').innerHTML=renderResults(m.results||{});
   $('#tab-data').innerHTML=fold({dataset:dataset,split:m.split,limits:m.constraints,rate_card:m.rate_card});
   const saved=await api('/api/state');
   if(saved.plan){
