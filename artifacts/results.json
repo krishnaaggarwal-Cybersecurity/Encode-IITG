@@ -25,11 +25,49 @@
    "baseline_range_width": 3.6396941045860025,
    "baseline_range_coverage": 0.8623853211009175
   },
+  "trained_creator_follower_band_slices": [
+   {
+    "follower_band": "10000-49999",
+    "n_posts": 628,
+    "n_creators": 118,
+    "model_mae": 0.7092301688461222,
+    "baseline_mae": 0.7254199593201871,
+    "range_coverage": 0.8710191082802548,
+    "range_width": 2.768491982275575
+   },
+   {
+    "follower_band": "50000-249999",
+    "n_posts": 511,
+    "n_creators": 70,
+    "model_mae": 1.0203802516365872,
+    "baseline_mae": 1.1000837092471423,
+    "range_coverage": 0.7416829745596869,
+    "range_width": 2.8402859371231983
+   },
+   {
+    "follower_band": "250000-999999",
+    "n_posts": 183,
+    "n_creators": 31,
+    "model_mae": 0.7574576969185548,
+    "baseline_mae": 0.7821954041593481,
+    "range_coverage": 0.819672131147541,
+    "range_width": 2.7180011486025184
+   },
+   {
+    "follower_band": "1000000+",
+    "n_posts": 95,
+    "n_creators": 12,
+    "model_mae": 0.9511793266999843,
+    "baseline_mae": 0.9994010851730166,
+    "range_coverage": 0.8105263157894737,
+    "range_width": 2.9106873204009007
+   }
+  ],
   "unseen_creators": {
    "n_posts": 175,
    "n_creators": 32,
    "model_mae": 0.7987066242524214,
-   "baseline_mae": 0.8269931566178054,
+   "baseline_mae": 0.8269931566178056,
    "bootstrap": {
     "mean": 0.026776905839544354,
     "ci_low": -0.017533364700677925,
@@ -40,10 +78,48 @@
    "range_coverage": 0.84,
    "range_width": 2.8095991668163878
   },
+  "unseen_creator_follower_band_slices": [
+   {
+    "follower_band": "10000-49999",
+    "n_posts": 110,
+    "n_creators": 15,
+    "model_mae": 0.9424721643313823,
+    "baseline_mae": 0.9743544223604218,
+    "range_coverage": 0.7818181818181819,
+    "range_width": 2.9253409513722226
+   },
+   {
+    "follower_band": "50000-249999",
+    "n_posts": 43,
+    "n_creators": 4,
+    "model_mae": 0.5438071894044856,
+    "baseline_mae": 0.5596956733024241,
+    "range_coverage": 0.9534883720930233,
+    "range_width": 2.5829180789953714
+   },
+   {
+    "follower_band": "250000-999999",
+    "n_posts": 14,
+    "n_creators": 3,
+    "model_mae": 0.39510632899160986,
+    "baseline_mae": 0.4262697013156352,
+    "range_coverage": 1.0,
+    "range_width": 2.5663647538090095
+   },
+   {
+    "follower_band": "1000000+",
+    "n_posts": 8,
+    "n_creators": 1,
+    "model_mae": 0.8983154271807845,
+    "baseline_mae": 0.9387657722558057,
+    "range_coverage": 0.75,
+    "range_width": 2.8622206989745487
+   }
+  ],
   "unseen_three_posts_only": {
    "n_posts": 175,
-   "model_mae": 0.8313023470313987,
-   "baseline_mae": 0.8269931566178054,
+   "model_mae": 0.8313023470313986,
+   "baseline_mae": 0.8269931566178056,
    "range_coverage": 0.7542857142857143,
    "note": "report only; influences no points"
   },
@@ -1802,8 +1878,8 @@
    "note": "Injected history corruptions are an algorithmic stress scenario; no observed outcomes were set to zero."
   },
   "planner_timing_ms": {
-   "mean": 3.10516357421875,
-   "max": 4.472255706787109
+   "mean": 3.0715465545654297,
+   "max": 5.80906867980957
   },
   "llm_cost_per_plan_inr": 0.0,
   "llm_cost_note": "Rules-based language layer has zero API cost. With an LLM key, cost is reported per plan in the app."
@@ -2136,6 +2212,6 @@
     ]
    }
   },
-  "test_seconds": 29.2
+  "test_seconds": 26.3
  }
 }

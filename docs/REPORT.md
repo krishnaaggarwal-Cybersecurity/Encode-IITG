@@ -23,6 +23,19 @@ The split is frozen: training through 2019-06-14; tuning 2019-06-15–2019-08-09
 | Trend Scout | Tuning selected `smooth12`; final top-10 hit rate 1.00 vs momentum 1.80 and random expectation 2.10 |
 | Spending plan, five dates | Full plan: 2,694,240 observed views; planner baseline and most-followed baseline: 4,045,952 each |
 
+### Final-test model diagnostics by follower/rate band
+
+These slices are descriptive diagnostics of the already-frozen final test. They were not used to select or change the model. Range coverage is the fraction inside the model's nominal 80% interval; small groups, especially held-out creators, are highly uncertain.
+
+| Follower band | Seen creators: posts / creators | MAE model / usual baseline | 80% range coverage |
+|---|---:|---:|---:|
+| 10k–49,999 | 628 / 118 | 0.709 / 0.725 | 87.1% |
+| 50k–249,999 | 511 / 70 | 1.020 / 1.100 | 74.2% |
+| 250k–999,999 | 183 / 31 | 0.757 / 0.782 | 82.0% |
+| 1m+ | 95 / 12 | 0.951 / 0.999 | 81.1% |
+
+The 50k–249,999 group falls below nominal 80% coverage, despite lower MAE than its baseline. This is a material calibration weakness, not a result to tune away using the final window. For held-out creators, the four band sample sizes are only 110/15, 43/4, 14/3, and 8/1 posts/creators respectively; those slice scores are too small for strong conclusions.
+
 Trend Scout and Influencer Intel removals changed no selected creator/post sets over the five dates. Removing the Auditor changed selections on all five. The full planner underperformed the planner and most-followed baselines by observed views; these results do not support a spending-lift claim. Only five plan dates were evaluated.
 
 In a distinct Auditor stress test, 20 artificial spike/deletion/topic-swap perturbations caught 3.45 of 10 altered histories on average versus 2.10 for the largest-jump heuristic; it caught six or more in 0/20 draws. This tests algorithm behavior under injected corruption, not real-world labeled audit accuracy.

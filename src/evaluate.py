@@ -12,7 +12,7 @@ import numpy as np
 from config import (ART_DIR, DATASET_META, DATA_END, DATA_SOURCE, FINAL_START,
                     LIVE_DATE, OBSERVATION_LAG_DAYS,
                     MAX_MEGA, MAX_SHARE_PER_CREATOR, MEGA_FOLLOWERS,
-                    PLAN_DATES, SEED, TUNE_START, ensure_dirs)
+                    PLAN_DATES, RATE_CARD, SEED, TUNE_START, ensure_dirs)
 from features import (FEATURES, TOPIC_CAT, TOPICS, ContentClassifier,
                       TrendScout, auditor_report, build_topic_dates,
                       group_by_creator, history_row, jump_baseline_score,
@@ -62,6 +62,38 @@ def mae_bootstrap(meta, err_model, err_base, seed=SEED):
     res = bootstrap_diff(ids, diff, seed=seed)
     res["n_creators"] = len(ids)
     return res
+
+
+def follower_band_metrics(meta, actual, prediction, baseline_prediction,
+                          interval_low, interval_high, creators):
+    """Final-test diagnostics by rate-card band; never used for tuning."""
+    arrays = (actual, prediction, baseline_prediction, interval_low, interval_high)
+    if any(len(values) != len(meta) for values in arrays):
+        raise ValueError("slice metrics require aligned predictions and metadata")
+    rows = []
+    for band, (lower, upper, _) in enumerate(RATE_CARD):
+        indices = [
+            index for index, item in enumerate(meta)
+            if creators[item["creator_id"]]["band"] == band
+        ]
+        if not indices:
+            continue
+        y = actual[indices]
+        pred = prediction[indices]
+        base = baseline_prediction[indices]
+        low = interval_low[indices]
+        high = interval_high[indices]
+        rows.append({
+            "follower_band": ("%d+" % lower if band == len(RATE_CARD) - 1
+                              else "%d-%d" % (lower, upper)),
+            "n_posts": len(indices),
+            "n_creators": len({meta[index]["creator_id"] for index in indices}),
+            "model_mae": float(np.mean(np.abs(y - pred))),
+            "baseline_mae": float(np.mean(np.abs(y - base))),
+            "range_coverage": float(np.mean((y >= low) & (y <= high))),
+            "range_width": float(np.mean(high - low)),
+        })
+    return rows
 
 
 def actual_window_views(by_creator, cid, D_ord, k):
@@ -307,6 +339,9 @@ def main():
             "baseline_range_width": base_width, "baseline_range_coverage": cov_base,
         }
     }
+    intel["trained_creator_follower_band_slices"] = follower_band_metrics(
+        mte, yte, pb_te, np.zeros_like(yte), lo_te, hi_te, creators
+    )
     Xun, yun, mun = make_rows(by, unseen, topic_dates,
                               date_min=FINAL_START.toordinal() - 1)
     pb_un = m_med.predict(Xun)
@@ -320,6 +355,9 @@ def main():
         "range_coverage": float(np.mean((yun >= lo_un) & (yun <= hi_un))),
         "range_width": float(np.mean(hi_un - lo_un)),
     }
+    intel["unseen_creator_follower_band_slices"] = follower_band_metrics(
+        mun, yun, pb_un, np.zeros_like(yun), lo_un, hi_un, creators
+    )
     Xun3, yun3, mun3 = make_rows(by, unseen, topic_dates,
                                  date_min=FINAL_START.toordinal() - 1, max_prior=3)
     pb_un3 = m_med.predict(Xun3)

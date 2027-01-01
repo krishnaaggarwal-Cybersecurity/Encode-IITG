@@ -82,6 +82,8 @@ The split is training through 2019-06-14, tuning 2019-06-15–2019-08-09, and fi
 | Plan views across five dates | Full: 2,694,240; planner baseline: 4,045,952; most-followed: 4,045,952 | Full plan underperforms the baselines |
 | Auditor injected-history stress test | 3.45 / 10 altered histories caught vs 2.10 baseline; 0 / 20 draws caught 6+ | Controlled corruption test only, not labeled real-world audit accuracy |
 
+Final-test diagnostics are also split by follower/rate band; they were not used for model selection. Among seen creators, 50k–249,999 coverage is **74.2%**, below the nominal 80% interval target (70 creators, 511 posts). This is a material calibration weakness. Held-out band slices have very small samples; details and counts are in [`docs/REPORT.md`](docs/REPORT.md).
+
 Trend Scout and Influencer Intel removals changed no selected creator/post sets across the five dates. Removing the Auditor changed selections on all five. The full planner underperformed the planner and most-followed baselines by observed views; this evaluation does not support a spending-lift claim. A recorded plan disagreement and its resolution are saved under `artifacts/results.json` → `spending.live_example`; these outputs are from the real-data sample.
 
 ## Reproduce and project layout
