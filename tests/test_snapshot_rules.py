@@ -10,12 +10,18 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 import features
-from config import DATA_END, FINAL_START, TUNE_START
+from config import DATA_END, DATASET_META, FINAL_START, TUNE_START
 from evaluate import alter_spike
 from planner import brief_fit
 
 
 class SingleSnapshotRuleTests(unittest.TestCase):
+    def test_dataset_metadata_does_not_claim_youtube_authorization(self):
+        authorization = DATASET_META["youtube_authorization"].lower()
+        self.assertIn("no authorization from youtube", authorization)
+        self.assertIn("cc by 4.0", authorization)
+        self.assertNotIn("permissions have been granted", authorization)
+
     def test_calendar_split_uses_exact_eight_week_windows(self):
         self.assertEqual((DATA_END - FINAL_START).days + 1, 56)
         self.assertEqual((FINAL_START - TUNE_START).days, 56)
