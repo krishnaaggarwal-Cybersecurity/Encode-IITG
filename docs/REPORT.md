@@ -65,7 +65,7 @@ An actual recorded disagreement is in `artifacts/results.json` → `spending.liv
 
 ## LLM, app, and reproduction
 
-No `LLM_API_KEY` or `OPENAI_API_KEY` was configured. The prompted LLM baseline evaluated **0/200 posts**; quality, speed, and cost are unmeasured. The rules-based language fallback is not an LLM result. All 31 local unit tests passed. Locally, SQLite persistence and cookie-scoped visitor state are configured. Vercel/Upstash production persistence was not integration-tested and needs a deployed two-visitor/restart check; deployment requires the documented Upstash settings.
+No `LLM_API_KEY` or `OPENAI_API_KEY` was configured. The prompted LLM baseline evaluated **0/200 posts**; quality, speed, and cost are unmeasured. The rules-based language fallback is not an LLM result. All 32 local unit tests passed. Locally, SQLite persistence and cookie-scoped visitor state are configured. Vercel/Upstash production persistence was not integration-tested and needs a deployed two-visitor/restart check; deployment requires the documented Upstash settings.
 
 Run `python src/run_all.py` to train and evaluate using `data_real/`; run `python -m unittest discover -s tests -v` for tests. The synthetic dataset under `data/` is separate and is not used for these results.
 
