@@ -219,7 +219,9 @@ def make_rows(by_creator, creator_ids, topic_dates, date_min=None, date_max=None
             if len(available_hist) >= min_prior:
                 use_hist = available_hist if max_prior is None else available_hist[-max_prior:]
                 usual = usual_of(available_hist)
-                row = history_row(use_hist, usual, p["caption"], p["topics"], p["ord"], topic_dates)
+                feature_usual = usual if max_prior is None else usual_of(use_hist)
+                row = history_row(use_hist, feature_usual, p["caption"], p["topics"],
+                                  p["ord"], topic_dates)
                 X.append(row)
                 y.append(math.log((p["views"] + 1) / (usual + 1)))
                 meta.append({"post_id": p["post_id"], "creator_id": cid, "ord": p["ord"],

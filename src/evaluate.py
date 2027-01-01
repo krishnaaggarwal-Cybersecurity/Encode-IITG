@@ -4,6 +4,7 @@ import math
 import os
 import pickle
 import time
+from bisect import bisect_left
 from collections import Counter
 from datetime import date, timedelta
 
@@ -102,6 +103,16 @@ def actual_window_views(by_creator, cid, D_ord, k):
     return sum(p["views"] for p in nxt[:k])
 
 
+def realized_plan_views(plan, by_creator, D_ord, zeroed_creator_ids=()):
+    """Sum 28-day views, treating selected corrupted creators as earning zero."""
+    zeroed = set(zeroed_creator_ids)
+    return sum(
+        actual_window_views(by_creator, creator["creator_id"], D_ord, creator["posts"])
+        for creator in plan.get("creators", [])
+        if creator["creator_id"] not in zeroed
+    )
+
+
 def most_followed_plan(inputs, brief, budget):
     elig = []
     for cid, inp in inputs.items():
@@ -140,32 +151,38 @@ def most_followed_plan(inputs, brief, budget):
 # ---------------------------------------------------------------------------
 
 def alter_spike(rng, hist):
-    n = len(hist)
+    if len(hist) < 2:
+        raise ValueError("spike corruption requires at least two posts")
     ords = [p["ord"] for p in hist]
-    for _ in range(80):
-        i = int(rng.integers(0, n))
-        start = ords[i]
-        idx = [j for j in range(n) if start <= ords[j] <= start + 13]
-        if len(idx) >= 2:
-            out = [dict(p) for p in hist]
-            for j in idx:
-                out[j]["views"] = out[j]["views"] * 5
-                if out[j]["likes"] is not None:
-                    out[j]["likes"] = out[j]["likes"] * 5
-            return out
-    out = [dict(p) for p in hist]
-    for j in range(max(0, n - 2), n):
-        out[j]["views"] *= 5
-    return out
+    starts = [
+        start for start in range(ords[0], ords[-1] - 12)
+        if bisect_left(ords, start + 14) - bisect_left(ords, start) >= 2
+    ]
+    if not starts:
+        raise ValueError("spike corruption requires two posts in a 14-day window")
+    start = int(rng.choice(starts))
+    return [
+        {**p, "views": p["views"] * 5} if start <= p["ord"] < start + 14 else dict(p)
+        for p in hist
+    ]
 
 
 def alter_delete(rng, hist):
-    n = len(hist)
-    k = max(1, n // 3)
-    if n - k < 5:
-        return [dict(p) for p in hist[:max(5, n // 2)]]
-    start = int(rng.integers(0, n - k + 1))
-    return [dict(p) for p in hist[:start] + hist[start + k:]]
+    if len(hist) < 2:
+        raise ValueError("deletion corruption requires at least two posts")
+    ords = [p["ord"] for p in hist]
+    width = max(1, math.ceil((ords[-1] - ords[0] + 1) / 3))
+    starts = []
+    for start in range(ords[0], ords[-1] - width + 2):
+        first = bisect_left(ords, start)
+        after = bisect_left(ords, start + width)
+        if first < after and (first > 0 or after < len(ords)):
+            starts.append(start)
+    if not starts:
+        raise ValueError("deletion corruption requires a removable one-third history window")
+    start = int(rng.choice(starts))
+    end = start + width
+    return [dict(p) for p in hist if not start <= p["ord"] < end]
 
 
 def alter_swap(rng, hist, cid, creators, by_creator):
@@ -200,6 +217,22 @@ def make_altered(rng, hist, cid, kind, creators, by_creator):
     if kind == "delete":
         return alter_delete(rng, hist)
     return alter_swap(rng, hist, cid, creators, by_creator)
+
+
+def alteration_kinds(count, rng):
+    """Allocate altered creators in the protocol's 3:3:4 proportions."""
+    if count < 0:
+        raise ValueError("alteration count cannot be negative")
+    weights = {"spike": 3, "delete": 3, "swap": 4}
+    exact = {kind: count * weight / 10 for kind, weight in weights.items()}
+    allocated = {kind: math.floor(value) for kind, value in exact.items()}
+    remaining = count - sum(allocated.values())
+    order = sorted(weights, key=lambda kind: (exact[kind] - allocated[kind], weights[kind]), reverse=True)
+    for kind in order[:remaining]:
+        allocated[kind] += 1
+    kinds = [kind for kind, number in allocated.items() for _ in range(number)]
+    rng.shuffle(kinds)
+    return kinds
 
 
 # ---------------------------------------------------------------------------
@@ -284,6 +317,8 @@ def main():
     t0 = time.time()
     ensure_dirs()
     creators, posts = load_data()
+    if len(TOPICS) < 50:
+        raise ValueError("Trend Scout evaluation requires at least 50 fixed topics")
     by = group_by_creator(posts)
     with open(os.path.join(ART_DIR, "split.json"), encoding="utf-8") as f:
         split = json.load(f)
@@ -367,7 +402,7 @@ def main():
         "n_posts": int(len(yun3)), "model_mae": float(np.mean(np.abs(yun3 - pb_un3))),
         "baseline_mae": float(np.mean(np.abs(yun3))),
         "range_coverage": float(np.mean((yun3 >= lo_un3) & (yun3 <= hi_un3))),
-        "note": "report only; influences no points",
+        "note": "report-only limited-history diagnostic: features use the latest three allowed posts; the official target remains normalized by the latest-10 usual result.",
     }
     intel["llm_baseline"] = run_llm_baseline(creators, by, mte, mun, yte, pb_te, yun, pb_un, unseen)
     print("  trained: model %.4f vs base %.4f, coverage %.3f width %.3f (base width %.3f)" % (
@@ -383,6 +418,7 @@ def main():
     rows = [trend.score_date(d.toordinal()) for d in PLAN_DATES]
     trend_eval = {
         "method": trend_info["chosen"],
+        "n_fixed_topics": len(TOPICS),
         "dates": [{"date": r["date"], "hits": r["hits"], "momentum_hits": r["momentum_hits"],
                    "random_expected": r["random_expected"], "n_eligible": r["n_eligible"]} for r in rows],
         "avg_hits": float(np.mean([r["hits"] for r in rows])),
@@ -398,7 +434,17 @@ def main():
     # ---------------- Campaign Auditor ----------------
     print("== Campaign Auditor ==")
     all_ids = sorted(creators)
-    audit = {"ours": {"by_type": {}, "draws": []}, "baseline": {"by_type": {}, "draws": []}}
+    audit = {
+        "protocol": {
+            "draws": 20, "creators_per_draw": 50, "altered_per_draw": 10,
+            "altered_types_per_draw": {"spike": 3, "delete": 3, "swap": 4},
+            "spike": "multiply views by 5 in a random 14-day window with at least two posts",
+            "delete": "remove posts in a random continuous date window covering one third of the history",
+            "swap": "replace the last five posts with posts from an unrelated category",
+        },
+        "ours": {"by_type": {}, "draws": []},
+        "baseline": {"by_type": {}, "draws": []},
+    }
     totals = {"ours": [], "baseline": []}
     type_tot = {"ours": Counter(), "baseline": Counter()}
     n_draws = 20
@@ -497,6 +543,7 @@ def main():
     print("  altered-creator test ...")
     altered_rows = []
     alt_tot = {"with_auditor": 0.0, "without_auditor": 0.0}
+    alteration_cases = []
     for D in PLAN_DATES:
         D_ord = D.toordinal()
         inputs = plan_inputs[D.isoformat()]
@@ -504,11 +551,22 @@ def main():
         rng = np.random.default_rng(D_ord + 99)
         n_alt = max(1, int(round(0.2 * len(ok_ids))))
         alt_ids = set(rng.choice(ok_ids, size=n_alt, replace=False).tolist())
-        kinds = (["spike", "delete", "swap"] * ((n_alt // 3) + 2))[:n_alt]
+        alteration_cases.append((D, inputs, ok_ids, alt_ids, rng))
+    all_kinds = alteration_kinds(
+        sum(len(case[3]) for case in alteration_cases),
+        np.random.default_rng(SEED + 99),
+    )
+    kind_offset = 0
+    for D, inputs, ok_ids, alt_ids, rng in alteration_cases:
+        n_alt = len(alt_ids)
+        kinds = all_kinds[kind_offset:kind_offset + n_alt]
+        kind_offset += n_alt
         rng.shuffle(kinds)
+        altered_creators = dict(zip(sorted(alt_ids), kinds))
+        type_counts = dict(Counter(kinds))
         fc = trend.forecast(D_ord)
         mod_inputs = dict(inputs)
-        for cid, kind in zip(sorted(alt_ids), kinds):
+        for cid, kind in altered_creators.items():
             history_cutoff = D_ord - max(1, OBSERVATION_LAG_DAYS)
             hist = [dict(p) for p in by[cid] if p["ord"] <= history_cutoff]
             hist = make_altered(rng, hist, cid, kind, creators, by)
@@ -517,16 +575,18 @@ def main():
                 mod_inputs[cid] = new_inp
         p_with = make_plan(mod_inputs, BRIEF_BACKTEST, BUDGET, baseline, True, True, True)
         p_without = make_plan(mod_inputs, BRIEF_BACKTEST, BUDGET, baseline, True, True, False)
-        row = {"date": D.isoformat(), "n_eligible": len(ok_ids), "n_altered": n_alt}
+        row = {"date": D.isoformat(), "n_eligible": len(ok_ids), "n_altered": n_alt,
+               "altered_type_counts": type_counts, "altered_creators": altered_creators}
         for name, p in (("with_auditor", p_with), ("without_auditor", p_without)):
-            tot = 0.0
-            caught = 0
-            for c in p.get("creators", []):
-                cid = c["creator_id"]
-                tot += actual_window_views(by, cid, D_ord, c["posts"])
+            tot = realized_plan_views(p, by, D_ord, alt_ids)
             bought_alt = [c["creator_id"] for c in p.get("creators", []) if c["creator_id"] in alt_ids]
+            alt_spend = sum(
+                inputs[c["creator_id"]]["price"] * c["posts"]
+                for c in p.get("creators", []) if c["creator_id"] in alt_ids
+            )
             row[name] = round(tot, 1)
             row[name + "_altered_chosen"] = bought_alt
+            row[name + "_altered_spend_inr"] = int(alt_spend)
             alt_tot[name] += tot
         altered_rows.append(row)
         print("    %s altered %d: with auditor %.0f (chose %d altered) vs without %.0f (chose %d altered)" % (
@@ -564,7 +624,7 @@ def main():
         "altered_test": {
             "per_date": altered_rows,
             "totals": alt_tot,
-            "note": "Injected history corruptions are an algorithmic stress scenario; no observed outcomes were set to zero.",
+            "note": "For this protocol test, any selected altered creator earns zero observed views; their chosen post costs remain spent.",
         },
         "planner_timing_ms": {"mean": float(np.mean(timing)), "max": float(np.max(timing))},
         "llm_cost_per_plan_inr": 0.0,

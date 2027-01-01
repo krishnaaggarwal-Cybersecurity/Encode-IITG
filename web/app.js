@@ -23,6 +23,10 @@ function renderResults(r){
   const weakTier=tiers.find(x=>x.follower_band==='50000-249999');
   const trend=r.trend||{}, spending=r.spending||{}, totals=spending.totals||{};
   const changes=spending.selection_changes||{}, auditor=r.auditor||{};
+  const altered=spending.altered_test||{}, alteredTotals=altered.totals||{};
+  const alteredDates=altered.per_date||[];
+  const alteredSpendWith=alteredDates.reduce((sum,row)=>sum+(row.with_auditor_altered_spend_inr||0),0);
+  const alteredSpendWithout=alteredDates.reduce((sum,row)=>sum+(row.without_auditor_altered_spend_inr||0),0);
   const llm=intel.llm_baseline||{};
   const sourceDate=r.data?.collection_date||'unavailable';
   const endDate=r.data?.data_end||'unavailable';
@@ -41,7 +45,7 @@ function renderResults(r){
       `${num(weakTier.n_posts)} posts / ${num(weakTier.n_creators)} creators; below the nominal 80% interval target.`,'warning'),
     resultCard('Trend Scout top-10 hits',
       `${fixed(trend.avg_hits,2)} vs ${fixed(trend.momentum_avg_hits,2)} momentum`,
-      `Random expectation ${fixed(trend.random_avg,2)} · ${num((trend.dates||[]).length)} final dates; Scout underperformed both.`),
+      `${num(trend.n_fixed_topics||0)} fixed topics · random expectation ${fixed(trend.random_avg,2)} · ${num((trend.dates||[]).length)} final dates; Scout underperformed both.`),
     resultCard('Observed next-28-day views across five dates',
       `${num(totals.full)} vs ${num(totals.planner_baseline)}`,
       'Full plan vs planner baseline; the full plan also trailed the most-followed baseline. Not evidence of causal lift.'),
@@ -50,7 +54,10 @@ function renderResults(r){
       `Dates changed after removing Trend Scout / Influencer Intel. Removing Auditor changed ${num(changes.no_auditor?.n_changed_dates||0)} / 5.`),
     resultCard('Auditor injected-history test',
       `${fixed(auditor.ours?.avg_caught_out_of_10,2)} / 10 vs ${fixed(auditor.baseline?.avg_caught_out_of_10,2)} / 10`,
-      `${num(auditor.ours?.draws?.length||0)} artificial stress draws; not a labeled real-world audit evaluation.`),
+      `${num(auditor.ours?.draws?.length||0)} artificial stress draws; ${num(auditor.ours?.draws_with_6_or_more||0)} reached 6+ caught. Not a labeled real-world audit evaluation.`),
+    alteredDates.length&&resultCard('Auditor plan test with altered creators',
+      `${num(alteredTotals.with_auditor)} vs ${num(alteredTotals.without_auditor)} views`,
+      `Altered creators earn zero; selected altered posts still cost ₹${num(alteredSpendWith)} with Auditor / ₹${num(alteredSpendWithout)} without. ${num(alteredDates.length)} plan dates; injected-history test only.`),
     resultCard('Prompted LLM baseline',
       `${num(llm.n_posts||0)} / ${num(llm.n_requested||200)} posts`,
       llm.status==='missing'?'Not run: no LLM API key was configured; cost and latency are unknown.':'Status: '+(llm.status||'unknown')),

@@ -11,17 +11,17 @@
   "trained_creators": {
    "n_posts": 1417,
    "n_creators": 231,
-   "model_mae": 0.8438868378223393,
+   "model_mae": 0.8441756854532149,
    "baseline_mae": 0.8862324431411182,
    "bootstrap": {
-    "mean": 0.0419437825736954,
-    "ci_low": 0.015623596141446571,
-    "ci_high": 0.07618446986061812,
+    "mean": 0.041654502785673626,
+    "ci_low": 0.015270600700284569,
+    "ci_high": 0.07646675878857216,
     "clear_win": true,
     "n_creators": 231
    },
-   "range_coverage": 0.8136908962597036,
-   "range_width": 2.7973949078132407,
+   "range_coverage": 0.8186309103740297,
+   "range_width": 2.7906271595055565,
    "baseline_range_width": 3.6396941045860025,
    "baseline_range_coverage": 0.8623853211009175
   },
@@ -30,98 +30,98 @@
     "follower_band": "10000-49999",
     "n_posts": 628,
     "n_creators": 118,
-    "model_mae": 0.7092301688461222,
+    "model_mae": 0.7113256303072008,
     "baseline_mae": 0.7254199593201871,
     "range_coverage": 0.8710191082802548,
-    "range_width": 2.768491982275575
+    "range_width": 2.7356034887384486
    },
    {
     "follower_band": "50000-249999",
     "n_posts": 511,
     "n_creators": 70,
-    "model_mae": 1.0203802516365872,
+    "model_mae": 1.0180708475588314,
     "baseline_mae": 1.1000837092471423,
-    "range_coverage": 0.7416829745596869,
-    "range_width": 2.8402859371231983
+    "range_coverage": 0.7475538160469667,
+    "range_width": 2.870806732247043
    },
    {
     "follower_band": "250000-999999",
     "n_posts": 183,
     "n_creators": 31,
-    "model_mae": 0.7574576969185548,
+    "model_mae": 0.75898250915104,
     "baseline_mae": 0.7821954041593481,
-    "range_coverage": 0.819672131147541,
-    "range_width": 2.7180011486025184
+    "range_coverage": 0.8306010928961749,
+    "range_width": 2.643556101115727
    },
    {
     "follower_band": "1000000+",
     "n_posts": 95,
     "n_creators": 12,
-    "model_mae": 0.9511793266999843,
+    "model_mae": 0.9511205071271616,
     "baseline_mae": 0.9994010851730166,
-    "range_coverage": 0.8105263157894737,
-    "range_width": 2.9106873204009007
+    "range_coverage": 0.8315789473684211,
+    "range_width": 3.0063861832548464
    }
   ],
   "unseen_creators": {
    "n_posts": 175,
    "n_creators": 32,
-   "model_mae": 0.7987066242524214,
-   "baseline_mae": 0.8269931566178056,
+   "model_mae": 0.803379766340406,
+   "baseline_mae": 0.8269931566178054,
    "bootstrap": {
-    "mean": 0.026776905839544354,
-    "ci_low": -0.017533364700677925,
-    "ci_high": 0.07094632031939492,
+    "mean": 0.0221456013276242,
+    "ci_low": -0.024650664248881574,
+    "ci_high": 0.06744488130178557,
     "clear_win": false,
     "n_creators": 23
    },
-   "range_coverage": 0.84,
-   "range_width": 2.8095991668163878
+   "range_coverage": 0.8571428571428571,
+   "range_width": 2.8111459055257813
   },
   "unseen_creator_follower_band_slices": [
    {
     "follower_band": "10000-49999",
     "n_posts": 110,
     "n_creators": 15,
-    "model_mae": 0.9424721643313823,
-    "baseline_mae": 0.9743544223604218,
-    "range_coverage": 0.7818181818181819,
-    "range_width": 2.9253409513722226
+    "model_mae": 0.9486766606233772,
+    "baseline_mae": 0.9743544223604217,
+    "range_coverage": 0.8090909090909091,
+    "range_width": 3.020490157344792
    },
    {
     "follower_band": "50000-249999",
     "n_posts": 43,
     "n_creators": 4,
-    "model_mae": 0.5438071894044856,
+    "model_mae": 0.5453208998306824,
     "baseline_mae": 0.5596956733024241,
     "range_coverage": 0.9534883720930233,
-    "range_width": 2.5829180789953714
+    "range_width": 2.3994469614586094
    },
    {
     "follower_band": "250000-999999",
     "n_posts": 14,
     "n_creators": 3,
-    "model_mae": 0.39510632899160986,
+    "model_mae": 0.3985587494835192,
     "baseline_mae": 0.4262697013156352,
     "range_coverage": 1.0,
-    "range_width": 2.5663647538090095
+    "range_width": 2.3686124352723104
    },
    {
     "follower_band": "1000000+",
     "n_posts": 8,
     "n_creators": 1,
-    "model_mae": 0.8983154271807845,
+    "model_mae": 0.9010506569388691,
     "baseline_mae": 0.9387657722558057,
     "range_coverage": 0.75,
-    "range_width": 2.8622206989745487
+    "range_width": 2.9199778403190138
    }
   ],
   "unseen_three_posts_only": {
    "n_posts": 175,
-   "model_mae": 0.8313023470313986,
-   "baseline_mae": 0.8269931566178056,
-   "range_coverage": 0.7542857142857143,
-   "note": "report only; influences no points"
+   "model_mae": 0.8342764166861742,
+   "baseline_mae": 0.8269931566178054,
+   "range_coverage": 0.72,
+   "note": "report-only limited-history diagnostic: features use the latest three allowed posts; the official target remains normalized by the latest-10 usual result."
   },
   "llm_baseline": {
    "status": "missing",
@@ -132,6 +132,7 @@
  },
  "trend": {
   "method": "smooth12",
+  "n_fixed_topics": 80,
   "dates": [
    {
     "date": "2019-08-10",
@@ -237,11 +238,24 @@
   "split_note": "top 10 of eligible topics vs actual fastest-growing 20%"
  },
  "auditor": {
+  "protocol": {
+   "draws": 20,
+   "creators_per_draw": 50,
+   "altered_per_draw": 10,
+   "altered_types_per_draw": {
+    "spike": 3,
+    "delete": 3,
+    "swap": 4
+   },
+   "spike": "multiply views by 5 in a random 14-day window with at least two posts",
+   "delete": "remove posts in a random continuous date window covering one third of the history",
+   "swap": "replace the last five posts with posts from an unrelated category"
+  },
   "ours": {
    "by_type": {
     "spike": 1.67,
-    "delete": 4.83,
-    "swap": 3.75
+    "delete": 5.83,
+    "swap": 4.25
    },
    "draws": [
     {
@@ -251,38 +265,23 @@
      }
     },
     {
-     "caught": 2,
-     "by_type": {
-      "spike": 1,
-      "delete": 1
-     }
-    },
-    {
-     "caught": 2,
-     "by_type": {
-      "swap": 2
-     }
-    },
-    {
-     "caught": 3,
-     "by_type": {
-      "delete": 1,
-      "spike": 1,
-      "swap": 1
-     }
-    },
-    {
      "caught": 3,
      "by_type": {
       "swap": 2,
-      "delete": 1
+      "spike": 1
+     }
+    },
+    {
+     "caught": 2,
+     "by_type": {
+      "swap": 2
      }
     },
     {
      "caught": 3,
      "by_type": {
       "delete": 2,
-      "swap": 1
+      "spike": 1
      }
     },
     {
@@ -290,14 +289,6 @@
      "by_type": {
       "delete": 1,
       "swap": 2
-     }
-    },
-    {
-     "caught": 4,
-     "by_type": {
-      "delete": 2,
-      "spike": 1,
-      "swap": 1
      }
     },
     {
@@ -308,34 +299,56 @@
      }
     },
     {
-     "caught": 3,
+     "caught": 4,
+     "by_type": {
+      "delete": 2,
+      "swap": 2
+     }
+    },
+    {
+     "caught": 4,
      "by_type": {
       "delete": 1,
       "spike": 1,
+      "swap": 2
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "delete": 3,
       "swap": 1
      }
     },
     {
      "caught": 4,
      "by_type": {
-      "swap": 2,
-      "delete": 2
-     }
-    },
-    {
-     "caught": 4,
-     "by_type": {
+      "delete": 2,
       "spike": 1,
-      "swap": 2,
-      "delete": 1
+      "swap": 1
      }
     },
     {
      "caught": 5,
      "by_type": {
+      "swap": 2,
+      "delete": 3
+     }
+    },
+    {
+     "caught": 5,
+     "by_type": {
+      "swap": 3,
+      "spike": 1,
+      "delete": 1
+     }
+    },
+    {
+     "caught": 6,
+     "by_type": {
       "spike": 1,
       "swap": 2,
-      "delete": 2
+      "delete": 3
      }
     },
     {
@@ -353,66 +366,66 @@
      }
     },
     {
-     "caught": 4,
+     "caught": 5,
      "by_type": {
-      "delete": 2,
+      "delete": 3,
       "swap": 1,
       "spike": 1
      }
     },
     {
-     "caught": 5,
+     "caught": 6,
      "by_type": {
-      "swap": 2,
       "delete": 1,
-      "spike": 2
+      "spike": 2,
+      "swap": 3
      }
     },
     {
-     "caught": 2,
+     "caught": 1,
      "by_type": {
-      "delete": 1,
       "swap": 1
      }
     },
     {
-     "caught": 5,
+     "caught": 6,
      "by_type": {
       "swap": 2,
-      "spike": 1,
-      "delete": 2
+      "delete": 3,
+      "spike": 1
      }
     },
     {
-     "caught": 3,
+     "caught": 4,
      "by_type": {
-      "delete": 1,
+      "delete": 2,
       "swap": 2
      }
     }
    ],
-   "avg_caught": 3.45,
-   "avg_caught_out_of_10": 3.45,
-   "draws_with_6_or_more": 0
+   "avg_caught": 3.95,
+   "avg_caught_out_of_10": 3.95,
+   "draws_with_6_or_more": 3
   },
   "baseline": {
    "by_type": {
-    "spike": 1.67,
-    "delete": 1.83,
+    "spike": 2.17,
+    "delete": 1.67,
     "swap": 2.62
    },
    "draws": [
     {
      "caught": 3,
      "by_type": {
-      "delete": 2,
+      "delete": 1,
+      "spike": 1,
       "swap": 1
      }
     },
     {
-     "caught": 1,
+     "caught": 2,
      "by_type": {
-      "spike": 1
+      "spike": 2
      }
     },
     {
@@ -440,9 +453,8 @@
      "by_type": {}
     },
     {
-     "caught": 2,
+     "caught": 1,
      "by_type": {
-      "delete": 1,
       "swap": 1
      }
     },
@@ -478,10 +490,10 @@
      }
     },
     {
-     "caught": 2,
+     "caught": 3,
      "by_type": {
       "swap": 1,
-      "delete": 1
+      "delete": 2
      }
     },
     {
@@ -523,9 +535,10 @@
      }
     },
     {
-     "caught": 1,
+     "caught": 2,
      "by_type": {
-      "swap": 1
+      "swap": 1,
+      "spike": 1
      }
     },
     {
@@ -533,8 +546,8 @@
      "by_type": {}
     }
    ],
-   "avg_caught": 2.1,
-   "avg_caught_out_of_10": 2.1,
+   "avg_caught": 2.2,
+   "avg_caught_out_of_10": 2.2,
    "draws_with_6_or_more": 0
   }
  },
@@ -808,7 +821,7 @@
       "split": "Influencer Intel favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d70.87 over 4 weeks (pool median \u00d70.92)",
-       "influencer_intel": "expected 26129 views per post (1.31x usual)",
+       "influencer_intel": "expected 26518 views per post (1.33x usual)",
        "campaign_auditor": "trust 0.50 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 0.97. Auditor veto applies below 0.30.",
@@ -820,7 +833,7 @@
       "split": "Trend Scout favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d70.98 over 4 weeks (pool median \u00d70.92)",
-       "influencer_intel": "expected 7633 views per post (1.28x usual)",
+       "influencer_intel": "expected 7698 views per post (1.29x usual)",
        "campaign_auditor": "trust 0.56 (sudden jump: 2 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.80 and trend multiplier 1.04. Auditor veto applies below 0.30.",
@@ -832,7 +845,7 @@
       "split": "Influencer Intel favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d70.95 over 4 weeks (pool median \u00d70.92)",
-       "influencer_intel": "expected 6038 views per post (1.22x usual)",
+       "influencer_intel": "expected 5967 views per post (1.21x usual)",
        "campaign_auditor": "trust 0.50 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 1.02. Auditor veto applies below 0.30.",
@@ -844,7 +857,7 @@
       "split": "Influencer Intel favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d70.91 over 4 weeks (pool median \u00d70.92)",
-       "influencer_intel": "expected 2957 views per post (1.14x usual)",
+       "influencer_intel": "expected 3035 views per post (1.17x usual)",
        "campaign_auditor": "trust 0.50 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 1.00. Auditor veto applies below 0.30.",
@@ -856,7 +869,7 @@
       "split": "Influencer Intel favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d70.89 over 4 weeks (pool median \u00d70.92)",
-       "influencer_intel": "expected 283 views per post (1.13x usual)",
+       "influencer_intel": "expected 293 views per post (1.17x usual)",
        "campaign_auditor": "trust 0.49 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.77 and trend multiplier 0.98. Auditor veto applies below 0.30.",
@@ -868,7 +881,7 @@
       "split": "Trend Scout favours, Campaign Auditor vetoes",
       "agents": {
        "trend_scout": "topic growth \u00d70.98 over 4 weeks (pool median \u00d70.92)",
-       "influencer_intel": "expected 2236 views per post (1.18x usual)",
+       "influencer_intel": "expected 2297 views per post (1.21x usual)",
        "campaign_auditor": "trust 0.26 (sudden jump: 2 post(s) at 3x or more of usual within 14 days; missing stretch: largest gap 786 days)"
       },
       "resolution": "Rejected. The auditor veto (trust below 0.30) overrides the trend signal; the creator appears in the rejected list.",
@@ -876,9 +889,9 @@
      }
     ],
     "full_expected": {
-     "low": 99639.6,
-     "base": 497801.3,
-     "high": 2701697.9
+     "low": 88810.9,
+     "base": 508914.3,
+     "high": 3610890.3
     },
     "full_spent": 792000.0
    },
@@ -1166,7 +1179,7 @@
       "split": "Influencer Intel favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d70.80 over 4 weeks (pool median \u00d70.92)",
-       "influencer_intel": "expected 36265 views per post (1.09x usual)",
+       "influencer_intel": "expected 37480 views per post (1.13x usual)",
        "campaign_auditor": "trust 0.33 (sudden jump: 3 post(s) at 3x or more of usual within 14 days; topic break: last 5 posts barely match earlier topics (cosine 0.33))"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.70 and trend multiplier 0.92. Auditor veto applies below 0.30.",
@@ -1178,7 +1191,7 @@
       "split": "Influencer Intel favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d70.92 over 4 weeks (pool median \u00d70.92)",
-       "influencer_intel": "expected 22388 views per post (1.28x usual)",
+       "influencer_intel": "expected 22773 views per post (1.30x usual)",
        "campaign_auditor": "trust 0.48 (sudden jump: 4 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.77 and trend multiplier 1.00. Auditor veto applies below 0.30.",
@@ -1190,7 +1203,7 @@
       "split": "Influencer Intel favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d70.88 over 4 weeks (pool median \u00d70.92)",
-       "influencer_intel": "expected 7247 views per post (1.64x usual)",
+       "influencer_intel": "expected 7238 views per post (1.64x usual)",
        "campaign_auditor": "trust 0.50 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 0.97. Auditor veto applies below 0.30.",
@@ -1202,7 +1215,7 @@
       "split": "Influencer Intel favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d70.86 over 4 weeks (pool median \u00d70.92)",
-       "influencer_intel": "expected 71 views per post (1.32x usual)",
+       "influencer_intel": "expected 68 views per post (1.26x usual)",
        "campaign_auditor": "trust 0.57 (sudden jump: 2 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.81 and trend multiplier 0.96. Auditor veto applies below 0.30.",
@@ -1210,9 +1223,9 @@
      }
     ],
     "full_expected": {
-     "low": 71659.4,
-     "base": 272463.1,
-     "high": 1227093.7
+     "low": 77083.5,
+     "base": 276697.5,
+     "high": 1392434.0
     },
     "full_spent": 672000.0
    },
@@ -1403,10 +1416,22 @@
       "split": "Influencer Intel favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d70.90 over 4 weeks (pool median \u00d70.98)",
-       "influencer_intel": "expected 9375 views per post (1.21x usual)",
+       "influencer_intel": "expected 9462 views per post (1.22x usual)",
        "campaign_auditor": "trust 0.50 (sudden jump: 4 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 0.95. Auditor veto applies below 0.30.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C0111",
+      "name": "RisasRizos",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.95 over 4 weeks (pool median \u00d70.98)",
+       "influencer_intel": "expected 2620 views per post (1.06x usual)",
+       "campaign_auditor": "trust 0.57 (sudden jump: 2 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.81 and trend multiplier 0.98. Auditor veto applies below 0.30.",
       "chosen": true
      },
      {
@@ -1415,7 +1440,7 @@
       "split": "Influencer Intel favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d70.66 over 4 weeks (pool median \u00d70.98)",
-       "influencer_intel": "expected 67 views per post (1.33x usual)",
+       "influencer_intel": "expected 66 views per post (1.30x usual)",
        "campaign_auditor": "trust 0.57 (sudden jump: 2 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.81 and trend multiplier 0.80. Auditor veto applies below 0.30.",
@@ -1423,9 +1448,9 @@
      }
     ],
     "full_expected": {
-     "low": 32380.9,
-     "base": 118166.3,
-     "high": 456885.5
+     "low": 35715.2,
+     "base": 117755.2,
+     "high": 438937.7
     },
     "full_spent": 636000.0
    },
@@ -1640,7 +1665,7 @@
       "split": "Trend Scout favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d71.13 over 4 weeks (pool median \u00d71.00)",
-       "influencer_intel": "expected 15838 views per post (0.84x usual)",
+       "influencer_intel": "expected 16354 views per post (0.87x usual)",
        "campaign_auditor": "trust 0.50 (sudden jump: 5 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 1.07. Auditor veto applies below 0.30.",
@@ -1652,10 +1677,22 @@
       "split": "Trend Scout favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d71.09 over 4 weeks (pool median \u00d71.00)",
-       "influencer_intel": "expected 13472 views per post (0.81x usual)",
+       "influencer_intel": "expected 13579 views per post (0.82x usual)",
        "campaign_auditor": "trust 0.50 (sudden jump: 4 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 1.05. Auditor veto applies below 0.30.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C0004",
+      "name": "deshi train",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d71.00 over 4 weeks (pool median \u00d71.00)",
+       "influencer_intel": "expected 3969 views per post (1.05x usual)",
+       "campaign_auditor": "trust 0.50 (sudden jump: 6 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 1.00. Auditor veto applies below 0.30.",
       "chosen": true
      },
      {
@@ -1664,7 +1701,7 @@
       "split": "Influencer Intel favours, Campaign Auditor doubts",
       "agents": {
        "trend_scout": "topic growth \u00d70.97 over 4 weeks (pool median \u00d71.00)",
-       "influencer_intel": "expected 1197 views per post (1.60x usual)",
+       "influencer_intel": "expected 1244 views per post (1.66x usual)",
        "campaign_auditor": "trust 0.42 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
       },
       "resolution": "Kept, but value cut by trust multiplier 0.74 and trend multiplier 0.98. Auditor veto applies below 0.30.",
@@ -1672,9 +1709,9 @@
      }
     ],
     "full_expected": {
-     "low": 47911.5,
-     "base": 187522.7,
-     "high": 781479.3
+     "low": 50279.6,
+     "base": 189993.3,
+     "high": 818762.4
     },
     "full_spent": 960000.0
    }
@@ -1728,7 +1765,7 @@
      "split": "Influencer Intel favours, Campaign Auditor doubts",
      "agents": {
       "trend_scout": "topic growth \u00d71.01 over 4 weeks (pool median \u00d71.00)",
-      "influencer_intel": "expected 11700 views per post (1.09x usual)",
+      "influencer_intel": "expected 11805 views per post (1.10x usual)",
       "campaign_auditor": "trust 0.50 (sudden jump: 4 post(s) at 3x or more of usual within 14 days)"
      },
      "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 1.01. Auditor veto applies below 0.30.",
@@ -1740,7 +1777,7 @@
      "split": "Influencer Intel favours, Campaign Auditor doubts",
      "agents": {
       "trend_scout": "topic growth \u00d70.96 over 4 weeks (pool median \u00d71.00)",
-      "influencer_intel": "expected 582 views per post (1.56x usual)",
+      "influencer_intel": "expected 563 views per post (1.51x usual)",
       "campaign_auditor": "trust 0.50 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
      },
      "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 0.98. Auditor veto applies below 0.30.",
@@ -1752,7 +1789,7 @@
      "split": "Influencer Intel favours, Campaign Auditor doubts",
      "agents": {
       "trend_scout": "topic growth \u00d70.98 over 4 weeks (pool median \u00d71.00)",
-      "influencer_intel": "expected 167 views per post (1.42x usual)",
+      "influencer_intel": "expected 162 views per post (1.37x usual)",
       "campaign_auditor": "trust 0.49 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
      },
      "resolution": "Kept, but value cut by trust multiplier 0.77 and trend multiplier 0.99. Auditor veto applies below 0.30.",
@@ -1806,80 +1843,109 @@
      "date": "2019-08-10",
      "n_eligible": 10,
      "n_altered": 2,
-     "with_auditor": 1530160.0,
-     "with_auditor_altered_chosen": [
-      "C0229"
-     ],
-     "without_auditor": 1559359.0,
-     "without_auditor_altered_chosen": [
-      "C0229",
-      "C0247"
-     ]
+     "altered_type_counts": {
+      "swap": 1,
+      "delete": 1
+     },
+     "altered_creators": {
+      "C0229": "swap",
+      "C0247": "delete"
+     },
+     "with_auditor": 298518,
+     "with_auditor_altered_chosen": [],
+     "with_auditor_altered_spend_inr": 0,
+     "without_auditor": 324249,
+     "without_auditor_altered_chosen": [],
+     "without_auditor_altered_spend_inr": 0
     },
     {
      "date": "2019-08-17",
      "n_eligible": 5,
      "n_altered": 1,
-     "with_auditor": 0.0,
+     "altered_type_counts": {
+      "spike": 1
+     },
+     "altered_creators": {
+      "C0009": "spike"
+     },
+     "with_auditor": 0,
      "with_auditor_altered_chosen": [],
-     "without_auditor": 1264923.0,
-     "without_auditor_altered_chosen": [
-      "C0009"
-     ]
+     "with_auditor_altered_spend_inr": 0,
+     "without_auditor": 166422,
+     "without_auditor_altered_chosen": [],
+     "without_auditor_altered_spend_inr": 0
     },
     {
      "date": "2019-08-24",
      "n_eligible": 8,
      "n_altered": 2,
-     "with_auditor": 706690.0,
-     "with_auditor_altered_chosen": [
-      "C0194"
-     ],
-     "without_auditor": 712273.0,
-     "without_auditor_altered_chosen": [
-      "C0194",
-      "C0009"
-     ]
+     "altered_type_counts": {
+      "spike": 2
+     },
+     "altered_creators": {
+      "C0009": "spike",
+      "C0194": "spike"
+     },
+     "with_auditor": 201265,
+     "with_auditor_altered_chosen": [],
+     "with_auditor_altered_spend_inr": 0,
+     "without_auditor": 226246,
+     "without_auditor_altered_chosen": [],
+     "without_auditor_altered_spend_inr": 0
     },
     {
      "date": "2019-08-31",
      "n_eligible": 8,
      "n_altered": 2,
-     "with_auditor": 237195.0,
-     "with_auditor_altered_chosen": [
-      "C0145"
-     ],
-     "without_auditor": 277617.0,
-     "without_auditor_altered_chosen": [
-      "C0145",
-      "C0262"
-     ]
+     "altered_type_counts": {
+      "swap": 1,
+      "delete": 1
+     },
+     "altered_creators": {
+      "C0145": "swap",
+      "C0262": "delete"
+     },
+     "with_auditor": 143303,
+     "with_auditor_altered_chosen": [],
+     "with_auditor_altered_spend_inr": 0,
+     "without_auditor": 168516,
+     "without_auditor_altered_chosen": [],
+     "without_auditor_altered_spend_inr": 0
     },
     {
      "date": "2019-09-07",
      "n_eligible": 8,
      "n_altered": 2,
-     "with_auditor": 206799.0,
+     "altered_type_counts": {
+      "delete": 1,
+      "swap": 1
+     },
+     "altered_creators": {
+      "C0101": "delete",
+      "C0283": "swap"
+     },
+     "with_auditor": 140477,
      "with_auditor_altered_chosen": [
-      "C0283",
-      "C0101"
+      "C0283"
      ],
-     "without_auditor": 231780.0,
+     "with_auditor_altered_spend_inr": 120000,
+     "without_auditor": 165458,
      "without_auditor_altered_chosen": [
       "C0283",
       "C0101"
-     ]
+     ],
+     "without_auditor_altered_spend_inr": 240000
     }
    ],
    "totals": {
-    "with_auditor": 2680844.0,
-    "without_auditor": 4045952.0
+    "with_auditor": 783563.0,
+    "without_auditor": 1050891.0
    },
-   "note": "Injected history corruptions are an algorithmic stress scenario; no observed outcomes were set to zero."
+   "note": "For this protocol test, any selected altered creator earns zero observed views; their chosen post costs remain spent."
   },
   "planner_timing_ms": {
-   "mean": 3.0715465545654297,
-   "max": 5.80906867980957
+   "mean": 0.0,
+   "max": 0.0
   },
   "llm_cost_per_plan_inr": 0.0,
   "llm_cost_note": "Rules-based language layer has zero API cost. With an LLM key, cost is reported per plan in the app."
@@ -2212,6 +2278,6 @@
     ]
    }
   },
-  "test_seconds": 26.3
+  "test_seconds": 24.7
  }
 }
