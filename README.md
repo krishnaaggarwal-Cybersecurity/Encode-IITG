@@ -18,6 +18,8 @@ python -m unittest discover -s tests -v
 
 `python src/run_all.py` uses `data_real/` when present, trains and evaluates the sample, and writes model/split/evaluation artifacts. The separate generated corpus under `data/` is available only when explicitly selected with `SIR_DATA_SOURCE=synthetic`; it is not mixed into current results. To run only the app, `artifacts/` is already populated.
 
+The supplementary model-setting sensitivity check uses tuning data only: `python tools/compare_tuning_models.py`.
+
 ## Deploy to Vercel
 
 Import this repository in Vercel with the repository root (`./`) as the project root and the **Other** framework preset. No build command is needed: Vercel installs `requirements.txt` and serves `api/index.py`. The checked-in `vercel.json` routes the frontend and API through that function, and includes the app's data and artifacts in its bundle. After deployment, `/api/health` should return `{"ok":true,...}`.

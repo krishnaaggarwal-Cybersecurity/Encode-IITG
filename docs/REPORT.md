@@ -14,6 +14,19 @@ One exact video crawl date was used: **2019-11-03**, within the required 2019-10
 
 The split is frozen: training through 2019-06-14; tuning 2019-06-15–2019-08-09; final test 2019-08-10–2019-10-04. Thirty-two creators are held out from training/tuning. The seven-day observation lag is applied. Model early stopping and trend-method selection use tuning data only; the final window is not used for tuning.
 
+### Tuning-only model-setting check
+
+After the final-test report was frozen, four median-model configurations were compared using the tuning window only (41,060 training rows; 1,478 seen-creator and 200 held-out-creator tuning posts). The current model uses 220 maximum trees, learning rate 0.06, depth 3, minimum leaf 50, 0.8 row subsampling and 0.8 feature subsampling. The alternatives changed only depth to 2, minimum leaf to 100, or feature subsampling to 1.0. All used the same training rows, seed and early-stopping validation.
+
+| Setting | Seen tuning MAE | Held-out tuning MAE | Paired creator-bootstrap 95% gain interval vs current: seen / held-out |
+|---|---:|---:|---:|
+| Current | 0.93211 | 1.24001 | reference |
+| Depth 2 | 0.93517 | 1.25700 | [-0.0079, 0.0011] / [-0.0597, 0.0135] |
+| Minimum leaf 100 | 0.93151 | 1.25163 | [-0.0027, 0.0039] / [-0.0492, 0.0124] |
+| All features sampled | 0.93157 | 1.24838 | [-0.0042, 0.0056] / [-0.0347, 0.0127] |
+
+Gain is current MAE minus alternative MAE; positive favors the alternative. Intervals use 5,000 paired creator-level resamples (227 seen and 27 held-out creators). Every interval includes zero, and every alternative has worse held-out tuning MAE than the current setting. This small, exploratory check does not establish a universally best configuration; no model setting was changed. The frozen final-test window was not consulted. Reproduce this diagnostic with `python tools/compare_tuning_models.py`.
+
 | Final-test measure | Result |
 |---|---|
 | Influencer Intel, training-seen creators | 1,417 posts / 231 creators; MAE 0.8439 vs 0.8862 usual-result baseline; creator-bootstrap gain 0.0419, 95% CI [0.0156, 0.0762] |
