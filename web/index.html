@@ -32,7 +32,9 @@
           <textarea id="briefText" rows="6" spellcheck="true"
             placeholder="Example: Sunscreen for daily use. Goal: reach first-time buyers. Audience: ages 18 to 30; topics: skincare, beauty, outdoor life. Avoid: medical claims."></textarea>
           <label class="field-label" for="budgetInput">Budget (₹)</label>
-          <input id="budgetInput" type="number" min="1000" step="5000" value="1000000">
+          <input id="budgetInput" type="number" min="1000" max="100000000" step="1"
+            value="1000000" required aria-describedby="budgetHelp">
+          <p id="budgetHelp" class="hint">Enter whole rupees, from ₹1,000 to ₹1,00,00,000.</p>
           <button id="buildBtn" class="btn primary wide">Build spending plan</button>
           <div id="briefChips" class="chips"></div>
         </section>

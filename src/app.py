@@ -3,6 +3,7 @@
 Run:  python src/app.py   then open http://127.0.0.1:8765
 """
 import json
+import math
 import os
 import threading
 import time
@@ -83,16 +84,22 @@ def do_plan(body, state):
     if not text:
         return {"error": "Write a campaign brief first."}, 400
     budget_field = body.get("budget")
-    try:
-        budget_hint = int(float(budget_field)) if budget_field not in (None, "") else None
-    except Exception:
-        budget_hint = None
+    budget_hint = None
+    if "budget" in body and budget_field is not None:
+        try:
+            numeric_budget = float(budget_field)
+        except (TypeError, ValueError, OverflowError):
+            return {"error": "Budget must be a whole number from ₹1,000 to ₹1,00,00,000."}, 400
+        if (isinstance(budget_field, bool) or not math.isfinite(numeric_budget)
+                or not numeric_budget.is_integer() or not 1000 <= numeric_budget <= 100_000_000):
+            return {"error": "Budget must be a whole number from ₹1,000 to ₹1,00,00,000."}, 400
+        budget_hint = int(numeric_budget)
     t0 = time.time()
     with LLM_LOCK:
         before = usage_snapshot()
         brief = llm.parse_brief(text, budget_hint)
         after = usage_snapshot()
-    budget = budget_hint if budget_hint else brief.get("budget", DEFAULT_BUDGET)
+    budget = budget_hint if budget_hint is not None else brief.get("budget", DEFAULT_BUDGET)
     budget = int(max(1000, min(budget, 100_000_000)))
     brief["budget"] = budget
     plan = make_plan(ART["inputs"], brief, budget, ART["baseline"], for_app=True)

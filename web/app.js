@@ -52,6 +52,8 @@ function say(text,who){
   $('#chatLog').append(d); $('#chatLog').scrollTop=1e9;
 }
 async function build(){
+  const budgetInput=$('#budgetInput');
+  if(!budgetInput.reportValidity())return;
   const b=$('#buildBtn'); b.disabled=true; b.textContent='Building…';
   try{
     const d=await api('/api/plan',{brief_text:$('#briefText').value,budget:$('#budgetInput').value});

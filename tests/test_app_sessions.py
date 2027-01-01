@@ -102,6 +102,21 @@ class AppSessionTests(unittest.TestCase):
         self.assertEqual(plan_status, 503)
         self.assertIn("Persistent session storage", plan["error"])
 
+    def test_explicit_invalid_budgets_are_rejected_without_creating_plan(self):
+        cookie = None
+        invalid_budgets = ["not a number", 999, 100_000_001, 1_000.5, True, float("inf")]
+        with patch.object(app.llm, "parse_brief") as parse_brief:
+            for budget in invalid_budgets:
+                status, result, cookie = self.request(
+                    "/api/plan", {"brief_text": "Brand A", "budget": budget}, cookie
+                )
+                self.assertEqual(status, 400)
+                self.assertIn("whole number", result["error"])
+
+        parse_brief.assert_not_called()
+        _, state, _ = self.request("/api/state", cookie=cookie)
+        self.assertIsNone(state["plan"])
+
 
 if __name__ == "__main__":
     unittest.main()
