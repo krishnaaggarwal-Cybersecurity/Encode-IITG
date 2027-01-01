@@ -28,6 +28,7 @@
             <span class="hint">plain language</span>
           </div>
           <div class="sample-row" id="sampleRow"></div>
+          <label class="field-label" for="briefText">Describe your campaign</label>
           <textarea id="briefText" rows="6" spellcheck="true"
             placeholder="Example: Sunscreen for daily use. Goal: reach first-time buyers. Audience: ages 18 to 30; topics: skincare, beauty, outdoor life. Avoid: medical claims."></textarea>
           <label class="field-label" for="budgetInput">Budget (₹)</label>
@@ -44,6 +45,7 @@
           <div id="chatLog" class="chat-log"></div>
           <div class="chat-suggest" id="chatSuggest"></div>
           <form id="chatForm" class="chat-form" autocomplete="off">
+            <label class="sr-only" for="chatInput">Ask the manager desk</label>
             <input id="chatInput" placeholder="Why not this creator? Cut the budget to ₹6,00,000" autocomplete="off">
             <button class="btn primary" type="submit">Ask</button>
           </form>
@@ -51,14 +53,17 @@
       </aside>
 
       <main class="main">
-        <nav class="tabs" id="tabs">
-          <button class="tab active" data-tab="plan">Spending plan</button>
-          <button class="tab" data-tab="results">Test results</button>
-          <button class="tab" data-tab="data">Data &amp; method</button>
+        <nav class="tabs" id="tabs" role="tablist" aria-label="Project views">
+          <button class="tab active" id="tab-button-plan" role="tab" aria-selected="true"
+            aria-controls="tab-plan" tabindex="0" data-tab="plan">Spending plan</button>
+          <button class="tab" id="tab-button-results" role="tab" aria-selected="false"
+            aria-controls="tab-results" tabindex="-1" data-tab="results">Test results</button>
+          <button class="tab" id="tab-button-data" role="tab" aria-selected="false"
+            aria-controls="tab-data" tabindex="-1" data-tab="data">Data &amp; method</button>
         </nav>
-        <div id="tab-plan" class="tab-panel"></div>
-        <div id="tab-results" class="tab-panel hidden"></div>
-        <div id="tab-data" class="tab-panel hidden"></div>
+        <div id="tab-plan" class="tab-panel" role="tabpanel" aria-labelledby="tab-button-plan" tabindex="0"></div>
+        <div id="tab-results" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-button-results" tabindex="0"></div>
+        <div id="tab-data" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-button-data" tabindex="0"></div>
       </main>
     </div>
   </div>

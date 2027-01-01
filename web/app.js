@@ -24,7 +24,7 @@ function renderPlan(p,approved,meta){
   el.innerHTML=`<div class="hero">
     ${stat('Budget',rs(p.budget),'for this plan')}
     ${stat('Planned spend',rs(p.spent),rs(p.left)+' unspent')}
-    ${stat('Expected views',num(e.base),`80% range ${num(e.low)}–${num(e.high)}`)}
+    ${stat('Historical expected views',num(e.base),`Historical 80% range ${num(e.low)}–${num(e.high)}`)}
     ${stat('Creators',p.n_creators,p.n_mega+' with 10 lakh+ followers')}</div>
   ${meta?.llm?`<p class="plan-meta">Plan built in ${esc(meta.elapsed_ms)} ms · language layer: ${esc(meta.llm.mode)}, ${esc(meta.llm.model)} · cost ${rs(meta.llm.cost_inr)}</p>`:''}
   <div class="card approve-row" id="approval"></div>
@@ -32,7 +32,7 @@ function renderPlan(p,approved,meta){
   <h2>Creators to back</h2>
   ${p.creators.map((c,i)=>card(`${i+1}. ${esc(c.name)} <span class="creator-handle">${esc(c.handle)} · ${esc(c.creator_id)}</span>`,
     `<p><b>${rs(c.cost)}</b> for ${c.posts} post(s), ${num(c.followers)} followers</p>
-     <p>Expected per post: <b>${num(c.expected.base)}</b> (80% range ${num(c.expected.low)} to ${num(c.expected.high)})</p>
+     <p>Historical estimate per post: <b>${num(c.expected.base)}</b> (80% range ${num(c.expected.low)} to ${num(c.expected.high)})</p>
      <p class="risk-line"><b>Content risk:</b> ${esc(c.evidence?.avoided_content||'Not scored: no labeled content-risk data is available.')} Review source posts before approval.</p>
      <p class="risk-line"><b>Campaign Auditor anomaly trust:</b> ${num((c.agents?.campaign_auditor?.trust??0)*100)}%${c.agents?.campaign_auditor?.flags?.length?` · ${c.agents.campaign_auditor.flags.map(esc).join('; ')}`:' · no anomaly flags recorded'}</p>
      <details class="evidence-details"><summary>Evidence used</summary>${tree(c.evidence)}</details>
@@ -79,9 +79,31 @@ const chips=(box,items,fn)=>items.forEach(([label,value])=>{
 });
 $('#buildBtn').onclick=build;
 $('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(v){$('#chatInput').value='';ask(v);}};
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));
-  document.querySelectorAll('.tab-panel').forEach(x=>x.classList.toggle('hidden',x.id!=='tab-'+t.dataset.tab));
+const tabButtons=[...document.querySelectorAll('[role="tab"]')];
+function activateTab(t){
+  tabButtons.forEach(x=>{
+    const active=x===t;
+    x.classList.toggle('active',active);
+    x.setAttribute('aria-selected',String(active));
+    x.tabIndex=active?0:-1;
+  });
+  document.querySelectorAll('[role="tabpanel"]').forEach(x=>{
+    x.classList.toggle('hidden',x.id!==t.getAttribute('aria-controls'));
+  });
+}
+tabButtons.forEach((t,i)=>{
+  t.onclick=()=>activateTab(t);
+  t.onkeydown=e=>{
+    let next;
+    if(e.key==='ArrowRight')next=(i+1)%tabButtons.length;
+    else if(e.key==='ArrowLeft')next=(i+tabButtons.length-1)%tabButtons.length;
+    else if(e.key==='Home')next=0;
+    else if(e.key==='End')next=tabButtons.length-1;
+    else return;
+    e.preventDefault();
+    tabButtons[next].focus();
+    activateTab(tabButtons[next]);
+  };
 });
 (async()=>{
   const m=await api('/api/meta');
