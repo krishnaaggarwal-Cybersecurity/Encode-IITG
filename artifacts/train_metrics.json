@@ -1,79 +1,62 @@
 {
  "n_rows": {
-  "train": 38270,
-  "tuning": 6571,
-  "final": 5079,
-  "unseen_final": 596,
-  "unseen_3post": 596
+  "train": 41060,
+  "tuning": 1478,
+  "final": 1417,
+  "unseen_final": 175,
+  "unseen_3post": 175
  },
  "trees": {
-  "median": 220,
-  "lo": 220,
-  "hi": 220
+  "median": 129,
+  "lo": 70,
+  "hi": 122
  },
  "tuning_mae": {
-  "model": 0.33983096511852834,
-  "baseline": 0.3783226790265211
+  "model": 0.9311401989547795,
+  "baseline": 0.9645279318724718
  },
- "calibration_offset": 0.3041669793876413,
- "range_scale": 0.44999999999999996,
- "tuning_coverage": 0.8000304367676153,
+ "calibration_offset": 0.9480809627817739,
+ "range_scale": 0.32499999999999996,
+ "tuning_coverage": 0.7997293640054127,
  "baseline_range": {
-  "q10": -0.6029837094447429,
-  "q90": 0.5902424817900459
+  "q10": -1.607306835498367,
+  "q90": 2.0323872690876352
  },
  "content_classifier": {
-  "n_final_posts": 5079,
-  "safe": {
-   "tp": 4945,
-   "fp": 0,
-   "fn": 0
-  },
-  "medical_claims": {
-   "tp": 56,
-   "fp": 0,
-   "fn": 0
-  },
-  "violent_adult": {
-   "tp": 32,
-   "fp": 0,
-   "fn": 1
-  },
-  "extreme_dieting": {
-   "tp": 45,
-   "fp": 1,
-   "fn": 0
-  }
+  "status": "unavailable",
+  "n_final_posts": 0,
+  "n_labeled_final_posts": 0,
+  "reason": "No content-risk labels are supplied by this dataset."
  },
- "trend_method": "weighted",
+ "trend_method": "smooth12",
  "feature_importances": {
-  "log_usual": 273.7,
-  "log_n_hist": 464.46,
-  "recent3_ratio": 728.99,
-  "recent5_ratio": 489.61,
-  "slope10": 1281.28,
-  "slope20": 148.19,
-  "std10": 125.79,
-  "last_ratio": 589.47,
-  "gap_days": 84.48,
-  "posts28": 286.36,
-  "topic_lift": 4991.84,
-  "topic_momentum_mean": 3474.54,
-  "topic_momentum_max": 146.23,
-  "caption_len": 372.1,
-  "hashtags": 493.93,
-  "has_question": 35.53,
-  "has_emoji": 206.17,
-  "has_video": 2161.12,
-  "has_review": 775.11,
-  "has_tutorial": 499.26,
-  "has_unboxing": 43.33,
-  "has_routine": 372.38,
-  "has_giveaway": 1181.03,
-  "weekend": 378.28,
-  "usual_vs_mean": 826.47,
-  "topic_share": 1443.96,
-  "log_creator_mean": 147.5
+  "log_usual": 641.74,
+  "log_n_hist": 364.2,
+  "recent3_ratio": 861.09,
+  "recent5_ratio": 267.56,
+  "slope10": 736.47,
+  "slope20": 553.37,
+  "std10": 758.31,
+  "last_ratio": 1245.87,
+  "gap_days": 285.86,
+  "posts28": 235.26,
+  "topic_lift": 666.91,
+  "topic_momentum_mean": 29.57,
+  "topic_momentum_max": 85.1,
+  "caption_len": 414.46,
+  "hashtags": 210.77,
+  "has_question": 0.0,
+  "has_emoji": 0.0,
+  "has_video": 27.19,
+  "has_review": 0.0,
+  "has_tutorial": 0.0,
+  "has_unboxing": 0.0,
+  "has_routine": 0.0,
+  "has_giveaway": 0.0,
+  "weekend": 16.72,
+  "usual_vs_mean": 2846.93,
+  "topic_share": 151.62,
+  "log_creator_mean": 250.47
  },
- "train_seconds": 197.0
+ "train_seconds": 109.0
 }

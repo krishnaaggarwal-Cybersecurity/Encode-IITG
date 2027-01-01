@@ -1,153 +1,161 @@
 {
- "generated_at": "2026-12-29",
+ "generated_at": "2027-01-01",
+ "data": {
+  "source": "real",
+  "collection_date": "2019-11-03",
+  "data_end": "2019-10-04",
+  "observation_lag_days": 7,
+  "risk_labels_available": false
+ },
  "intel": {
   "trained_creators": {
-   "n_posts": 5079,
-   "n_creators": 275,
-   "model_mae": 0.36108536577707145,
-   "baseline_mae": 0.40231877809241423,
+   "n_posts": 1417,
+   "n_creators": 231,
+   "model_mae": 0.8438868378223393,
+   "baseline_mae": 0.8862324431411182,
    "bootstrap": {
-    "mean": 0.041170434046464546,
-    "ci_low": 0.0365234746776242,
-    "ci_high": 0.04607160711045769,
+    "mean": 0.0419437825736954,
+    "ci_low": 0.015623596141446571,
+    "ci_high": 0.07618446986061812,
     "clear_win": true,
-    "n_creators": 275
+    "n_creators": 231
    },
-   "range_coverage": 0.7804685961803505,
-   "range_width": 1.0901499920362598,
-   "baseline_range_width": 1.1932261912347888,
-   "baseline_range_coverage": 0.7635361291592834
+   "range_coverage": 0.8136908962597036,
+   "range_width": 2.7973949078132407,
+   "baseline_range_width": 3.6396941045860025,
+   "baseline_range_coverage": 0.8623853211009175
   },
   "unseen_creators": {
-   "n_posts": 596,
+   "n_posts": 175,
    "n_creators": 32,
-   "model_mae": 0.36098425627534,
-   "baseline_mae": 0.4051449232734572,
+   "model_mae": 0.7987066242524214,
+   "baseline_mae": 0.8269931566178054,
    "bootstrap": {
-    "mean": 0.044191460700293644,
-    "ci_low": 0.028825945778133764,
-    "ci_high": 0.05781853364507391,
-    "clear_win": true,
-    "n_creators": 31
+    "mean": 0.026776905839544354,
+    "ci_low": -0.017533364700677925,
+    "ci_high": 0.07094632031939492,
+    "clear_win": false,
+    "n_creators": 23
    },
-   "range_coverage": 0.7734899328859061,
-   "range_width": 1.095156735425836
+   "range_coverage": 0.84,
+   "range_width": 2.8095991668163878
   },
   "unseen_three_posts_only": {
-   "n_posts": 596,
-   "model_mae": 0.3880484136329399,
-   "baseline_mae": 0.4051449232734572,
-   "range_coverage": 0.7416107382550335,
+   "n_posts": 175,
+   "model_mae": 0.8313023470313987,
+   "baseline_mae": 0.8269931566178054,
+   "range_coverage": 0.7542857142857143,
    "note": "report only; influences no points"
   },
   "llm_baseline": {
-   "status": "skipped",
+   "status": "missing",
    "reason": "No LLM API key set (set LLM_API_KEY). The rules fallback is not a prompted language model.",
+   "n_requested": 200,
    "n_posts": 0
   }
  },
  "trend": {
-  "method": "weighted",
+  "method": "smooth12",
   "dates": [
    {
-    "date": "2026-10-29",
-    "hits": 2,
+    "date": "2019-08-10",
+    "hits": 1,
+    "momentum_hits": 2,
+    "random_expected": 2.0,
+    "n_eligible": 25
+   },
+   {
+    "date": "2019-08-17",
+    "hits": 0,
     "momentum_hits": 1,
-    "random_expected": 2.0,
-    "n_eligible": 80
+    "random_expected": 2.08,
+    "n_eligible": 24
    },
    {
-    "date": "2026-11-05",
+    "date": "2019-08-24",
+    "hits": 0,
+    "momentum_hits": 2,
+    "random_expected": 2.08,
+    "n_eligible": 24
+   },
+   {
+    "date": "2019-08-31",
     "hits": 2,
     "momentum_hits": 2,
-    "random_expected": 2.0,
-    "n_eligible": 80
+    "random_expected": 2.17,
+    "n_eligible": 23
    },
    {
-    "date": "2026-11-12",
+    "date": "2019-09-07",
     "hits": 2,
     "momentum_hits": 2,
-    "random_expected": 2.0,
-    "n_eligible": 80
-   },
-   {
-    "date": "2026-11-19",
-    "hits": 4,
-    "momentum_hits": 2,
-    "random_expected": 2.0,
-    "n_eligible": 80
-   },
-   {
-    "date": "2026-11-26",
-    "hits": 3,
-    "momentum_hits": 3,
-    "random_expected": 2.0,
-    "n_eligible": 80
+    "random_expected": 2.17,
+    "n_eligible": 23
    }
   ],
-  "avg_hits": 2.6,
-  "momentum_avg_hits": 2.0,
-  "random_avg": 2.0,
+  "avg_hits": 1.0,
+  "momentum_avg_hits": 1.8,
+  "random_avg": 2.1,
   "topics_key": [
    [
-    "#foundation",
-    "#gamingheadset",
-    "#hiit",
-    "#hiking",
-    "#streamer",
-    "#morningroutine",
+    "#beauty",
+    "#skincare",
+    "#snack",
+    "#lifestyle",
+    "#beach",
     "#productivity",
-    "#gaminggear",
-    "#camping",
-    "#skincareroutine"
-   ],
-   [
-    "#workout",
     "#review",
-    "#hiit",
-    "#gamingheadset",
-    "#productivity",
-    "#techtips",
-    "#trekking",
+    "#adventure",
+    "#workout",
+    "#nature"
+   ],
+   [
+    "#snack",
+    "#yoga",
+    "#esports",
+    "#beauty",
+    "#workout",
     "#recipe",
-    "#earbuds",
-    "#gaminggear"
-   ],
-   [
-    "#wellness",
-    "#trekking",
-    "#fitness",
-    "#fitlife",
+    "#smartphone",
     "#gaming",
-    "#hiit",
-    "#nightroutine",
-    "#techtips",
-    "#gamingheadset",
-    "#recipe"
+    "#skincare",
+    "#review"
    ],
    [
-    "#trekking",
-    "#fitness",
-    "#beautytips",
+    "#gaming",
+    "#vlog",
+    "#laptop",
+    "#yoga",
+    "#snack",
+    "#skincare",
+    "#review",
     "#workout",
-    "#highprotein",
-    "#mealprep",
-    "#skincareroutine",
-    "#dayinmylife",
-    "#antiaging",
-    "#techtips"
-   ],
-   [
-    "#workout",
-    "#trekking",
-    "#camping",
-    "#fitness",
-    "#gamer",
     "#running",
-    "#mealprep",
-    "#makeup",
-    "#fpsgames",
-    "#healthyfood"
+    "#nature"
+   ],
+   [
+    "#tech",
+    "#gaming",
+    "#laptop",
+    "#vlog",
+    "#skincare",
+    "#foundation",
+    "#review",
+    "#unboxing",
+    "#snack",
+    "#beach"
+   ],
+   [
+    "#cooking",
+    "#vlog",
+    "#beach",
+    "#gaming",
+    "#tech",
+    "#review",
+    "#beauty",
+    "#laptop",
+    "#skincare",
+    "#foundation"
    ]
   ],
   "split_note": "top 10 of eligible topics vs actual fastest-growing 20%"
@@ -155,332 +163,303 @@
  "auditor": {
   "ours": {
    "by_type": {
-    "spike": 9.17,
-    "delete": 6.17,
-    "swap": 9.25
+    "spike": 1.67,
+    "delete": 4.83,
+    "swap": 3.75
    },
    "draws": [
     {
-     "caught": 8,
+     "caught": 2,
      "by_type": {
-      "spike": 3,
-      "swap": 4,
-      "delete": 1
-     }
-    },
-    {
-     "caught": 10,
-     "by_type": {
-      "delete": 3,
-      "swap": 4,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 8,
-     "by_type": {
-      "swap": 3,
-      "delete": 2,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 8,
-     "by_type": {
-      "delete": 1,
-      "spike": 3,
-      "swap": 4
-     }
-    },
-    {
-     "caught": 9,
-     "by_type": {
-      "spike": 3,
-      "swap": 4,
-      "delete": 2
-     }
-    },
-    {
-     "caught": 7,
-     "by_type": {
-      "swap": 3,
-      "delete": 1,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 8,
-     "by_type": {
-      "delete": 3,
-      "swap": 4,
-      "spike": 1
-     }
-    },
-    {
-     "caught": 9,
-     "by_type": {
-      "delete": 2,
-      "swap": 4,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 8,
-     "by_type": {
-      "swap": 4,
-      "delete": 2,
-      "spike": 2
-     }
-    },
-    {
-     "caught": 8,
-     "by_type": {
-      "delete": 1,
-      "swap": 4,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 8,
-     "by_type": {
-      "swap": 4,
-      "delete": 2,
-      "spike": 2
-     }
-    },
-    {
-     "caught": 8,
-     "by_type": {
-      "swap": 3,
-      "delete": 2,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 10,
-     "by_type": {
-      "spike": 3,
-      "swap": 4,
-      "delete": 3
-     }
-    },
-    {
-     "caught": 6,
-     "by_type": {
-      "delete": 1,
-      "swap": 3,
-      "spike": 2
-     }
-    },
-    {
-     "caught": 8,
-     "by_type": {
-      "swap": 3,
-      "delete": 2,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 10,
-     "by_type": {
-      "delete": 3,
-      "spike": 3,
-      "swap": 4
-     }
-    },
-    {
-     "caught": 7,
-     "by_type": {
-      "swap": 3,
-      "delete": 1,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 8,
-     "by_type": {
-      "swap": 4,
-      "spike": 3,
-      "delete": 1
-     }
-    },
-    {
-     "caught": 9,
-     "by_type": {
-      "swap": 4,
-      "spike": 3,
-      "delete": 2
-     }
-    },
-    {
-     "caught": 9,
-     "by_type": {
-      "delete": 2,
-      "spike": 3,
-      "swap": 4
-     }
-    }
-   ],
-   "avg_caught": 8.3,
-   "avg_caught_out_of_10": 8.3,
-   "draws_with_6_or_more": 20
-  },
-  "baseline": {
-   "by_type": {
-    "spike": 9.17,
-    "delete": 1.0,
-    "swap": 5.25
-   },
-   "draws": [
-    {
-     "caught": 6,
-     "by_type": {
-      "spike": 3,
-      "delete": 1,
       "swap": 2
      }
     },
     {
-     "caught": 5,
+     "caught": 2,
      "by_type": {
-      "delete": 1,
-      "swap": 2,
-      "spike": 2
-     }
-    },
-    {
-     "caught": 6,
-     "by_type": {
-      "swap": 3,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 5,
-     "by_type": {
-      "spike": 3,
-      "swap": 2
-     }
-    },
-    {
-     "caught": 6,
-     "by_type": {
-      "spike": 3,
-      "swap": 3
-     }
-    },
-    {
-     "caught": 6,
-     "by_type": {
-      "swap": 2,
-      "delete": 1,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 5,
-     "by_type": {
-      "swap": 3,
-      "spike": 2
-     }
-    },
-    {
-     "caught": 6,
-     "by_type": {
-      "delete": 1,
-      "swap": 2,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 5,
-     "by_type": {
-      "swap": 2,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 6,
-     "by_type": {
-      "swap": 3,
-      "spike": 3
-     }
-    },
-    {
-     "caught": 6,
-     "by_type": {
-      "swap": 4,
-      "spike": 2
-     }
-    },
-    {
-     "caught": 4,
-     "by_type": {
-      "swap": 1,
-      "spike": 2,
+      "spike": 1,
       "delete": 1
      }
     },
     {
-     "caught": 5,
+     "caught": 2,
      "by_type": {
-      "spike": 3,
       "swap": 2
      }
     },
     {
      "caught": 3,
      "by_type": {
-      "spike": 2,
+      "delete": 1,
+      "spike": 1,
       "swap": 1
      }
     },
     {
-     "caught": 6,
+     "caught": 3,
      "by_type": {
-      "swap": 3,
-      "spike": 3
+      "swap": 2,
+      "delete": 1
      }
     },
     {
-     "caught": 4,
+     "caught": 3,
      "by_type": {
-      "spike": 3,
+      "delete": 2,
       "swap": 1
      }
     },
     {
-     "caught": 4,
+     "caught": 3,
      "by_type": {
       "delete": 1,
-      "spike": 3
+      "swap": 2
      }
     },
     {
      "caught": 4,
      "by_type": {
-      "spike": 3,
+      "delete": 2,
+      "spike": 1,
+      "swap": 1
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "delete": 3,
+      "swap": 1
+     }
+    },
+    {
+     "caught": 3,
+     "by_type": {
+      "delete": 1,
+      "spike": 1,
+      "swap": 1
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "swap": 2,
+      "delete": 2
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "spike": 1,
+      "swap": 2,
+      "delete": 1
+     }
+    },
+    {
+     "caught": 5,
+     "by_type": {
+      "spike": 1,
+      "swap": 2,
+      "delete": 2
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "delete": 2,
+      "swap": 2
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "delete": 3,
+      "swap": 1
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "delete": 2,
+      "swap": 1,
+      "spike": 1
+     }
+    },
+    {
+     "caught": 5,
+     "by_type": {
+      "swap": 2,
+      "delete": 1,
+      "spike": 2
+     }
+    },
+    {
+     "caught": 2,
+     "by_type": {
+      "delete": 1,
       "swap": 1
      }
     },
     {
      "caught": 5,
      "by_type": {
-      "spike": 3,
+      "swap": 2,
+      "spike": 1,
+      "delete": 2
+     }
+    },
+    {
+     "caught": 3,
+     "by_type": {
+      "delete": 1,
+      "swap": 2
+     }
+    }
+   ],
+   "avg_caught": 3.45,
+   "avg_caught_out_of_10": 3.45,
+   "draws_with_6_or_more": 0
+  },
+  "baseline": {
+   "by_type": {
+    "spike": 1.67,
+    "delete": 1.83,
+    "swap": 2.62
+   },
+   "draws": [
+    {
+     "caught": 3,
+     "by_type": {
+      "delete": 2,
+      "swap": 1
+     }
+    },
+    {
+     "caught": 1,
+     "by_type": {
+      "spike": 1
+     }
+    },
+    {
+     "caught": 1,
+     "by_type": {
+      "spike": 1
+     }
+    },
+    {
+     "caught": 2,
+     "by_type": {
+      "delete": 1,
+      "swap": 1
+     }
+    },
+    {
+     "caught": 2,
+     "by_type": {
+      "swap": 1,
+      "spike": 1
+     }
+    },
+    {
+     "caught": 0,
+     "by_type": {}
+    },
+    {
+     "caught": 2,
+     "by_type": {
+      "delete": 1,
+      "swap": 1
+     }
+    },
+    {
+     "caught": 2,
+     "by_type": {
       "swap": 2
      }
     },
     {
-     "caught": 6,
+     "caught": 3,
      "by_type": {
-      "spike": 3,
-      "swap": 3
+      "swap": 2,
+      "delete": 1
      }
+    },
+    {
+     "caught": 0,
+     "by_type": {}
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "swap": 2,
+      "delete": 1,
+      "spike": 1
+     }
+    },
+    {
+     "caught": 2,
+     "by_type": {
+      "swap": 2
+     }
+    },
+    {
+     "caught": 2,
+     "by_type": {
+      "swap": 1,
+      "delete": 1
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "delete": 1,
+      "spike": 2,
+      "swap": 1
+     }
+    },
+    {
+     "caught": 3,
+     "by_type": {
+      "swap": 1,
+      "spike": 2
+     }
+    },
+    {
+     "caught": 2,
+     "by_type": {
+      "swap": 1,
+      "delete": 1
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "swap": 2,
+      "delete": 1,
+      "spike": 1
+     }
+    },
+    {
+     "caught": 4,
+     "by_type": {
+      "swap": 2,
+      "spike": 1,
+      "delete": 1
+     }
+    },
+    {
+     "caught": 1,
+     "by_type": {
+      "swap": 1
+     }
+    },
+    {
+     "caught": 0,
+     "by_type": {}
     }
    ],
-   "avg_caught": 5.15,
-   "avg_caught_out_of_10": 5.15,
-   "draws_with_6_or_more": 9
+   "avg_caught": 2.1,
+   "avg_caught_out_of_10": 2.1,
+   "draws_with_6_or_more": 0
   }
  },
  "spending": {
@@ -507,977 +486,1211 @@
   "budget": 1000000,
   "per_date": [
    {
-    "date": "2026-10-29",
+    "date": "2019-08-10",
     "totals": {
-     "full": 6089377,
-     "no_trend": 6089377,
-     "no_intel": 6089377,
-     "no_auditor": 6089377,
-     "planner_baseline": 6089377,
-     "most_followed": 5119922
+     "full": 1543556,
+     "no_trend": 1543556,
+     "no_intel": 1543556,
+     "no_auditor": 1559359,
+     "planner_baseline": 1559359,
+     "most_followed": 1559359
     },
     "plans": {
      "full": [
       {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C303",
+       "creator_id": "C0043",
        "posts": 3
       },
       {
-       "creator_id": "C194",
+       "creator_id": "C0194",
        "posts": 3
       },
       {
-       "creator_id": "C247",
+       "creator_id": "C0138",
        "posts": 3
       },
       {
-       "creator_id": "C288",
-       "posts": 1
+       "creator_id": "C0229",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0004",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0247",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0108",
+       "posts": 3
       }
      ],
      "no_trend": [
       {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C303",
+       "creator_id": "C0043",
        "posts": 3
       },
       {
-       "creator_id": "C194",
+       "creator_id": "C0194",
        "posts": 3
       },
       {
-       "creator_id": "C247",
+       "creator_id": "C0138",
        "posts": 3
       },
       {
-       "creator_id": "C288",
-       "posts": 1
+       "creator_id": "C0229",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0004",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0247",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0108",
+       "posts": 3
       }
      ],
      "no_intel": [
       {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C247",
+       "creator_id": "C0043",
        "posts": 3
       },
       {
-       "creator_id": "C194",
+       "creator_id": "C0138",
        "posts": 3
       },
       {
-       "creator_id": "C303",
+       "creator_id": "C0194",
        "posts": 3
       },
       {
-       "creator_id": "C288",
-       "posts": 1
+       "creator_id": "C0229",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0004",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0247",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0108",
+       "posts": 3
       }
      ],
      "no_auditor": [
       {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C303",
+       "creator_id": "C0043",
        "posts": 3
       },
       {
-       "creator_id": "C194",
+       "creator_id": "C0194",
        "posts": 3
       },
       {
-       "creator_id": "C247",
+       "creator_id": "C0138",
        "posts": 3
       },
       {
-       "creator_id": "C288",
-       "posts": 1
+       "creator_id": "C0229",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0004",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0247",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0009",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0108",
+       "posts": 3
       }
      ],
      "planner_baseline": [
       {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C247",
+       "creator_id": "C0043",
        "posts": 3
       },
       {
-       "creator_id": "C194",
+       "creator_id": "C0138",
        "posts": 3
       },
       {
-       "creator_id": "C303",
+       "creator_id": "C0194",
        "posts": 3
       },
       {
-       "creator_id": "C288",
-       "posts": 1
+       "creator_id": "C0229",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0004",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0247",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0009",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0108",
+       "posts": 3
       }
      ],
      "most_followed": [
       {
-       "creator_id": "C137",
-       "posts": 1
+       "creator_id": "C0283",
+       "posts": 3
       },
       {
-       "creator_id": "C241",
-       "posts": 1
+       "creator_id": "C0004",
+       "posts": 3
       },
       {
-       "creator_id": "C269",
-       "posts": 1
+       "creator_id": "C0043",
+       "posts": 3
       },
       {
-       "creator_id": "C319",
-       "posts": 1
+       "creator_id": "C0194",
+       "posts": 3
       },
       {
-       "creator_id": "C031",
-       "posts": 1
+       "creator_id": "C0138",
+       "posts": 3
       },
       {
-       "creator_id": "C215",
-       "posts": 1
+       "creator_id": "C0229",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0247",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0009",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0108",
+       "posts": 3
       }
      ]
     },
     "disagreements": [
      {
-      "creator_id": "C137",
-      "name": "Diya Das",
-      "split": "Trend Scout favours, Influencer Intel doubts",
+      "creator_id": "C0194",
+      "name": "Automotive Territory...",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
       "agents": {
-       "trend_scout": "topic growth \u00d71.02 over 4 weeks (pool median \u00d70.96)",
-       "influencer_intel": "expected 2188005 views per post (0.96x usual)",
-       "campaign_auditor": "trust 0.84"
+       "trend_scout": "topic growth \u00d70.87 over 4 weeks (pool median \u00d70.92)",
+       "influencer_intel": "expected 26129 views per post (1.31x usual)",
+       "campaign_auditor": "trust 0.50 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
       },
-      "resolution": "Trend bonus (x1.03) applied but the creator's own expected result stays below their usual; kept for topic reach.",
+      "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 0.97. Auditor veto applies below 0.30.",
       "chosen": true
      },
      {
-      "creator_id": "C241",
-      "name": "Karan Kapoor",
-      "split": "Trend Scout favours, Influencer Intel doubts",
-      "agents": {
-       "trend_scout": "topic growth \u00d71.04 over 4 weeks (pool median \u00d70.96)",
-       "influencer_intel": "expected 2127319 views per post (0.96x usual)",
-       "campaign_auditor": "trust 0.85"
-      },
-      "resolution": "Trend bonus (x1.05) applied but the creator's own expected result stays below their usual; kept for topic reach.",
-      "chosen": true
-     }
-    ],
-    "full_expected": {
-     "low": 3326461.3,
-     "base": 5789750.5,
-     "high": 9911057.0
-    },
-    "full_spent": 1000000.0
-   },
-   {
-    "date": "2026-11-05",
-    "totals": {
-     "full": 6350622,
-     "no_trend": 6350622,
-     "no_intel": 6176564,
-     "no_auditor": 6201931,
-     "planner_baseline": 6350622,
-     "most_followed": 5009690
-    },
-    "plans": {
-     "full": [
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C303",
-       "posts": 3
-      },
-      {
-       "creator_id": "C194",
-       "posts": 3
-      },
-      {
-       "creator_id": "C002",
-       "posts": 1
-      },
-      {
-       "creator_id": "C288",
-       "posts": 1
-      }
-     ],
-     "no_trend": [
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C303",
-       "posts": 3
-      },
-      {
-       "creator_id": "C194",
-       "posts": 3
-      },
-      {
-       "creator_id": "C002",
-       "posts": 1
-      },
-      {
-       "creator_id": "C288",
-       "posts": 1
-      }
-     ],
-     "no_intel": [
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C303",
-       "posts": 3
-      },
-      {
-       "creator_id": "C194",
-       "posts": 3
-      },
-      {
-       "creator_id": "C288",
-       "posts": 3
-      },
-      {
-       "creator_id": "C312",
-       "posts": 1
-      }
-     ],
-     "no_auditor": [
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C303",
-       "posts": 3
-      },
-      {
-       "creator_id": "C194",
-       "posts": 3
-      },
-      {
-       "creator_id": "C288",
-       "posts": 3
-      },
-      {
-       "creator_id": "C108",
-       "posts": 3
-      }
-     ],
-     "planner_baseline": [
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C303",
-       "posts": 3
-      },
-      {
-       "creator_id": "C194",
-       "posts": 3
-      },
-      {
-       "creator_id": "C002",
-       "posts": 1
-      },
-      {
-       "creator_id": "C288",
-       "posts": 1
-      }
-     ],
-     "most_followed": [
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C269",
-       "posts": 1
-      },
-      {
-       "creator_id": "C319",
-       "posts": 1
-      },
-      {
-       "creator_id": "C031",
-       "posts": 1
-      },
-      {
-       "creator_id": "C215",
-       "posts": 1
-      }
-     ]
-    },
-    "disagreements": [
-     {
-      "creator_id": "C303",
-      "name": "Rohan Das",
-      "split": "Trend Scout favours, Influencer Intel doubts",
-      "agents": {
-       "trend_scout": "topic growth \u00d71.02 over 4 weeks (pool median \u00d70.96)",
-       "influencer_intel": "expected 139701 views per post (0.86x usual)",
-       "campaign_auditor": "trust 0.85"
-      },
-      "resolution": "Trend bonus (x1.04) applied but the creator's own expected result stays below their usual; kept for topic reach.",
-      "chosen": true
-     }
-    ],
-    "full_expected": {
-     "low": 3051496.0,
-     "base": 5276352.0,
-     "high": 8997776.2
-    },
-    "full_spent": 1000000.0
-   },
-   {
-    "date": "2026-11-12",
-    "totals": {
-     "full": 5093513,
-     "no_trend": 5093513,
-     "no_intel": 5093513,
-     "no_auditor": 5093513,
-     "planner_baseline": 5093513,
-     "most_followed": 3818901
-    },
-    "plans": {
-     "full": [
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C002",
-       "posts": 2
-      },
-      {
-       "creator_id": "C303",
-       "posts": 3
-      },
-      {
-       "creator_id": "C283",
-       "posts": 3
-      }
-     ],
-     "no_trend": [
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C002",
-       "posts": 2
-      },
-      {
-       "creator_id": "C303",
-       "posts": 3
-      },
-      {
-       "creator_id": "C283",
-       "posts": 3
-      }
-     ],
-     "no_intel": [
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C002",
-       "posts": 2
-      },
-      {
-       "creator_id": "C303",
-       "posts": 3
-      },
-      {
-       "creator_id": "C283",
-       "posts": 3
-      }
-     ],
-     "no_auditor": [
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C002",
-       "posts": 2
-      },
-      {
-       "creator_id": "C303",
-       "posts": 3
-      },
-      {
-       "creator_id": "C283",
-       "posts": 3
-      }
-     ],
-     "planner_baseline": [
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C002",
-       "posts": 2
-      },
-      {
-       "creator_id": "C303",
-       "posts": 3
-      },
-      {
-       "creator_id": "C283",
-       "posts": 3
-      }
-     ],
-     "most_followed": [
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C269",
-       "posts": 1
-      },
-      {
-       "creator_id": "C319",
-       "posts": 1
-      },
-      {
-       "creator_id": "C031",
-       "posts": 1
-      },
-      {
-       "creator_id": "C215",
-       "posts": 1
-      }
-     ]
-    },
-    "disagreements": [
-     {
-      "creator_id": "C303",
-      "name": "Rohan Das",
-      "split": "Trend Scout favours, Influencer Intel doubts",
-      "agents": {
-       "trend_scout": "topic growth \u00d70.99 over 4 weeks (pool median \u00d70.94)",
-       "influencer_intel": "expected 151455 views per post (0.93x usual)",
-       "campaign_auditor": "trust 0.84"
-      },
-      "resolution": "Trend bonus (x1.03) applied but the creator's own expected result stays below their usual; kept for topic reach.",
-      "chosen": true
-     },
-     {
-      "creator_id": "C283",
-      "name": "Kabir Patel",
+      "creator_id": "C0229",
+      "name": "Kathlyn Celeste",
       "split": "Trend Scout favours, Campaign Auditor doubts",
       "agents": {
-       "trend_scout": "topic growth \u00d71.04 over 4 weeks (pool median \u00d70.94)",
-       "influencer_intel": "expected 56185 views per post (0.95x usual)",
-       "campaign_auditor": "trust 0.62 (sudden jump: 2 post(s) at 3x or more of usual within 14 days)"
+       "trend_scout": "topic growth \u00d70.98 over 4 weeks (pool median \u00d70.92)",
+       "influencer_intel": "expected 7633 views per post (1.28x usual)",
+       "campaign_auditor": "trust 0.56 (sudden jump: 2 post(s) at 3x or more of usual within 14 days)"
       },
-      "resolution": "Kept, but value cut by trust multiplier 0.83 and trend multiplier 1.06. Auditor veto applies below 0.30.",
+      "resolution": "Kept, but value cut by trust multiplier 0.80 and trend multiplier 1.04. Auditor veto applies below 0.30.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C0283",
+      "name": "Sparkle mariee",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.95 over 4 weeks (pool median \u00d70.92)",
+       "influencer_intel": "expected 6038 views per post (1.22x usual)",
+       "campaign_auditor": "trust 0.50 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 1.02. Auditor veto applies below 0.30.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C0247",
+      "name": "Beyond The Bounds",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.91 over 4 weeks (pool median \u00d70.92)",
+       "influencer_intel": "expected 2957 views per post (1.14x usual)",
+       "campaign_auditor": "trust 0.50 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 1.00. Auditor veto applies below 0.30.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C0108",
+      "name": "Christine Nababan",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.89 over 4 weeks (pool median \u00d70.92)",
+       "influencer_intel": "expected 283 views per post (1.13x usual)",
+       "campaign_auditor": "trust 0.49 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.77 and trend multiplier 0.98. Auditor veto applies below 0.30.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C0054",
+      "name": "ABBADABBS",
+      "split": "Trend Scout favours, Campaign Auditor vetoes",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.98 over 4 weeks (pool median \u00d70.92)",
+       "influencer_intel": "expected 2236 views per post (1.18x usual)",
+       "campaign_auditor": "trust 0.26 (sudden jump: 2 post(s) at 3x or more of usual within 14 days; missing stretch: largest gap 786 days)"
+      },
+      "resolution": "Rejected. The auditor veto (trust below 0.30) overrides the trend signal; the creator appears in the rejected list.",
+      "chosen": false
+     }
+    ],
+    "full_expected": {
+     "low": 99639.6,
+     "base": 497801.3,
+     "high": 2701697.9
+    },
+    "full_spent": 792000.0
+   },
+   {
+    "date": "2019-08-17",
+    "totals": {
+     "full": 0,
+     "no_trend": 0,
+     "no_intel": 0,
+     "no_auditor": 1264923,
+     "planner_baseline": 1264923,
+     "most_followed": 1264923
+    },
+    "plans": {
+     "full": [],
+     "no_trend": [],
+     "no_intel": [],
+     "no_auditor": [
+      {
+       "creator_id": "C0043",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0138",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0009",
+       "posts": 3
+      }
+     ],
+     "planner_baseline": [
+      {
+       "creator_id": "C0043",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0138",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0009",
+       "posts": 3
+      }
+     ],
+     "most_followed": [
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0043",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0138",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0009",
+       "posts": 3
+      }
+     ]
+    },
+    "disagreements": [],
+    "full_expected": {},
+    "full_spent": 0
+   },
+   {
+    "date": "2019-08-24",
+    "totals": {
+     "full": 706690,
+     "no_trend": 706690,
+     "no_intel": 706690,
+     "no_auditor": 712273,
+     "planner_baseline": 712273,
+     "most_followed": 712273
+    },
+    "plans": {
+     "full": [
+      {
+       "creator_id": "C0194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0138",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0145",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0015",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0228",
+       "posts": 3
+      }
+     ],
+     "no_trend": [
+      {
+       "creator_id": "C0194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0138",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0145",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0015",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0228",
+       "posts": 3
+      }
+     ],
+     "no_intel": [
+      {
+       "creator_id": "C0194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0138",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0015",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0145",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0228",
+       "posts": 3
+      }
+     ],
+     "no_auditor": [
+      {
+       "creator_id": "C0194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0138",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0145",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0015",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0009",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0228",
+       "posts": 3
+      }
+     ],
+     "planner_baseline": [
+      {
+       "creator_id": "C0194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0138",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0015",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0145",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0009",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0228",
+       "posts": 3
+      }
+     ],
+     "most_followed": [
+      {
+       "creator_id": "C0145",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0194",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0138",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0015",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0009",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0228",
+       "posts": 3
+      }
+     ]
+    },
+    "disagreements": [
+     {
+      "creator_id": "C0194",
+      "name": "Automotive Territory...",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.80 over 4 weeks (pool median \u00d70.92)",
+       "influencer_intel": "expected 36265 views per post (1.09x usual)",
+       "campaign_auditor": "trust 0.33 (sudden jump: 3 post(s) at 3x or more of usual within 14 days; topic break: last 5 posts barely match earlier topics (cosine 0.33))"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.70 and trend multiplier 0.92. Auditor veto applies below 0.30.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C0145",
+      "name": "Ashlund Jade",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.92 over 4 weeks (pool median \u00d70.92)",
+       "influencer_intel": "expected 22388 views per post (1.28x usual)",
+       "campaign_auditor": "trust 0.48 (sudden jump: 4 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.77 and trend multiplier 1.00. Auditor veto applies below 0.30.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C0283",
+      "name": "Sparkle mariee",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.88 over 4 weeks (pool median \u00d70.92)",
+       "influencer_intel": "expected 7247 views per post (1.64x usual)",
+       "campaign_auditor": "trust 0.50 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 0.97. Auditor veto applies below 0.30.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C0228",
+      "name": "Noire Blue",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.86 over 4 weeks (pool median \u00d70.92)",
+       "influencer_intel": "expected 71 views per post (1.32x usual)",
+       "campaign_auditor": "trust 0.57 (sudden jump: 2 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.81 and trend multiplier 0.96. Auditor veto applies below 0.30.",
       "chosen": true
      }
     ],
     "full_expected": {
-     "low": 3175678.8,
-     "base": 5491940.2,
-     "high": 9376749.3
+     "low": 71659.4,
+     "base": 272463.1,
+     "high": 1227093.7
     },
-    "full_spent": 996000.0
+    "full_spent": 672000.0
    },
    {
-    "date": "2026-11-19",
+    "date": "2019-08-31",
     "totals": {
-     "full": 5978286,
-     "no_trend": 5978286,
-     "no_intel": 5978286,
-     "no_auditor": 5806313,
-     "planner_baseline": 5978286,
-     "most_followed": 4857735
+     "full": 237195,
+     "no_trend": 237195,
+     "no_intel": 237195,
+     "no_auditor": 277617,
+     "planner_baseline": 277617,
+     "most_followed": 277617
     },
     "plans": {
      "full": [
       {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C002",
-       "posts": 2
-      },
-      {
-       "creator_id": "C194",
+       "creator_id": "C0138",
        "posts": 3
       },
       {
-       "creator_id": "C283",
+       "creator_id": "C0145",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0111",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0228",
        "posts": 3
       }
      ],
      "no_trend": [
       {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C002",
-       "posts": 2
-      },
-      {
-       "creator_id": "C194",
+       "creator_id": "C0138",
        "posts": 3
       },
       {
-       "creator_id": "C283",
+       "creator_id": "C0145",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0111",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0228",
        "posts": 3
       }
      ],
      "no_intel": [
       {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C002",
-       "posts": 2
-      },
-      {
-       "creator_id": "C194",
+       "creator_id": "C0138",
        "posts": 3
       },
       {
-       "creator_id": "C283",
+       "creator_id": "C0145",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0111",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0228",
        "posts": 3
       }
      ],
      "no_auditor": [
       {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C002",
-       "posts": 2
-      },
-      {
-       "creator_id": "C043",
+       "creator_id": "C0138",
        "posts": 3
       },
       {
-       "creator_id": "C283",
+       "creator_id": "C0145",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0262",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0111",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0074",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0228",
        "posts": 3
       }
      ],
      "planner_baseline": [
       {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C241",
-       "posts": 1
-      },
-      {
-       "creator_id": "C002",
-       "posts": 2
-      },
-      {
-       "creator_id": "C194",
+       "creator_id": "C0138",
        "posts": 3
       },
       {
-       "creator_id": "C283",
+       "creator_id": "C0145",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0262",
+       "posts": 2
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0111",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0074",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0228",
        "posts": 3
       }
      ],
      "most_followed": [
       {
-       "creator_id": "C137",
-       "posts": 1
+       "creator_id": "C0262",
+       "posts": 2
       },
       {
-       "creator_id": "C241",
-       "posts": 1
+       "creator_id": "C0145",
+       "posts": 2
       },
       {
-       "creator_id": "C269",
-       "posts": 1
+       "creator_id": "C0283",
+       "posts": 3
       },
       {
-       "creator_id": "C319",
-       "posts": 1
+       "creator_id": "C0111",
+       "posts": 3
       },
       {
-       "creator_id": "C031",
-       "posts": 1
+       "creator_id": "C0138",
+       "posts": 3
       },
       {
-       "creator_id": "C215",
-       "posts": 1
+       "creator_id": "C0074",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0228",
+       "posts": 3
       }
      ]
     },
-    "disagreements": [],
+    "disagreements": [
+     {
+      "creator_id": "C0283",
+      "name": "Sparkle mariee",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.90 over 4 weeks (pool median \u00d70.98)",
+       "influencer_intel": "expected 9375 views per post (1.21x usual)",
+       "campaign_auditor": "trust 0.50 (sudden jump: 4 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 0.95. Auditor veto applies below 0.30.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C0228",
+      "name": "Noire Blue",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.66 over 4 weeks (pool median \u00d70.98)",
+       "influencer_intel": "expected 67 views per post (1.33x usual)",
+       "campaign_auditor": "trust 0.57 (sudden jump: 2 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.81 and trend multiplier 0.80. Auditor veto applies below 0.30.",
+      "chosen": true
+     }
+    ],
     "full_expected": {
-     "low": 2946334.7,
-     "base": 5089143.8,
-     "high": 8765057.7
+     "low": 32380.9,
+     "base": 118166.3,
+     "high": 456885.5
     },
-    "full_spent": 996000.0
+    "full_spent": 636000.0
    },
    {
-    "date": "2026-11-26",
+    "date": "2019-09-07",
     "totals": {
-     "full": 3850087,
-     "no_trend": 3850087,
-     "no_intel": 3829323,
-     "no_auditor": 3647844,
-     "planner_baseline": 3679256,
-     "most_followed": 1913087
+     "full": 206799,
+     "no_trend": 206799,
+     "no_intel": 206799,
+     "no_auditor": 231780,
+     "planner_baseline": 231780,
+     "most_followed": 231780
     },
     "plans": {
      "full": [
       {
-       "creator_id": "C137",
-       "posts": 1
+       "creator_id": "C0138",
+       "posts": 3
       },
       {
-       "creator_id": "C002",
+       "creator_id": "C0099",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0145",
        "posts": 2
       },
       {
-       "creator_id": "C303",
+       "creator_id": "C0004",
        "posts": 3
       },
       {
-       "creator_id": "C079",
+       "creator_id": "C0111",
        "posts": 3
       },
       {
-       "creator_id": "C194",
+       "creator_id": "C0101",
        "posts": 3
-      },
-      {
-       "creator_id": "C283",
-       "posts": 3
-      },
-      {
-       "creator_id": "C288",
-       "posts": 1
-      },
-      {
-       "creator_id": "C212",
-       "posts": 2
       }
      ],
      "no_trend": [
       {
-       "creator_id": "C137",
-       "posts": 1
+       "creator_id": "C0138",
+       "posts": 3
       },
       {
-       "creator_id": "C002",
+       "creator_id": "C0099",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0145",
        "posts": 2
       },
       {
-       "creator_id": "C303",
+       "creator_id": "C0004",
        "posts": 3
       },
       {
-       "creator_id": "C079",
+       "creator_id": "C0111",
        "posts": 3
       },
       {
-       "creator_id": "C194",
+       "creator_id": "C0101",
        "posts": 3
-      },
-      {
-       "creator_id": "C283",
-       "posts": 3
-      },
-      {
-       "creator_id": "C288",
-       "posts": 1
-      },
-      {
-       "creator_id": "C212",
-       "posts": 2
       }
      ],
      "no_intel": [
       {
-       "creator_id": "C137",
-       "posts": 1
+       "creator_id": "C0138",
+       "posts": 3
       },
       {
-       "creator_id": "C002",
+       "creator_id": "C0099",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0145",
        "posts": 2
       },
       {
-       "creator_id": "C303",
+       "creator_id": "C0004",
        "posts": 3
       },
       {
-       "creator_id": "C079",
+       "creator_id": "C0111",
        "posts": 3
       },
       {
-       "creator_id": "C194",
+       "creator_id": "C0101",
        "posts": 3
-      },
-      {
-       "creator_id": "C283",
-       "posts": 3
-      },
-      {
-       "creator_id": "C043",
-       "posts": 1
-      },
-      {
-       "creator_id": "C301",
-       "posts": 2
       }
      ],
      "no_auditor": [
       {
-       "creator_id": "C137",
-       "posts": 1
-      },
-      {
-       "creator_id": "C303",
+       "creator_id": "C0138",
        "posts": 3
       },
       {
-       "creator_id": "C079",
+       "creator_id": "C0099",
        "posts": 3
       },
       {
-       "creator_id": "C043",
+       "creator_id": "C0283",
        "posts": 3
       },
       {
-       "creator_id": "C194",
-       "posts": 3
-      },
-      {
-       "creator_id": "C002",
-       "posts": 1
-      },
-      {
-       "creator_id": "C283",
-       "posts": 3
-      },
-      {
-       "creator_id": "C288",
-       "posts": 1
-      },
-      {
-       "creator_id": "C212",
+       "creator_id": "C0145",
        "posts": 2
+      },
+      {
+       "creator_id": "C0004",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0111",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0101",
+       "posts": 3
       }
      ],
      "planner_baseline": [
       {
-       "creator_id": "C137",
-       "posts": 1
+       "creator_id": "C0138",
+       "posts": 3
       },
       {
-       "creator_id": "C002",
+       "creator_id": "C0099",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0283",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0145",
        "posts": 2
       },
       {
-       "creator_id": "C303",
+       "creator_id": "C0004",
        "posts": 3
       },
       {
-       "creator_id": "C079",
+       "creator_id": "C0054",
        "posts": 3
       },
       {
-       "creator_id": "C043",
+       "creator_id": "C0111",
        "posts": 3
       },
       {
-       "creator_id": "C283",
+       "creator_id": "C0101",
        "posts": 3
-      },
-      {
-       "creator_id": "C194",
-       "posts": 1
-      },
-      {
-       "creator_id": "C301",
-       "posts": 2
       }
      ],
      "most_followed": [
       {
-       "creator_id": "C137",
-       "posts": 1
+       "creator_id": "C0145",
+       "posts": 2
       },
       {
-       "creator_id": "C278",
-       "posts": 1
+       "creator_id": "C0283",
+       "posts": 3
       },
       {
-       "creator_id": "C269",
-       "posts": 1
+       "creator_id": "C0101",
+       "posts": 3
       },
       {
-       "creator_id": "C319",
-       "posts": 1
+       "creator_id": "C0004",
+       "posts": 3
       },
       {
-       "creator_id": "C314",
-       "posts": 1
+       "creator_id": "C0111",
+       "posts": 3
       },
       {
-       "creator_id": "C215",
-       "posts": 1
+       "creator_id": "C0138",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0099",
+       "posts": 3
+      },
+      {
+       "creator_id": "C0054",
+       "posts": 3
       }
      ]
     },
-    "disagreements": [],
+    "disagreements": [
+     {
+      "creator_id": "C0099",
+      "name": "Shoaib Ansari Tv",
+      "split": "Trend Scout favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d71.13 over 4 weeks (pool median \u00d71.00)",
+       "influencer_intel": "expected 15838 views per post (0.84x usual)",
+       "campaign_auditor": "trust 0.50 (sudden jump: 5 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 1.07. Auditor veto applies below 0.30.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C0145",
+      "name": "Ashlund Jade",
+      "split": "Trend Scout favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d71.09 over 4 weeks (pool median \u00d71.00)",
+       "influencer_intel": "expected 13472 views per post (0.81x usual)",
+       "campaign_auditor": "trust 0.50 (sudden jump: 4 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 1.05. Auditor veto applies below 0.30.",
+      "chosen": true
+     },
+     {
+      "creator_id": "C0101",
+      "name": "Roxy James",
+      "split": "Influencer Intel favours, Campaign Auditor doubts",
+      "agents": {
+       "trend_scout": "topic growth \u00d70.97 over 4 weeks (pool median \u00d71.00)",
+       "influencer_intel": "expected 1197 views per post (1.60x usual)",
+       "campaign_auditor": "trust 0.42 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
+      },
+      "resolution": "Kept, but value cut by trust multiplier 0.74 and trend multiplier 0.98. Auditor veto applies below 0.30.",
+      "chosen": true
+     }
+    ],
     "full_expected": {
-     "low": 2405997.9,
-     "base": 4154730.5,
-     "high": 7204309.1
+     "low": 47911.5,
+     "base": 187522.7,
+     "high": 781479.3
     },
-    "full_spent": 1000000.0
+    "full_spent": 960000.0
    }
   ],
+  "selection_changes": {
+   "no_trend": {
+    "dates": [],
+    "n_changed_dates": 0
+   },
+   "no_intel": {
+    "dates": [],
+    "n_changed_dates": 0
+   },
+   "no_auditor": {
+    "dates": [
+     "2019-08-10",
+     "2019-08-17",
+     "2019-08-24",
+     "2019-08-31",
+     "2019-09-07"
+    ],
+    "n_changed_dates": 5
+   },
+   "planner_baseline": {
+    "dates": [
+     "2019-08-10",
+     "2019-08-17",
+     "2019-08-24",
+     "2019-08-31",
+     "2019-09-07"
+    ],
+    "n_changed_dates": 5
+   },
+   "most_followed": {
+    "dates": [
+     "2019-08-10",
+     "2019-08-17",
+     "2019-08-24",
+     "2019-08-31",
+     "2019-09-07"
+    ],
+    "n_changed_dates": 5
+   }
+  },
   "live_example": {
-   "date": "2026-12-24",
+   "date": "2019-10-04",
    "disagreements": [
     {
-     "creator_id": "C283",
-     "name": "Kabir Patel",
+     "creator_id": "C0015",
+     "name": "Delightful Traveller...",
      "split": "Influencer Intel favours, Campaign Auditor doubts",
      "agents": {
-      "trend_scout": "topic growth \u00d70.89 over 4 weeks (pool median \u00d70.89)",
-      "influencer_intel": "expected 52183 views per post (1.06x usual)",
-      "campaign_auditor": "trust 0.56 (sudden jump: 2 post(s) at 3x or more of usual within 14 days)"
+      "trend_scout": "topic growth \u00d71.01 over 4 weeks (pool median \u00d71.00)",
+      "influencer_intel": "expected 11700 views per post (1.09x usual)",
+      "campaign_auditor": "trust 0.50 (sudden jump: 4 post(s) at 3x or more of usual within 14 days)"
      },
-     "resolution": "Kept, but value cut by trust multiplier 0.80 and trend multiplier 1.00. Auditor veto applies below 0.30.",
+     "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 1.01. Auditor veto applies below 0.30.",
+     "chosen": true
+    },
+    {
+     "creator_id": "C0081",
+     "name": "L'Or\u00e9al Paris USA",
+     "split": "Influencer Intel favours, Campaign Auditor doubts",
+     "agents": {
+      "trend_scout": "topic growth \u00d70.96 over 4 weeks (pool median \u00d71.00)",
+      "influencer_intel": "expected 582 views per post (1.56x usual)",
+      "campaign_auditor": "trust 0.50 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
+     },
+     "resolution": "Kept, but value cut by trust multiplier 0.78 and trend multiplier 0.98. Auditor veto applies below 0.30.",
+     "chosen": true
+    },
+    {
+     "creator_id": "C0108",
+     "name": "Christine Nababan",
+     "split": "Influencer Intel favours, Campaign Auditor doubts",
+     "agents": {
+      "trend_scout": "topic growth \u00d70.98 over 4 weeks (pool median \u00d71.00)",
+      "influencer_intel": "expected 167 views per post (1.42x usual)",
+      "campaign_auditor": "trust 0.49 (sudden jump: 3 post(s) at 3x or more of usual within 14 days)"
+     },
+     "resolution": "Kept, but value cut by trust multiplier 0.77 and trend multiplier 0.99. Auditor veto applies below 0.30.",
      "chosen": true
     }
    ]
   },
   "totals": {
-   "full": 27361885,
-   "no_trend": 27361885,
-   "no_intel": 27167063,
-   "no_auditor": 26838978,
-   "planner_baseline": 27191054,
-   "most_followed": 20719335
+   "full": 2694240,
+   "no_trend": 2694240,
+   "no_intel": 2694240,
+   "no_auditor": 4045952,
+   "planner_baseline": 4045952,
+   "most_followed": 4045952
   },
   "bootstrap_full_vs": {
    "no_trend": {
@@ -1487,103 +1700,110 @@
     "clear_win": false
    },
    "no_intel": {
-    "mean": 924.3065467980296,
-    "ci_low": -5842.124137931034,
-    "ci_high": 9852.626600985222,
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
     "clear_win": false
    },
    "no_auditor": {
-    "mean": 2495.3958472906406,
-    "ci_low": -9551.05369458128,
-    "ci_high": 17473.798768472898,
+    "mean": -72119.30244444445,
+    "ci_low": -204367.94166666665,
+    "ci_high": -3878.5777777777785,
     "clear_win": false
    },
    "planner_baseline": {
-    "mean": 806.0261280788177,
-    "ci_low": -2397.6600985221676,
-    "ci_high": 4607.271921182266,
+    "mean": -72119.30244444445,
+    "ci_low": -204367.94166666665,
+    "ci_high": -3878.5777777777785,
     "clear_win": false
    },
    "most_followed": {
-    "mean": 32748.674137931033,
-    "ci_low": -13276.403078817733,
-    "ci_high": 93950.82475369456,
+    "mean": -72119.30244444445,
+    "ci_low": -204367.94166666665,
+    "ci_high": -3878.5777777777785,
     "clear_win": false
    }
   },
   "altered_test": {
    "per_date": [
     {
-     "date": "2026-10-29",
-     "n_eligible": 193,
-     "n_altered": 39,
-     "with_auditor": 3821905.0,
+     "date": "2019-08-10",
+     "n_eligible": 10,
+     "n_altered": 2,
+     "with_auditor": 1530160.0,
      "with_auditor_altered_chosen": [
-      "C137"
+      "C0229"
      ],
-     "without_auditor": 3800649.0,
+     "without_auditor": 1559359.0,
      "without_auditor_altered_chosen": [
-      "C137",
-      "C070"
+      "C0229",
+      "C0247"
      ]
     },
     {
-     "date": "2026-11-05",
-     "n_eligible": 185,
-     "n_altered": 37,
-     "with_auditor": 6201931.0,
+     "date": "2019-08-17",
+     "n_eligible": 5,
+     "n_altered": 1,
+     "with_auditor": 0.0,
      "with_auditor_altered_chosen": [],
-     "without_auditor": 6201931.0,
-     "without_auditor_altered_chosen": []
-    },
-    {
-     "date": "2026-11-12",
-     "n_eligible": 184,
-     "n_altered": 37,
-     "with_auditor": 4677417.0,
-     "with_auditor_altered_chosen": [],
-     "without_auditor": 3830441.0,
+     "without_auditor": 1264923.0,
      "without_auditor_altered_chosen": [
-      "C002"
+      "C0009"
      ]
     },
     {
-     "date": "2026-11-19",
-     "n_eligible": 180,
-     "n_altered": 36,
-     "with_auditor": 2814555.0,
+     "date": "2019-08-24",
+     "n_eligible": 8,
+     "n_altered": 2,
+     "with_auditor": 706690.0,
      "with_auditor_altered_chosen": [
-      "C241"
+      "C0194"
      ],
-     "without_auditor": 2759853.0,
+     "without_auditor": 712273.0,
      "without_auditor_altered_chosen": [
-      "C241",
-      "C092",
-      "C014"
+      "C0194",
+      "C0009"
      ]
     },
     {
-     "date": "2026-11-26",
-     "n_eligible": 180,
-     "n_altered": 36,
-     "with_auditor": 3974429.0,
-     "with_auditor_altered_chosen": [],
-     "without_auditor": 3129258.0,
+     "date": "2019-08-31",
+     "n_eligible": 8,
+     "n_altered": 2,
+     "with_auditor": 237195.0,
+     "with_auditor_altered_chosen": [
+      "C0145"
+     ],
+     "without_auditor": 277617.0,
      "without_auditor_altered_chosen": [
-      "C302",
-      "C194",
-      "C133"
+      "C0145",
+      "C0262"
+     ]
+    },
+    {
+     "date": "2019-09-07",
+     "n_eligible": 8,
+     "n_altered": 2,
+     "with_auditor": 206799.0,
+     "with_auditor_altered_chosen": [
+      "C0283",
+      "C0101"
+     ],
+     "without_auditor": 231780.0,
+     "without_auditor_altered_chosen": [
+      "C0283",
+      "C0101"
      ]
     }
    ],
    "totals": {
-    "with_auditor": 21490237.0,
-    "without_auditor": 19722132.0
-   }
+    "with_auditor": 2680844.0,
+    "without_auditor": 4045952.0
+   },
+   "note": "Injected history corruptions are an algorithmic stress scenario; no observed outcomes were set to zero."
   },
   "planner_timing_ms": {
-   "mean": 837.2401237487793,
-   "max": 1647.8443145751953
+   "mean": 3.10516357421875,
+   "max": 4.472255706787109
   },
   "llm_cost_per_plan_inr": 0.0,
   "llm_cost_note": "Rules-based language layer has zero API cost. With an LLM key, cost is reported per plan in the app."
@@ -1592,492 +1812,330 @@
   "train_seconds": null,
   "trend_helpers": {
    "momentum": {
-    "avg_hits": 3.125,
-    "momentum_avg_hits": 3.125,
+    "avg_hits": 1.0,
+    "momentum_avg_hits": 1.0,
     "per_date": [
      {
-      "date": "2026-09-03",
-      "hits": 5,
-      "momentum_hits": 5,
-      "random_expected": 2.0
+      "date": "2019-06-15",
+      "hits": 0,
+      "momentum_hits": 0,
+      "random_expected": 2.31
      },
      {
-      "date": "2026-09-10",
+      "date": "2019-06-22",
       "hits": 3,
       "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      },
      {
-      "date": "2026-09-17",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
+      "date": "2019-06-29",
+      "hits": 0,
+      "momentum_hits": 0,
+      "random_expected": 2.22
      },
      {
-      "date": "2026-09-24",
+      "date": "2019-07-06",
+      "hits": 0,
+      "momentum_hits": 0,
+      "random_expected": 2.31
+     },
+     {
+      "date": "2019-07-13",
       "hits": 2,
       "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-01",
-      "hits": 4,
-      "momentum_hits": 4,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-08",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-15",
-      "hits": 2,
-      "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-22",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      }
     ]
    },
    "loglin": {
-    "avg_hits": 2.875,
-    "momentum_avg_hits": 3.125,
+    "avg_hits": 1.0,
+    "momentum_avg_hits": 1.0,
     "per_date": [
      {
-      "date": "2026-09-03",
-      "hits": 5,
-      "momentum_hits": 5,
-      "random_expected": 2.0
+      "date": "2019-06-15",
+      "hits": 1,
+      "momentum_hits": 0,
+      "random_expected": 2.31
      },
      {
-      "date": "2026-09-10",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-17",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-24",
-      "hits": 3,
-      "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-01",
-      "hits": 3,
-      "momentum_hits": 4,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-08",
+      "date": "2019-06-22",
       "hits": 2,
       "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      },
      {
-      "date": "2026-10-15",
+      "date": "2019-06-29",
+      "hits": 1,
+      "momentum_hits": 0,
+      "random_expected": 2.22
+     },
+     {
+      "date": "2019-07-06",
+      "hits": 0,
+      "momentum_hits": 0,
+      "random_expected": 2.31
+     },
+     {
+      "date": "2019-07-13",
       "hits": 1,
       "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-22",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      }
     ]
    },
    "damped": {
-    "avg_hits": 3.0,
-    "momentum_avg_hits": 3.125,
+    "avg_hits": 1.0,
+    "momentum_avg_hits": 1.0,
     "per_date": [
      {
-      "date": "2026-09-03",
-      "hits": 5,
-      "momentum_hits": 5,
-      "random_expected": 2.0
+      "date": "2019-06-15",
+      "hits": 1,
+      "momentum_hits": 0,
+      "random_expected": 2.31
      },
      {
-      "date": "2026-09-10",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-17",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-24",
-      "hits": 3,
-      "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-01",
+      "date": "2019-06-22",
       "hits": 2,
-      "momentum_hits": 4,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-08",
-      "hits": 3,
       "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      },
      {
-      "date": "2026-10-15",
+      "date": "2019-06-29",
+      "hits": 1,
+      "momentum_hits": 0,
+      "random_expected": 2.22
+     },
+     {
+      "date": "2019-07-06",
+      "hits": 0,
+      "momentum_hits": 0,
+      "random_expected": 2.31
+     },
+     {
+      "date": "2019-07-13",
       "hits": 1,
       "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-22",
-      "hits": 4,
-      "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      }
     ]
    },
    "weighted": {
-    "avg_hits": 3.375,
-    "momentum_avg_hits": 3.125,
+    "avg_hits": 1.2,
+    "momentum_avg_hits": 1.0,
     "per_date": [
      {
-      "date": "2026-09-03",
-      "hits": 5,
-      "momentum_hits": 5,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-10",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-17",
-      "hits": 5,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-24",
-      "hits": 3,
-      "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-01",
+      "date": "2019-06-15",
       "hits": 2,
-      "momentum_hits": 4,
-      "random_expected": 2.0
+      "momentum_hits": 0,
+      "random_expected": 2.31
      },
      {
-      "date": "2026-10-08",
-      "hits": 4,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-15",
+      "date": "2019-06-22",
       "hits": 2,
-      "momentum_hits": 2,
-      "random_expected": 2.0
+      "momentum_hits": 3,
+      "random_expected": 2.31
      },
      {
-      "date": "2026-10-22",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
+      "date": "2019-06-29",
+      "hits": 0,
+      "momentum_hits": 0,
+      "random_expected": 2.22
+     },
+     {
+      "date": "2019-07-06",
+      "hits": 1,
+      "momentum_hits": 0,
+      "random_expected": 2.31
+     },
+     {
+      "date": "2019-07-13",
+      "hits": 1,
+      "momentum_hits": 2,
+      "random_expected": 2.31
      }
     ]
    },
    "blend": {
-    "avg_hits": 3.125,
-    "momentum_avg_hits": 3.125,
+    "avg_hits": 0.8,
+    "momentum_avg_hits": 1.0,
     "per_date": [
      {
-      "date": "2026-09-03",
-      "hits": 5,
-      "momentum_hits": 5,
-      "random_expected": 2.0
+      "date": "2019-06-15",
+      "hits": 1,
+      "momentum_hits": 0,
+      "random_expected": 2.31
      },
      {
-      "date": "2026-09-10",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-17",
-      "hits": 4,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-24",
-      "hits": 3,
-      "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-01",
+      "date": "2019-06-22",
       "hits": 2,
-      "momentum_hits": 4,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-08",
-      "hits": 3,
       "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      },
      {
-      "date": "2026-10-15",
-      "hits": 2,
+      "date": "2019-06-29",
+      "hits": 0,
+      "momentum_hits": 0,
+      "random_expected": 2.22
+     },
+     {
+      "date": "2019-07-06",
+      "hits": 0,
+      "momentum_hits": 0,
+      "random_expected": 2.31
+     },
+     {
+      "date": "2019-07-13",
+      "hits": 1,
       "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-22",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      }
     ]
    },
    "weighted12": {
-    "avg_hits": 2.5,
-    "momentum_avg_hits": 3.125,
+    "avg_hits": 1.8,
+    "momentum_avg_hits": 1.0,
     "per_date": [
      {
-      "date": "2026-09-03",
+      "date": "2019-06-15",
       "hits": 2,
-      "momentum_hits": 5,
-      "random_expected": 2.0
+      "momentum_hits": 0,
+      "random_expected": 2.31
      },
      {
-      "date": "2026-09-10",
-      "hits": 2,
+      "date": "2019-06-22",
+      "hits": 3,
       "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      },
      {
-      "date": "2026-09-17",
-      "hits": 2,
-      "momentum_hits": 3,
-      "random_expected": 2.0
+      "date": "2019-06-29",
+      "hits": 1,
+      "momentum_hits": 0,
+      "random_expected": 2.22
      },
      {
-      "date": "2026-09-24",
+      "date": "2019-07-06",
+      "hits": 1,
+      "momentum_hits": 0,
+      "random_expected": 2.31
+     },
+     {
+      "date": "2019-07-13",
       "hits": 2,
       "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-01",
-      "hits": 3,
-      "momentum_hits": 4,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-08",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-15",
-      "hits": 3,
-      "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-22",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      }
     ]
    },
    "weighted16": {
-    "avg_hits": 3.0,
-    "momentum_avg_hits": 3.125,
+    "avg_hits": 1.6,
+    "momentum_avg_hits": 1.0,
     "per_date": [
      {
-      "date": "2026-09-03",
+      "date": "2019-06-15",
       "hits": 2,
-      "momentum_hits": 5,
-      "random_expected": 2.0
+      "momentum_hits": 0,
+      "random_expected": 2.31
      },
      {
-      "date": "2026-09-10",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-17",
+      "date": "2019-06-22",
       "hits": 2,
       "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      },
      {
-      "date": "2026-09-24",
+      "date": "2019-06-29",
+      "hits": 1,
+      "momentum_hits": 0,
+      "random_expected": 2.22
+     },
+     {
+      "date": "2019-07-06",
       "hits": 2,
+      "momentum_hits": 0,
+      "random_expected": 2.31
+     },
+     {
+      "date": "2019-07-13",
+      "hits": 1,
       "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-01",
-      "hits": 3,
-      "momentum_hits": 4,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-08",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-15",
-      "hits": 4,
-      "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-22",
-      "hits": 5,
-      "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      }
     ]
    },
    "damped12": {
-    "avg_hits": 2.75,
-    "momentum_avg_hits": 3.125,
+    "avg_hits": 2.2,
+    "momentum_avg_hits": 1.0,
     "per_date": [
      {
-      "date": "2026-09-03",
-      "hits": 3,
-      "momentum_hits": 5,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-10",
-      "hits": 3,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-17",
-      "hits": 1,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-24",
+      "date": "2019-06-15",
       "hits": 2,
-      "momentum_hits": 2,
-      "random_expected": 2.0
+      "momentum_hits": 0,
+      "random_expected": 2.31
      },
      {
-      "date": "2026-10-01",
-      "hits": 3,
-      "momentum_hits": 4,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-08",
+      "date": "2019-06-22",
       "hits": 2,
       "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      },
      {
-      "date": "2026-10-15",
-      "hits": 4,
+      "date": "2019-06-29",
+      "hits": 2,
+      "momentum_hits": 0,
+      "random_expected": 2.22
+     },
+     {
+      "date": "2019-07-06",
+      "hits": 2,
+      "momentum_hits": 0,
+      "random_expected": 2.31
+     },
+     {
+      "date": "2019-07-13",
+      "hits": 3,
       "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-22",
-      "hits": 4,
-      "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      }
     ]
    },
    "smooth12": {
-    "avg_hits": 2.625,
-    "momentum_avg_hits": 3.125,
+    "avg_hits": 2.2,
+    "momentum_avg_hits": 1.0,
     "per_date": [
      {
-      "date": "2026-09-03",
+      "date": "2019-06-15",
+      "hits": 2,
+      "momentum_hits": 0,
+      "random_expected": 2.31
+     },
+     {
+      "date": "2019-06-22",
       "hits": 3,
-      "momentum_hits": 5,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-09-10",
-      "hits": 2,
       "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      },
      {
-      "date": "2026-09-17",
+      "date": "2019-06-29",
+      "hits": 1,
+      "momentum_hits": 0,
+      "random_expected": 2.22
+     },
+     {
+      "date": "2019-07-06",
       "hits": 2,
-      "momentum_hits": 3,
-      "random_expected": 2.0
+      "momentum_hits": 0,
+      "random_expected": 2.31
      },
      {
-      "date": "2026-09-24",
-      "hits": 2,
-      "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-01",
-      "hits": 2,
-      "momentum_hits": 4,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-08",
-      "hits": 2,
-      "momentum_hits": 3,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-15",
+      "date": "2019-07-13",
       "hits": 3,
       "momentum_hits": 2,
-      "random_expected": 2.0
-     },
-     {
-      "date": "2026-10-22",
-      "hits": 5,
-      "momentum_hits": 3,
-      "random_expected": 2.0
+      "random_expected": 2.31
      }
     ]
    }
   },
-  "test_seconds": 84.8
+  "test_seconds": 29.2
  }
 }
