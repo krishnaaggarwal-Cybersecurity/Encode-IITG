@@ -1,6 +1,6 @@
 # Spend It Right — creator spending planner
 
-> **Competition status: real-data prototype evaluated.** The project owner reports that all required platform and competition permissions have been granted. Supporting authorization documents are not included in this repository, so this remains an owner-reported statement rather than independently verified evidence. CC BY 4.0 is the dataset publisher's license, not YouTube authorization. Results are historical sample backtests, not current creator forecasts or causal campaign evidence. See [DATA_NOTE.md](DATA_NOTE.md).
+> **Competition status: real-data prototype evaluated.** The YouNiverse publisher licenses this dataset under CC BY 4.0. We do not have authorization from YouTube itself; the dataset license does not grant platform authorization. Results are historical sample backtests, not current creator forecasts or causal campaign evidence. See [DATA_NOTE.md](DATA_NOTE.md).
 
 An AI system that takes a campaign brief and a fixed budget, and returns a creator spending plan a brand manager can question, trust and approve. Three agents (Trend Scout, Influencer Intel, Campaign Auditor) answer different questions, a planner settles their disagreements and splits the budget, and a language layer reads the brief and answers follow-up questions.
 
@@ -68,7 +68,7 @@ The active data is a filtered [YouNiverse dataset](https://doi.org/10.5281/zenod
 
 The sample uses one video crawl date, 2019-11-03, inside the 2019-10-29–2019-11-23 window. After the 30-day cutoff, it contains 320 channels and 52,878 posts dated through 2019-10-04, at least 43 posts per channel, and four populated follower-price bands. `data_real/` contains the prepared sample, not the original compressed archives.
 
-The project owner reports that required YouTube/platform and competition permissions have been granted. Permission documents are not included in this repository; cite the owner's report as such unless supporting evidence is supplied with the submission. CC BY 4.0 is the dataset publisher's license and does not itself establish YouTube authorization. The source is historical and English-only; do not imply current performance, demographics, or causal lift. The synthetic corpus in `data/` remains separate and is not used for current artifacts.
+We do not have authorization from YouTube itself. CC BY 4.0 is the dataset publisher's license and does not establish YouTube authorization or permission from competition organizers. The source is historical and English-only; do not imply current performance, demographics, or causal lift. The synthetic corpus in `data/` remains separate and is not used for current artifacts.
 
 Other public datasets were screened but not mixed into the benchmark: the TikTok longitudinal release is CC BY-NC 4.0 and covers less than 12 months, while a YouTube trending series lacks displayed creator/follower fields and had no visible license on its card. Details and links are in [`DATA_NOTE.md`](DATA_NOTE.md). The current YouNiverse sample is free to download under CC BY 4.0 with attribution, but that license is not YouTube authorization.
 
@@ -78,17 +78,18 @@ The split is training through 2019-06-14, tuning 2019-06-15–2019-08-09, and fi
 
 | Test | Result | Interpretation |
 |---|---|---|
-| Seen creators, 1,417 posts / 231 creators | MAE 0.8439 vs 0.8862 usual-result baseline; gain 95% creator-bootstrap CI [0.0156, 0.0762] | Improvement on this final sample |
-| Held-out creators, 175 posts / 32 creators | MAE 0.7987 vs 0.8270 baseline; gain CI [-0.0175, 0.0709] | Interval includes zero |
-| Held-out, latest three prior posts | MAE 0.8313 vs 0.8270 baseline | No observed improvement |
-| Trained-creator 80% interval | 81.37% coverage; width 2.797 vs baseline width 3.640 | Coverage in this test window |
+| Seen creators, 1,417 posts / 231 creators | MAE 0.8442 vs 0.8862 usual-result baseline; gain 95% creator-bootstrap CI [0.0153, 0.0765] | Improvement on this final sample |
+| Held-out creators, 175 posts / 32 creators | MAE 0.8034 vs 0.8270 baseline; gain CI [-0.0247, 0.0674] | Interval includes zero |
+| Held-out, latest three prior posts | MAE 0.8343 vs 0.8270 baseline; 72% range coverage | Report-only; limited-history feature uses latest three, target stays on official latest-10 usual |
+| Trained-creator 80% interval | 81.86% coverage; width 2.791 vs baseline width 3.640 | Coverage in this test window |
 | Trend Scout top-10 hits | 1.00 vs momentum 1.80 and random expectation 2.10 | Underperforms both on final dates |
 | Plan views across five dates | Full: 2,694,240; planner baseline: 4,045,952; most-followed: 4,045,952 | Full plan underperforms the baselines |
-| Auditor injected-history stress test | 3.45 / 10 altered histories caught vs 2.10 baseline; 0 / 20 draws caught 6+ | Controlled corruption test only, not labeled real-world audit accuracy |
+| Auditor injected-history stress test | 3.95 / 10 altered histories caught vs 2.20 baseline; 3 / 20 draws caught 6+ | Controlled corruption test only, not labeled real-world audit accuracy |
+| Altered-plan zero-payout test | 783,563 views with Auditor vs 1,050,891 without; ₹1,20,000 vs ₹2,40,000 spent on selected altered posts | Nine alterations across five dates because only 5–10 creators were eligible per date |
 
-Final-test diagnostics are also split by follower/rate band; they were not used for model selection. Among seen creators, 50k–249,999 coverage is **74.2%**, below the nominal 80% interval target (70 creators, 511 posts). This is a material calibration weakness. Held-out band slices have very small samples; details and counts are in [`docs/REPORT.md`](docs/REPORT.md).
+Final-test diagnostics are also split by follower/rate band; they were not used for model selection. Among seen creators, 50k–249,999 coverage is **74.8%**, below the nominal 80% interval target (70 creators, 511 posts). This is a material calibration weakness. Held-out band slices have very small samples; details and counts are in [`docs/REPORT.md`](docs/REPORT.md).
 
-Trend Scout and Influencer Intel removals changed no selected creator/post sets across the five dates. Removing the Auditor changed selections on all five. The full planner underperformed the planner and most-followed baselines by observed views; this evaluation does not support a spending-lift claim. A recorded plan disagreement and its resolution are saved under `artifacts/results.json` → `spending.live_example`; these outputs are from the real-data sample.
+Removing Trend Scout and Influencer Intel changed no selected creator/post sets across the five dates; removing the Auditor changed selections on all five. Trend multipliers were non-neutral (0.80–1.14 across the candidate pools), but did not change the discrete selected sets under these budgets and constraints. That is the measured outcome, not proof that Trend Scout can never matter. A recorded disagreement and its resolution are saved under `artifacts/results.json` → `spending.live_example`: for example, on 2019-10-04 Intel expected 11,805 views/post (1.10× usual), while the Auditor assigned trust 0.50 due to four sudden-jump posts; the planner kept the creator but reduced value with a 0.78 trust multiplier. The full planner underperformed the planner and most-followed baselines by observed views; this evaluation does not support a spending-lift claim.
 
 ## Reproduce and project layout
 
@@ -140,7 +141,7 @@ python src/app.py         # web app (default http://127.0.0.1:8765; set SIR_PORT
 ## Limits stated plainly
 
 - Past posts suggest what may work; they do not prove what will. The plan is a recommendation for a person to approve.
-- The source is filtered, historical, and English-only; scores do not establish current performance, authorization, demographics, or causal lift.
+- The source is filtered, historical, and English-only; scores do not establish current performance, YouTube authorization, demographics, or causal lift.
 - Audience details guide topic choice and wording only; the data has no audience demographics.
 - The LLM baseline evaluated 0/200 posts because no key was set.
 - Trend Scout reached 1.00 top-10 hits versus 1.80 for momentum and 2.10 random expectation on the final dates.

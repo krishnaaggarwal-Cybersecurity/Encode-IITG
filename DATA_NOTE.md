@@ -4,7 +4,7 @@
 
 The active benchmark uses a filtered sample of the YouNiverse public dataset, not the generated data in `data/`. The source is the English-language YouNiverse release by Manoel Horta Ribeiro and Robert West, Zenodo DOI [10.5281/zenodo.4650046](https://doi.org/10.5281/zenodo.4650046), published under **CC BY 4.0**. Cite the authors and source and describe changes when reusing the sample.
 
-The dataset is English-only and its YouTube metadata is from 2019. **The project owner reports (2027-01-01) that all required YouTube/platform and competition permissions have been granted.** Supporting authorization documents are not included in this repository, so this is recorded as an owner report, not independently verified evidence. CC BY 4.0 is the dataset publisher's license; it does not itself establish YouTube authorization. Do not describe the data as current or representative of today's creators.
+The dataset is English-only and its YouTube metadata is from 2019. **We do not have authorization from YouTube itself.** CC BY 4.0 is the dataset publisher's license; it does not establish YouTube authorization or permission from competition organizers. Do not describe the data as current or representative of today's creators.
 
 ## Alternative dataset review (2027-01-01)
 
@@ -55,22 +55,27 @@ The split is frozen in `artifacts/split.json`. Of 320 creators, 32 are held out 
 
 | Final-test measure | Result |
 |---|---|
-| Later-post model, 231 creators / 1,417 posts | MAE 0.8439 vs 0.8862 usual-result baseline; creator-bootstrap gain 0.0419, 95% CI [0.0156, 0.0762] |
-| Held-out creators, 32 / 175 posts | MAE 0.7987 vs 0.8270 baseline; gain CI [-0.0175, 0.0709] across 23 bootstrap creators, so the interval includes zero |
-| Held-out creators with only the latest three prior posts | MAE 0.8313 vs 0.8270 baseline; report-only |
-| Trained-creator 80% interval | 81.37% coverage; mean width 2.797 vs baseline width 3.640 |
+| Later-post model, 231 creators / 1,417 posts | MAE 0.8442 vs 0.8862 usual-result baseline; creator-bootstrap gain 0.0417, 95% CI [0.0153, 0.0765] |
+| Held-out creators, 32 / 175 posts | MAE 0.8034 vs 0.8270 baseline; gain CI [-0.0247, 0.0674] across 23 bootstrap creators, so the interval includes zero |
+| Held-out creators with only the latest three prior posts | MAE 0.8343 vs 0.8270 baseline; 72% range coverage; report-only diagnostic |
+| Trained-creator 80% interval | 81.86% coverage; mean width 2.791 vs baseline width 3.640 |
 | Trend Scout | Tuning selected `smooth12`; final top-10 hit rate 1.00 vs momentum 1.80 and random expectation 2.10 |
 | Spending plans, five dates | 2,694,240 observed views for the full plan vs 4,045,952 for planner-baseline and most-followed plans |
+| Altered-plan zero-payout test | 783,563 views with Auditor vs 1,050,891 without; selected altered-post spend ₹120,000 vs ₹240,000 |
 
-Trend Scout and Influencer Intel removals changed no selected creator/post sets in these five plans. Removing the Auditor changed selections on all five dates. The full plan's observed view total is lower than those two baselines; this evaluation does not support a spending-lift claim. The sample contains only five plan dates, so treat plan comparisons as limited.
+Trend Scout and Influencer Intel removals changed no selected creator/post sets in these five plans. Trend multipliers ranged from 0.80 to 1.14 across the candidate pools, but those score changes did not change the discrete selection under the tested budgets and constraints. This describes the observed ablation, not proof Trend Scout can never affect a plan. Removing the Auditor changed selections on all five dates. The full plan's observed view total is lower than those two baselines; this evaluation does not support a spending-lift claim. The sample contains only five plan dates, so treat plan comparisons as limited.
 
-The Auditor's separate stress test injects artificial spike, deletion, or topic-swap history corruptions: it caught 3.45 of 10 altered creators on average versus 2.10 for the largest-jump heuristic over 20 draws, and caught six or more in 0/20 draws. This is a controlled algorithmic stress test, not a labeled real-world audit evaluation.
+The Auditor's separate stress test follows the challenge's 20 draws of 50 creators, with 10 corrupted creators per draw (3 spikes, 3 deletions, 4 topic swaps). A spike multiplies views by five in a 14-day window that contains at least two posts; deletion removes a continuous one-third-of-history time span; swap replaces the last five posts with an unrelated category. The Auditor caught 3.95 of 10 on average versus 2.20 for the largest-jump heuristic, and caught six or more in 3/20 draws. The normalized 0–10 capture scores by corruption type were 1.67 for spikes, 5.83 for deletions, and 4.25 for swaps; the corresponding baseline scores were 2.17, 1.67, and 2.62. This is a controlled algorithmic stress test, not a labeled real-world audit evaluation.
+
+The separate altered-plan test selected 9 altered creators total across five dates (one or two per date because the eligible pool had only 5–10 creators). If an altered creator was selected, its realized views were set to zero while its post cost remained spent. This conservative scoring yielded 783,563 views with the Auditor and 1,050,891 without; altered-post spend was ₹120,000 and ₹240,000 respectively. It is a small, synthetic perturbation test, not observed fraud or real-world detection accuracy.
+
+The prepared topic taxonomy has **80 fixed topics**, exceeding the challenge minimum of 50. Trend Scout reached 1.00 top-10 hits versus 1.80 for momentum and 2.10 random expectation on the five final plan dates.
 
 ## Labels, LLM and known gaps
 
 - The source supplies no content-risk labels. `risk_labels_available` is false; the classifier is unavailable and missing labels are not treated as safe. No risk labels were inferred or generated.
 - No `LLM_API_KEY` or `OPENAI_API_KEY` was set for this run. The prompted LLM baseline evaluated 0 of 200 posts; its quality, speed, and cost are unmeasured. The deterministic rules layer is not an LLM baseline.
-- Results apply only to this English-only, historical, filtered sample. They do not establish current reach, audience demographics, authorization, or causal campaign lift. Include supporting permission records with the official submission if available.
+- Results apply only to this English-only, historical, filtered sample. They do not establish current reach, audience demographics, YouTube authorization, or causal campaign lift. No authorization from YouTube itself is held.
 - The generated dataset under `data/` remains a separate synthetic fallback. It was not used for the current model/evaluation artifacts.
 
 ## Reproduction
