@@ -21,6 +21,7 @@ function renderResults(r){
   const seenGain=seen.bootstrap||{}, unseenGain=unseen.bootstrap||{};
   const tiers=intel.trained_creator_follower_band_slices||[];
   const weakTier=tiers.find(x=>x.follower_band==='50000-249999');
+  const limited=intel.unseen_three_posts_only||{};
   const trend=r.trend||{}, spending=r.spending||{}, totals=spending.totals||{};
   const changes=spending.selection_changes||{}, auditor=r.auditor||{};
   const altered=spending.altered_test||{}, alteredTotals=altered.totals||{};
@@ -37,6 +38,9 @@ function renderResults(r){
     resultCard('Held-out log-ratio MAE: model vs baseline',
       `${fixed(unseen.model_mae)} vs ${fixed(unseen.baseline_mae)}`,
       `${num(unseen.n_posts)} posts / ${num(unseen.n_creators)} creators · gain CI ${fixed(unseenGain.ci_low)} to ${fixed(unseenGain.ci_high)}; includes zero.`),
+    resultCard('Held-out: latest three posts only',
+      `${fixed(limited.model_mae)} vs ${fixed(limited.baseline_mae)}`,
+      `${num(limited.n_posts)} posts · ${percent(limited.range_coverage)} range coverage. Report-only; no observed improvement.`),
     resultCard('Seen-creator interval coverage',
       percent(seen.range_coverage),
       `Nominal 80% interval · mean width ${fixed(seen.range_width)} vs ${fixed(seen.baseline_range_width)} baseline.`),
@@ -51,10 +55,10 @@ function renderResults(r){
       'Full plan vs planner baseline; the full plan also trailed the most-followed baseline. Not evidence of causal lift.'),
     resultCard('Agent-removal sensitivity',
       `${num(changes.no_trend?.n_changed_dates||0)} / 5; ${num(changes.no_intel?.n_changed_dates||0)} / 5`,
-      `Dates changed after removing Trend Scout / Influencer Intel. Removing Auditor changed ${num(changes.no_auditor?.n_changed_dates||0)} / 5.`),
+      `Dates changed after removing Trend Scout / Influencer Intel. Removing Auditor changed ${num(changes.no_auditor?.n_changed_dates||0)} / 5. Trend scores shifted, but not the selected set.`),
     resultCard('Auditor injected-history test',
       `${fixed(auditor.ours?.avg_caught_out_of_10,2)} / 10 vs ${fixed(auditor.baseline?.avg_caught_out_of_10,2)} / 10`,
-      `${num(auditor.ours?.draws?.length||0)} artificial stress draws; ${num(auditor.ours?.draws_with_6_or_more||0)} reached 6+ caught. Not a labeled real-world audit evaluation.`),
+      `${num(auditor.ours?.draws?.length||0)} stress draws; ${num(auditor.ours?.draws_with_6_or_more||0)} reached 6+ caught. Not labeled real-world audit accuracy.`),
     alteredDates.length&&resultCard('Auditor plan test with altered creators',
       `${num(alteredTotals.with_auditor)} vs ${num(alteredTotals.without_auditor)} views`,
       `Altered creators earn zero; selected altered posts still cost ₹${num(alteredSpendWith)} with Auditor / ₹${num(alteredSpendWithout)} without. ${num(alteredDates.length)} plan dates; injected-history test only.`),
@@ -75,7 +79,7 @@ function renderChips(b){
 }
 function renderPlan(p,approved,meta){
   const el=$('#tab-plan');
-  if(p.error){el.innerHTML=`<div class="error-box">${esc(p.error)}</div>`;return;}
+  if(p.error){el.innerHTML=`<div class="error-box" role="alert">${esc(p.error)}</div>`;return;}
   const e=p.expected;
   el.innerHTML=`<div class="hero">
     ${stat('Budget',rs(p.budget),'for this plan')}
@@ -101,20 +105,44 @@ function renderApproval(a){
   const el=$('#approval'); if(!el)return;
   el.innerHTML=a?`<div class="approved-box">Approved ${esc(a.at)}. ${esc(a.note)}</div>`
     :'<span>This is a recommendation. Nothing is spent until a person approves.</span><button class="btn primary" id="approveBtn">Approve plan</button>';
-  if(!a)$('#approveBtn').onclick=async()=>{try{renderApproval((await api('/api/approve',{})).approved)}catch(x){alert(x.message)}};
+  if(!a)$('#approveBtn').onclick=async()=>{
+    el.querySelector('.approval-error')?.remove();
+    const button=$('#approveBtn');
+    button.disabled=true;
+    try{
+      renderApproval((await api('/api/approve',{})).approved);
+      $('#buildStatus').textContent='Approval recorded. No payment was made.';
+    }catch(x){
+      button.insertAdjacentHTML('afterend',`<span class="approval-error" role="alert">${esc(x.message)}</span>`);
+      button.disabled=false;
+    }
+  };
 }
 function say(text,who){
   const d=document.createElement('div'); d.className='msg '+who; d.textContent=text;
   $('#chatLog').append(d); $('#chatLog').scrollTop=1e9;
 }
-async function build(){
+function revealPlanOnMobile(){
+  if(!window.matchMedia('(max-width: 980px)').matches)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#tab-plan').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+}
+async function build(reveal=false){
   const budgetInput=$('#budgetInput');
   if(!budgetInput.reportValidity())return;
+  if(reveal)showPlanTab();
   const b=$('#buildBtn'); b.disabled=true; b.textContent='Building…';
+  $('#buildStatus').textContent='Building a plan from the available evidence.';
   try{
     const d=await api('/api/plan',{brief_text:$('#briefText').value,budget:$('#budgetInput').value});
     renderChips(d.brief); renderPlan(d.plan,d.approved,d.meta);
-  }catch(x){$('#tab-plan').innerHTML=`<div class="error-box">${esc(x.message)}</div>`;}
+    $('#buildStatus').textContent='Plan ready. Review estimates and risk before approval.';
+    if(reveal)revealPlanOnMobile();
+  }catch(x){
+    $('#tab-plan').innerHTML=`<div class="error-box" role="alert">${esc(x.message)}</div>`;
+    $('#buildStatus').textContent='Could not build the plan. '+x.message;
+    if(reveal)revealPlanOnMobile();
+  }
   b.disabled=false; b.textContent='Build spending plan';
 }
 async function ask(message){
@@ -128,14 +156,14 @@ async function ask(message){
       d=await api('/api/chat',{message});
     }
     say(d.reply,'assistant bot');
-    if(d.changed){renderChips(d.brief);renderPlan(d.plan,d.approved,d.state?.plan_meta);$('#budgetInput').value=d.budget;}
+    if(d.changed){renderChips(d.brief);renderPlan(d.plan,d.approved,d.state?.plan_meta);$('#budgetInput').value=d.budget;showPlanTab();revealPlanOnMobile();}
   }catch(x){say(x.message,'assistant bot');}
 }
 const chips=(box,items,fn)=>items.forEach(([label,value])=>{
   const b=document.createElement('button'); b.type='button'; b.className='sample chip'; b.textContent=label;
   b.onclick=()=>fn(value); $(box).append(b);
 });
-$('#buildBtn').onclick=build;
+$('#buildBtn').onclick=()=>build(true);
 $('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(v){$('#chatInput').value='';ask(v);}};
 const tabButtons=[...document.querySelectorAll('[role="tab"]')];
 function activateTab(t){
@@ -148,6 +176,10 @@ function activateTab(t){
   document.querySelectorAll('[role="tabpanel"]').forEach(x=>{
     x.classList.toggle('hidden',x.id!==t.getAttribute('aria-controls'));
   });
+}
+function showPlanTab(){
+  const planTab=tabButtons.find(t=>t.getAttribute('aria-controls')==='tab-plan');
+  if(planTab)activateTab(planTab);
 }
 tabButtons.forEach((t,i)=>{
   t.onclick=()=>activateTab(t);
