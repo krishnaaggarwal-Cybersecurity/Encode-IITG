@@ -1,6 +1,6 @@
 # Spend It Right — creator spending planner
 
-> **Competition status: real-data prototype, authorization unresolved.** The active benchmark uses a filtered, English-only YouNiverse sample from 2019. The dataset publisher declares CC BY 4.0, but this project has no documented YouTube authorization. Results are historical sample backtests, not current creator forecasts or causal campaign evidence. See [DATA_NOTE.md](DATA_NOTE.md).
+> **Competition status: real-data prototype evaluated.** The project owner reports that all required platform and competition permissions have been granted. Supporting authorization documents are not included in this repository, so this remains an owner-reported statement rather than independently verified evidence. CC BY 4.0 is the dataset publisher's license, not YouTube authorization. Results are historical sample backtests, not current creator forecasts or causal campaign evidence. See [DATA_NOTE.md](DATA_NOTE.md).
 
 An AI system that takes a campaign brief and a fixed budget, and returns a creator spending plan a brand manager can question, trust and approve. Three agents (Trend Scout, Influencer Intel, Campaign Auditor) answer different questions, a planner settles their disagreements and splits the budget, and a language layer reads the brief and answers follow-up questions.
 
@@ -68,7 +68,7 @@ The active data is a filtered [YouNiverse dataset](https://doi.org/10.5281/zenod
 
 The sample uses one video crawl date, 2019-11-03, inside the 2019-10-29–2019-11-23 window. After the 30-day cutoff, it contains 320 channels and 52,878 posts dated through 2019-10-04, at least 43 posts per channel, and four populated follower-price bands. `data_real/` contains the prepared sample, not the original compressed archives.
 
-**No YouTube authorization was obtained or documented.** CC BY 4.0 is the dataset publisher's license; it does not establish YouTube authorization. This and competition-policy review remain unresolved. The source is historical and English-only; do not imply current performance, authorization, demographics, or causal lift. The synthetic corpus in `data/` remains separate and is not used for current artifacts.
+The project owner reports that required YouTube/platform and competition permissions have been granted. Permission documents are not included in this repository; cite the owner's report as such unless supporting evidence is supplied with the submission. CC BY 4.0 is the dataset publisher's license and does not itself establish YouTube authorization. The source is historical and English-only; do not imply current performance, demographics, or causal lift. The synthetic corpus in `data/` remains separate and is not used for current artifacts.
 
 ## Real-data test results (frozen final window)
 
@@ -116,7 +116,7 @@ python src/app.py         # web app (default http://127.0.0.1:8765; set SIR_PORT
   web/             index.html, styles.css, app.js (no build step)
   requirements.txt numpy dependency
   vercel.json      Python function bundle and frontend/API routing
-  DATA_NOTE.md     source fields, license, authorization gap, sample, split and results
+  DATA_NOTE.md     source fields, license, authorization status, sample, split and results
 ```
 
 ## Declared tools, libraries and models

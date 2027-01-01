@@ -2,7 +2,7 @@
 
 **What data does this build use?** A filtered English-only YouNiverse sample: 320 creators and 52,878 posts from 2006-06-10 through 2019-10-04, selected from one 2019-11-03 crawl date. The sample has four populated follower-price bands. It is historical and not representative of current YouTube.
 
-**What license and authorization apply?** The Zenodo dataset record declares CC BY 4.0. No YouTube authorization was obtained or documented by this project; the dataset publisher's license does not establish it. Applicable platform and competition-policy review remains open.
+**What license and authorization apply?** The Zenodo dataset record declares CC BY 4.0. The project owner reports that required YouTube/platform and competition permissions were granted on 2027-01-01. Supporting authorization documents are not included in this repository, so the claim is owner-reported rather than independently verified here. CC BY 4.0 is the dataset publisher's license, not YouTube authorization.
 
 **Were the real source fields inspected?** Yes. The channel TSV has fields including `channel`, `name_cc`, and `subscribers_cc`; video JSONL has `channel_id`, `crawl_date`, `display_id`, `upload_date`, `view_count`, `like_count`, `title`, `tags`, and `description`. Full names and archive checksums are in `DATA_NOTE.md`.
 
@@ -24,4 +24,4 @@
 
 **How do I reproduce the results?** Run `python src/run_all.py` to train and evaluate using `data_real/`, then `python -m unittest discover -s tests -v`. The synthetic dataset under `data/` is separate and was not used for these results.
 
-**What remains before production or submission?** Obtain and document applicable platform authorization/official permission, run the LLM baseline if required, and configure and verify Vercel/Upstash persistence. No live deployment integration test was run.
+**What remains before production or submission?** Include supporting permission documents with the submission if required. The LLM baseline remains unrun because no API key is configured. Public deployment still requires Vercel/Upstash configuration and an integration check; none was run here.

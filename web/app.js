@@ -160,7 +160,7 @@ tabButtons.forEach((t,i)=>{
   const m=await api('/api/meta');
   const dataset=m.dataset_meta||{};
   $('#dataNotice').innerHTML=dataset.source==='YouNiverse'
-    ?`<strong>Historical English-only data:</strong> YouNiverse, ${esc(dataset.collection_date||'collection date unavailable')} snapshot; CC BY 4.0. No authorization from YouTube itself is documented for this project. Content risk is unscored; review original sources before acting.`
+    ?`<strong>Historical English-only data:</strong> YouNiverse, ${esc(dataset.collection_date||'collection date unavailable')} snapshot; publisher license CC BY 4.0 (not YouTube authorization). The project owner reports required permissions granted; supporting documents are not included here. Content risk is unscored; review original sources before acting.`
     :'<strong>Synthetic demonstration data:</strong> benchmark results do not establish performance on real creators.';
   const riskStatus=m.train_metrics?.content_classifier?.status==='unavailable'||m.dataset_meta?.risk_labels_available===false
     ?'Content risk unscored · review before approval'

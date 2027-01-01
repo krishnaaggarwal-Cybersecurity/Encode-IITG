@@ -4,7 +4,7 @@
 
 The active benchmark uses a filtered sample of the YouNiverse public dataset, not the generated data in `data/`. The source is the English-language YouNiverse release by Manoel Horta Ribeiro and Robert West, Zenodo DOI [10.5281/zenodo.4650046](https://doi.org/10.5281/zenodo.4650046), published under **CC BY 4.0**. Cite the authors and source and describe changes when reusing the sample.
 
-The dataset is English-only and its YouTube metadata is from 2019. **No YouTube authorization was obtained or documented for this project.** CC BY 4.0 is the dataset publisher's license; it does not establish YouTube authorization. Platform authorization and competition-policy review therefore remain unresolved. Do not describe the data as current, authorized by YouTube, or representative of today's creators.
+The dataset is English-only and its YouTube metadata is from 2019. **The project owner reports (2027-01-01) that all required YouTube/platform and competition permissions have been granted.** Supporting authorization documents are not included in this repository, so this is recorded as an owner report, not independently verified evidence. CC BY 4.0 is the dataset publisher's license; it does not itself establish YouTube authorization. Do not describe the data as current or representative of today's creators.
 
 ## Source archives and inspected fields
 
@@ -58,7 +58,7 @@ The Auditor's separate stress test injects artificial spike, deletion, or topic-
 
 - The source supplies no content-risk labels. `risk_labels_available` is false; the classifier is unavailable and missing labels are not treated as safe. No risk labels were inferred or generated.
 - No `LLM_API_KEY` or `OPENAI_API_KEY` was set for this run. The prompted LLM baseline evaluated 0 of 200 posts; its quality, speed, and cost are unmeasured. The deterministic rules layer is not an LLM baseline.
-- Results apply only to this English-only, historical, filtered sample. They do not establish current reach, audience demographics, platform authorization, or causal campaign lift.
+- Results apply only to this English-only, historical, filtered sample. They do not establish current reach, audience demographics, authorization, or causal campaign lift. Include supporting permission records with the official submission if available.
 - The generated dataset under `data/` remains a separate synthetic fallback. It was not used for the current model/evaluation artifacts.
 
 ## Reproduction

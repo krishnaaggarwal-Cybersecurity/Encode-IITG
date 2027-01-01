@@ -1,6 +1,6 @@
 # Spend It Right — competition readiness report
 
-**Status: real-data prototype evaluated; competition/platform authorization remains unresolved.** The current artifacts use a sampled YouNiverse dataset, not the repository's synthetic data. Results below are measured from this sample and are not claims about current YouTube performance or causal campaign lift.
+**Status: real-data prototype evaluated.** The project owner reports that required platform and competition permissions have been granted; authorization documents are not included in this repository, so the statement is not independently verified here. The current artifacts use a sampled YouNiverse dataset, not the repository's synthetic data. Results below are measured from this sample and are not claims about current YouTube performance or causal campaign lift.
 
 ## Dataset and provenance
 
@@ -8,7 +8,7 @@ Source: [YouNiverse](https://doi.org/10.5281/zenodo.4650046), by Manoel Horta Ri
 
 One exact video crawl date was used: **2019-11-03**, within the required 2019-10-29–2019-11-23 window. Applying the 30-day cutoff gives data through **2019-10-04**. The output has **320 creators, 52,878 posts, at least 43 posts per creator, 387+ days of coverage, and four populated follower-price bands** (169 / 96 / 39 / 16). Missing likes and unmatched topics remain missing; YouNiverse has no content-risk labels, so none were generated and no absent label is treated as “safe.”
 
-**No YouTube authorization was obtained or documented.** CC BY 4.0 is the dataset publisher's license and does not establish YouTube authorization. Platform authorization and competition-policy review remain open; the data is historical and English-only.
+**Authorization status:** the project owner reports that all required YouTube/platform and competition permissions have been granted (2027-01-01). Supporting documents are not in this repository; this remains an owner report rather than independently verified evidence. CC BY 4.0 is the dataset publisher's license and does not itself establish YouTube authorization. The data is historical and English-only.
 
 ## Evaluation protocol and results
 
@@ -61,6 +61,6 @@ Run `python src/run_all.py` to train and evaluate using `data_real/`; run `pytho
 
 ## Remaining owner actions
 
-1. Obtain and document applicable written YouTube/platform authorization or official permission before treating this sample as approved for the intended use or competition submission.
+1. Include the supporting permission documents with the official submission if required; this repository records the owner's report but does not contain those documents.
 2. If the prompted 200-post baseline is required, provide an LLM API key and run it; report measured cost and latency.
 3. Before production, configure Vercel/Upstash and verify deployed persistence and visitor isolation.
