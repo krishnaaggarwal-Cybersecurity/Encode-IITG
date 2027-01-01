@@ -15,6 +15,33 @@ const resultCard=(title,value,note,kind='')=>`<section class="result-card ${kind
 const fixed=(v,n=4)=>Number(v).toFixed(n);
 const percent=v=>(Number(v)*100).toFixed(1)+'%';
 
+function applyTheme(theme){
+  const dark=theme==='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('#themeIcon').textContent=dark?'☀':'☾';
+  $('#themeLabel').textContent=dark?'Light theme':'Dark theme';
+  $('#themeToggle').setAttribute('aria-label',`Switch to ${dark?'light':'dark'} theme`);
+  $('#themeToggle').setAttribute('aria-pressed',String(dark));
+}
+let savedTheme;
+try{
+  savedTheme=window.localStorage.getItem('spendItRightTheme');
+}catch(error){
+  console.warn('Theme preference could not be read from local storage.',error);
+}
+applyTheme(savedTheme==='dark'||savedTheme==='light'
+  ?savedTheme
+  :(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#themeToggle').addEventListener('click',()=>{
+  const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  applyTheme(theme);
+  try{
+    window.localStorage.setItem('spendItRightTheme',theme);
+  }catch(error){
+    console.warn('Theme preference could not be saved to local storage.',error);
+  }
+});
+
 function renderResults(r){
   const intel=r?.intel||{}, seen=intel.trained_creators, unseen=intel.unseen_creators;
   if(!seen||!unseen)return fold(r);

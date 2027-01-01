@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spend It Right · Creator spending planner</title>
-  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/styles.css?v=theme-toggle">
 </head>
 <body>
   <div class="app">
@@ -16,7 +16,13 @@
           <p>Creator spending plans you can question, trust and approve</p>
         </div>
       </div>
-      <div class="top-badges" id="topBadges"></div>
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span id="themeLabel">Dark theme</span>
+        </button>
+        <div class="top-badges" id="topBadges"></div>
+      </div>
     </header>
     <div class="data-notice" id="dataNotice" role="note"></div>
 
@@ -70,6 +76,6 @@
       </main>
     </div>
   </div>
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=theme-toggle"></script>
 </body>
 </html>
