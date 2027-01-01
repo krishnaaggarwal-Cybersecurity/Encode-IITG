@@ -13,7 +13,9 @@ from datetime import date, timedelta
 
 import numpy as np
 
-from config import DATA_DIR, DATA_END, DATA_START, RATE_CARD, SEED, ensure_dirs
+from config import (RATE_CARD, SEED, SYNTHETIC_DATA_DIR as DATA_DIR,
+                    SYNTHETIC_DATA_END as DATA_END, SYNTHETIC_DATA_START as DATA_START,
+                    ensure_dirs)
 
 CATEGORIES = {
     "skincare": ["skincare", "skincareroutine", "sunscreen", "spf", "moisturizer",
@@ -141,7 +143,7 @@ def build_captions(rng, obj, cat, tags, want=None):
 
 
 def generate(seed=SEED, n_creators=320):
-    ensure_dirs()
+    ensure_dirs(DATA_DIR)
     rng = np.random.default_rng(seed)
     dyn = make_topic_dynamics(rng)
 
@@ -333,6 +335,9 @@ def generate(seed=SEED, n_creators=320):
         counts[p["creator_id"]] = counts.get(p["creator_id"], 0) + 1
     dates = sorted(p["date"] for p in posts)
     meta = {
+        "source": "synthetic",
+        "risk_labels_available": True,
+        "risk_labels_complete": True,
         "n_creators": len(creators),
         "n_posts": len(posts),
         "min_posts_per_creator": min(counts.values()),

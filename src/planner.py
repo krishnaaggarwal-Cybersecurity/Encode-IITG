@@ -35,23 +35,30 @@ def brief_fit(inp, brief):
     """Frozen fit rule. Returns (ok, reason, details)."""
     if inp["recent_posts_28"] < MIN_RECENT_POSTS:
         return False, "too few recent posts (%d in the last 28 days, need %d)" % (
-            inp["recent_posts_28"], MIN_RECENT_POSTS), {"topic_share": 0.0, "risk_share": 0.0}
+            inp["recent_posts_28"], MIN_RECENT_POSTS), {
+                "topic_share": 0.0, "risk_share": None,
+                "risk_assessment": "unscored" if not inp.get("risk_assessment_available", True) else "available",
+            }
     cats = brief.get("target_categories") or []
     topics_recent = inp["recent_topics_28"]
     topic_share = 1.0
     if cats and topics_recent:
         want = set(cats)
         topic_share = sum(1 for cs in topics_recent if want.intersection(cs)) / len(topics_recent)
-    risk_share = 0.0
+    risk_share = 0.0 if inp.get("risk_assessment_available", True) else None
     avoid = brief.get("avoid_risks") or []
-    if avoid:
+    risk_available = inp.get("risk_assessment_available", True)
+    if avoid and risk_available:
         flagged = sum(inp["risk_flags"].get(a, 0) for a in avoid)
         risk_share = flagged / max(inp["n_risk_checked"], 1)
-    details = {"topic_share": topic_share, "risk_share": risk_share}
+    elif avoid:
+        risk_share = None
+    details = {"topic_share": topic_share, "risk_share": risk_share,
+               "risk_assessment": "available" if risk_available else "unscored"}
     if cats and topic_share < FIT_TOPIC_MIN:
         return False, "topic fit %.0f%% is below the %d%% rule" % (
             topic_share * 100, FIT_TOPIC_MIN * 100), details
-    if avoid and risk_share > FIT_RISK_MAX:
+    if avoid and risk_share is not None and risk_share > FIT_RISK_MAX:
         return False, "avoided content in %.0f%% of checked posts" % (risk_share * 100), details
     return True, "", details
 
@@ -462,8 +469,11 @@ def _creator_reasons(c, k, inp, use_trend, use_intel, use_auditor, budget):
     evidence["recent_posts_28"] = inp["recent_posts_28"]
     evidence["median_of_last_10_results"] = round(c["usual"], 1)
     evidence["topic_fit"] = "%d%% of last 28 days fit the brief" % round(c["fit"]["topic_share"] * 100)
-    evidence["avoided_content"] = "%d of %d checked posts flagged" % (
-        round(c["fit"]["risk_share"] * inp["n_risk_checked"]), inp["n_risk_checked"])
+    if c["fit"]["risk_share"] is None:
+        evidence["avoided_content"] = "Not scored: no labeled content-risk data is available."
+    else:
+        evidence["avoided_content"] = "%d of %d checked posts flagged" % (
+            round(c["fit"]["risk_share"] * inp["n_risk_checked"]), inp["n_risk_checked"])
     if use_intel:
         reasons.append("Influencer Intel expects %.0f to %.0f views per post (base %.0f), %.2fx their usual %.0f." % (
             exp["low"], exp["high"], exp["base"], c["intel_lift"], c["usual"]))

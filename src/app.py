@@ -3,9 +3,11 @@
 Run:  python src/app.py   then open http://127.0.0.1:8765
 """
 import json
+import math
 import os
 import threading
 import time
+import uuid
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
@@ -14,11 +16,14 @@ from config import (ART_DIR, DATA_DIR, DATA_END, LIVE_DATE, RATE_CARD,
                     DEFAULT_BUDGET, ROOT, WEB_DIR, price_for)
 import llm
 from planner import fmt_inr, make_plan
+from session_store import (SESSION_COOKIE, SESSION_ID_RE, SESSION_TTL_SECONDS,
+                           SessionConflict, create_session_store)
 
 PORT = int(os.environ.get("PORT") or os.environ.get("SIR_PORT") or 8765)
 if PORT <= 0:
     PORT = 8765
-LOCK = threading.Lock()
+LLM_LOCK = threading.Lock()
+SESSION_STORE = create_session_store()
 
 SAMPLE_BRIEFS = [
     {"name": "Sunscreen for daily use", "text": "Sunscreen for daily use. Goal: reach first-time buyers. Audience: ages 18 to 30; topics: skincare, beauty, outdoor life. Avoid: medical claims."},
@@ -27,10 +32,6 @@ SAMPLE_BRIEFS = [
 ]
 
 ART = {}
-STATE = {
-    "brief": None, "budget": DEFAULT_BUDGET, "exclude": [], "plan": None,
-    "plan_id": 0, "approved": None, "prev_budget": DEFAULT_BUDGET, "history": [],
-}
 
 
 def load_artifacts():
@@ -74,82 +75,97 @@ def usage_delta(before, after):
     return d
 
 
-def do_plan(body):
+def state_payload(state):
+    return {key: value for key, value in state.items() if key != "_revision"}
+
+
+def do_plan(body, state):
     text = (body.get("brief_text") or "").strip()
     if not text:
         return {"error": "Write a campaign brief first."}, 400
     budget_field = body.get("budget")
-    try:
-        budget_hint = int(float(budget_field)) if budget_field not in (None, "") else None
-    except Exception:
-        budget_hint = None
+    budget_hint = None
+    if "budget" in body and budget_field is not None:
+        try:
+            numeric_budget = float(budget_field)
+        except (TypeError, ValueError, OverflowError):
+            return {"error": "Budget must be a whole number from ₹1,000 to ₹1,00,00,000."}, 400
+        if (isinstance(budget_field, bool) or not math.isfinite(numeric_budget)
+                or not numeric_budget.is_integer() or not 1000 <= numeric_budget <= 100_000_000):
+            return {"error": "Budget must be a whole number from ₹1,000 to ₹1,00,00,000."}, 400
+        budget_hint = int(numeric_budget)
     t0 = time.time()
-    before = usage_snapshot()
-    brief = llm.parse_brief(text, budget_hint)
-    budget = budget_hint if budget_hint else brief.get("budget", DEFAULT_BUDGET)
+    with LLM_LOCK:
+        before = usage_snapshot()
+        brief = llm.parse_brief(text, budget_hint)
+        after = usage_snapshot()
+    budget = budget_hint if budget_hint is not None else brief.get("budget", DEFAULT_BUDGET)
     budget = int(max(1000, min(budget, 100_000_000)))
     brief["budget"] = budget
     plan = make_plan(ART["inputs"], brief, budget, ART["baseline"], for_app=True)
     elapsed = (time.time() - t0) * 1000
-    after = usage_snapshot()
     llm_meta = usage_delta(before, after)
     llm_meta["mode"] = "llm" if llm.LLM_INSTANCE.available else "rules"
     llm_meta["model"] = llm.LLM_INSTANCE.cfg["model"] if llm.LLM_INSTANCE.available else "rules-based language layer"
-    with LOCK:
-        STATE["brief"] = brief
-        STATE["budget"] = budget
-        STATE["exclude"] = []
-        STATE["plan"] = plan
-        STATE["plan_id"] += 1
-        STATE["approved"] = None
-        STATE["prev_budget"] = budget
-        STATE["history"].append({"role": "manager", "text": text[:800]})
+    plan_meta = {"elapsed_ms": round(elapsed, 1), "llm": llm_meta,
+                 "plan_date": ART["plan_date"]}
+    state["brief"] = brief
+    state["budget"] = budget
+    state["exclude"] = []
+    state["plan"] = plan
+    state["plan_meta"] = plan_meta
+    state["plan_id"] += 1
+    state["approved"] = None
+    state["prev_budget"] = budget
+    state["history"].append({"role": "manager", "text": text[:800]})
+    state["history"] = state["history"][-40:]
     return {
         "brief": brief, "budget": budget, "plan": plan,
         "plan_date": ART["plan_date"],
-        "plan_id": STATE["plan_id"],
+        "plan_id": state["plan_id"],
         "approved": None,
-        "meta": {"elapsed_ms": round(elapsed, 1), "llm": llm_meta,
-                 "plan_date": ART["plan_date"]},
+        "meta": plan_meta,
     }, 200
 
 
-def do_chat(body):
+def do_chat(body, state):
     message = (body.get("message") or "").strip()
     if not message:
         return {"error": "Write a question."}, 400
-    with LOCK:
-        if STATE["plan"] is None:
-            return {"error": "Build a plan first."}, 400
-        t0 = time.time()
+    if state["plan"] is None:
+        return {"error": "Build a plan first."}, 400
+    t0 = time.time()
+    with LLM_LOCK:
         before = usage_snapshot()
-        out = llm.chat_turn(message, STATE, None, ART["inputs"], ART["baseline"])
+        out = llm.chat_turn(message, state, None, ART["inputs"], ART["baseline"])
         after = usage_snapshot()
-        elapsed = (time.time() - t0) * 1000
-        if out.get("changed"):
-            STATE["plan_id"] += 1
-            STATE["approved"] = None
-            out["plan_id"] = STATE["plan_id"]
-        STATE["history"].append({"role": "manager", "text": message[:800]})
-        STATE["history"].append({"role": "assistant", "text": out["reply"][:2000]})
-        llm_meta = usage_delta(before, after)
-        out["meta"] = {"elapsed_ms": round(elapsed, 1), "llm": llm_meta,
-                       "plan_id": STATE.get("plan_id", 0)}
-        out["approved"] = STATE.get("approved")
-        return out, 200
+    elapsed = (time.time() - t0) * 1000
+    if out.get("changed"):
+        state["plan_id"] += 1
+        state["approved"] = None
+        out["plan_id"] = state["plan_id"]
+        state["plan_meta"] = {"elapsed_ms": round(elapsed, 1), "llm": usage_delta(before, after),
+                              "plan_date": ART["plan_date"]}
+    state["history"].append({"role": "manager", "text": message[:800]})
+    state["history"].append({"role": "assistant", "text": out["reply"][:2000]})
+    state["history"] = state["history"][-40:]
+    llm_meta = usage_delta(before, after)
+    out["meta"] = {"elapsed_ms": round(elapsed, 1), "llm": llm_meta,
+                   "plan_id": state["plan_id"]}
+    out["approved"] = state["approved"]
+    return out, 200
 
 
-def do_approve(body):
-    with LOCK:
-        if STATE["plan"] is None or "error" in STATE["plan"]:
-            return {"error": "There is no plan to approve."}, 400
-        p = STATE["plan"]
-        STATE["approved"] = {
-            "at": datetime.now().strftime("%d %b %Y, %H:%M:%S"),
-            "plan_id": STATE["plan_id"], "budget": p["budget"], "spent": p["spent"],
-            "note": "Recorded approval in this prototype. No money was spent and no creator was contacted.",
-        }
-        return {"approved": STATE["approved"]}, 200
+def do_approve(body, state):
+    if state["plan"] is None or "error" in state["plan"]:
+        return {"error": "There is no plan to approve."}, 400
+    plan = state["plan"]
+    state["approved"] = {
+        "at": datetime.now().strftime("%d %b %Y, %H:%M:%S"),
+        "plan_id": state["plan_id"], "budget": plan["budget"], "spent": plan["spent"],
+        "note": "Recorded approval in this prototype. No money was spent and no creator was contacted.",
+    }
+    return {"approved": state["approved"]}, 200
 
 
 def meta_payload():
@@ -176,6 +192,36 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass
 
+    def _ensure_session(self):
+        if hasattr(self, "session_id"):
+            return self.session_id
+        cookie = None
+        try:
+            from http.cookies import SimpleCookie
+            parsed = SimpleCookie(self.headers.get("Cookie", ""))
+            morsel = parsed.get(SESSION_COOKIE)
+            cookie = morsel.value if morsel else None
+        except Exception:
+            cookie = None
+        if cookie and SESSION_ID_RE.fullmatch(cookie):
+            self.session_id = cookie
+        else:
+            self.session_id = str(uuid.uuid4())
+        return self.session_id
+
+    def _session_cookie(self):
+        if not hasattr(self, "session_id"):
+            return
+        secure = os.environ.get("VERCEL") == "1" or self.headers.get("X-Forwarded-Proto") == "https"
+        value = "%s=%s; Path=/; Max-Age=%d; HttpOnly; SameSite=Lax" % (
+            SESSION_COOKIE, self.session_id, SESSION_TTL_SECONDS)
+        return value + ("; Secure" if secure else "")
+
+    def _load_session(self):
+        if SESSION_STORE is None:
+            return None
+        return SESSION_STORE.load(self._ensure_session())
+
     def _send(self, code, data, ctype="application/json"):
         if isinstance(data, (dict, list)):
             body = json.dumps(data, default=float).encode("utf-8")
@@ -187,6 +233,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        cookie = self._session_cookie()
+        if cookie:
+            self.send_header("Set-Cookie", cookie)
         self.end_headers()
         try:
             self.wfile.write(body)
@@ -198,8 +247,19 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/meta":
             return self._send(200, meta_payload())
         if path == "/api/health":
-            return self._send(200, {"ok": True, "plan_date": ART.get("plan_date")})
+            configured = SESSION_STORE is not None
+            return self._send(200 if configured else 503, {
+                "ok": configured,
+                "plan_date": ART.get("plan_date"),
+                "session_storage": "durable" if configured else "not_configured",
+            })
+        if path == "/api/state":
+            state = self._load_session()
+            if state is None:
+                return self._send(503, {"error": "Persistent session storage is not configured."})
+            return self._send(200, state_payload(state))
         if path == "/" or path == "/index.html":
+            self._ensure_session()
             return self._serve_file("index.html")
         if path.startswith("/static/"):
             return self._serve_file(path[len("/static/"):])
@@ -220,6 +280,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", cache)
+        cookie = self._session_cookie()
+        if cookie:
+            self.send_header("Set-Cookie", cookie)
         self.end_headers()
         try:
             self.wfile.write(data)
@@ -228,20 +291,34 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
+        if path not in ("/api/plan", "/api/chat", "/api/approve"):
+            return self._send(404, {"error": "not found"})
         try:
             ln = int(self.headers.get("Content-Length", "0"))
+            if ln > 32768:
+                return self._send(413, {"error": "Request body is too large."})
             body = json.loads(self.rfile.read(ln).decode("utf-8") or "{}")
         except Exception:
             return self._send(400, {"error": "bad JSON"})
+        if not isinstance(body, dict):
+            return self._send(400, {"error": "JSON body must be an object."})
+        if SESSION_STORE is None:
+            return self._send(503, {
+                "error": "Persistent session storage is not configured. Set KV_REST_API_URL and KV_REST_API_TOKEN in Vercel."
+            })
         try:
+            state = self._load_session()
             if path == "/api/plan":
-                data, code = do_plan(body)
+                data, code = do_plan(body, state)
             elif path == "/api/chat":
-                data, code = do_chat(body)
-            elif path == "/api/approve":
-                data, code = do_approve(body)
+                data, code = do_chat(body, state)
             else:
-                data, code = {"error": "not found"}, 404
+                data, code = do_approve(body, state)
+            if code == 200:
+                state.update(SESSION_STORE.save(self.session_id, state))
+                data["state"] = state_payload(state)
+        except SessionConflict as e:
+            return self._send(409, {"error": str(e)})
         except Exception as e:
             import traceback
             traceback.print_exc()

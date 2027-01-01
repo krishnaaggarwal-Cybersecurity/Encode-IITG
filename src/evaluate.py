@@ -4,14 +4,16 @@ import math
 import os
 import pickle
 import time
+from bisect import bisect_left
 from collections import Counter
 from datetime import date, timedelta
 
 import numpy as np
 
-from config import (ART_DIR, DATA_END, FINAL_START, LIVE_DATE,
+from config import (ART_DIR, DATASET_META, DATA_END, DATA_SOURCE, FINAL_START,
+                    LIVE_DATE, OBSERVATION_LAG_DAYS,
                     MAX_MEGA, MAX_SHARE_PER_CREATOR, MEGA_FOLLOWERS,
-                    PLAN_DATES, SEED, TUNE_START, ensure_dirs)
+                    PLAN_DATES, RATE_CARD, SEED, TUNE_START, ensure_dirs)
 from features import (FEATURES, TOPIC_CAT, TOPICS, ContentClassifier,
                       TrendScout, auditor_report, build_topic_dates,
                       group_by_creator, history_row, jump_baseline_score,
@@ -63,10 +65,52 @@ def mae_bootstrap(meta, err_model, err_base, seed=SEED):
     return res
 
 
+def follower_band_metrics(meta, actual, prediction, baseline_prediction,
+                          interval_low, interval_high, creators):
+    """Final-test diagnostics by rate-card band; never used for tuning."""
+    arrays = (actual, prediction, baseline_prediction, interval_low, interval_high)
+    if any(len(values) != len(meta) for values in arrays):
+        raise ValueError("slice metrics require aligned predictions and metadata")
+    rows = []
+    for band, (lower, upper, _) in enumerate(RATE_CARD):
+        indices = [
+            index for index, item in enumerate(meta)
+            if creators[item["creator_id"]]["band"] == band
+        ]
+        if not indices:
+            continue
+        y = actual[indices]
+        pred = prediction[indices]
+        base = baseline_prediction[indices]
+        low = interval_low[indices]
+        high = interval_high[indices]
+        rows.append({
+            "follower_band": ("%d+" % lower if band == len(RATE_CARD) - 1
+                              else "%d-%d" % (lower, upper)),
+            "n_posts": len(indices),
+            "n_creators": len({meta[index]["creator_id"] for index in indices}),
+            "model_mae": float(np.mean(np.abs(y - pred))),
+            "baseline_mae": float(np.mean(np.abs(y - base))),
+            "range_coverage": float(np.mean((y >= low) & (y <= high))),
+            "range_width": float(np.mean(high - low)),
+        })
+    return rows
+
+
 def actual_window_views(by_creator, cid, D_ord, k):
     nxt = [p for p in by_creator.get(cid, []) if D_ord <= p["ord"] < D_ord + 28]
     nxt.sort(key=lambda p: p["ord"])
     return sum(p["views"] for p in nxt[:k])
+
+
+def realized_plan_views(plan, by_creator, D_ord, zeroed_creator_ids=()):
+    """Sum 28-day views, treating selected corrupted creators as earning zero."""
+    zeroed = set(zeroed_creator_ids)
+    return sum(
+        actual_window_views(by_creator, creator["creator_id"], D_ord, creator["posts"])
+        for creator in plan.get("creators", [])
+        if creator["creator_id"] not in zeroed
+    )
 
 
 def most_followed_plan(inputs, brief, budget):
@@ -107,31 +151,38 @@ def most_followed_plan(inputs, brief, budget):
 # ---------------------------------------------------------------------------
 
 def alter_spike(rng, hist):
-    n = len(hist)
+    if len(hist) < 2:
+        raise ValueError("spike corruption requires at least two posts")
     ords = [p["ord"] for p in hist]
-    for _ in range(80):
-        i = int(rng.integers(0, n))
-        start = ords[i]
-        idx = [j for j in range(n) if start <= ords[j] <= start + 13]
-        if len(idx) >= 2:
-            out = [dict(p) for p in hist]
-            for j in idx:
-                out[j]["views"] = out[j]["views"] * 5
-                out[j]["likes"] = out[j]["likes"] * 5
-            return out
-    out = [dict(p) for p in hist]
-    for j in range(max(0, n - 2), n):
-        out[j]["views"] *= 5
-    return out
+    starts = [
+        start for start in range(ords[0], ords[-1] - 12)
+        if bisect_left(ords, start + 14) - bisect_left(ords, start) >= 2
+    ]
+    if not starts:
+        raise ValueError("spike corruption requires two posts in a 14-day window")
+    start = int(rng.choice(starts))
+    return [
+        {**p, "views": p["views"] * 5} if start <= p["ord"] < start + 14 else dict(p)
+        for p in hist
+    ]
 
 
 def alter_delete(rng, hist):
-    n = len(hist)
-    k = max(1, n // 3)
-    if n - k < 5:
-        return [dict(p) for p in hist[:max(5, n // 2)]]
-    start = int(rng.integers(0, n - k + 1))
-    return [dict(p) for p in hist[:start] + hist[start + k:]]
+    if len(hist) < 2:
+        raise ValueError("deletion corruption requires at least two posts")
+    ords = [p["ord"] for p in hist]
+    width = max(1, math.ceil((ords[-1] - ords[0] + 1) / 3))
+    starts = []
+    for start in range(ords[0], ords[-1] - width + 2):
+        first = bisect_left(ords, start)
+        after = bisect_left(ords, start + width)
+        if first < after and (first > 0 or after < len(ords)):
+            starts.append(start)
+    if not starts:
+        raise ValueError("deletion corruption requires a removable one-third history window")
+    start = int(rng.choice(starts))
+    end = start + width
+    return [dict(p) for p in hist if not start <= p["ord"] < end]
 
 
 def alter_swap(rng, hist, cid, creators, by_creator):
@@ -166,6 +217,22 @@ def make_altered(rng, hist, cid, kind, creators, by_creator):
     if kind == "delete":
         return alter_delete(rng, hist)
     return alter_swap(rng, hist, cid, creators, by_creator)
+
+
+def alteration_kinds(count, rng):
+    """Allocate altered creators in the protocol's 3:3:4 proportions."""
+    if count < 0:
+        raise ValueError("alteration count cannot be negative")
+    weights = {"spike": 3, "delete": 3, "swap": 4}
+    exact = {kind: count * weight / 10 for kind, weight in weights.items()}
+    allocated = {kind: math.floor(value) for kind, value in exact.items()}
+    remaining = count - sum(allocated.values())
+    order = sorted(weights, key=lambda kind: (exact[kind] - allocated[kind], weights[kind]), reverse=True)
+    for kind in order[:remaining]:
+        allocated[kind] += 1
+    kinds = [kind for kind, number in allocated.items() for _ in range(number)]
+    rng.shuffle(kinds)
+    return kinds
 
 
 # ---------------------------------------------------------------------------
@@ -221,11 +288,12 @@ class InputBuilder:
         recent = [p for p in hist if p["ord"] > D_ord - 28]
         recent_topics = [sorted(set(TOPIC_CAT.get(t, "other") for t in p["topics"])) for p in recent]
         risk_counts = {}
+        risk_checked = 0
         for p in hist[-20:]:
             lab = self.post_risk.get(p["post_id"])
-            if lab is None:
-                lab = self.clf.predict_one(p["caption"])
-            if lab != "safe":
+            if lab is not None:
+                risk_checked += 1
+            if lab is not None and lab != "safe":
                 risk_counts[lab] = risk_counts.get(lab, 0) + 1
         ar = auditor_report(hist)
         return {
@@ -239,7 +307,8 @@ class InputBuilder:
             "trend_growth": round(trend_growth, 4), "trend_topics": [t for t, _ in mix.most_common(3)],
             "topic_mix": [{"topic": t, "share": round(n / total_mix, 3)} for t, n in mix.most_common(5)],
             "recent_posts_28": len(recent), "recent_topics_28": recent_topics,
-            "risk_flags": risk_counts, "n_risk_checked": max(len(hist[-20:]), 1),
+            "risk_flags": risk_counts, "n_risk_checked": risk_checked,
+            "risk_assessment_available": self.clf is not None,
             "last_post_date": hist[-1]["date"].isoformat(),
         }
 
@@ -248,6 +317,8 @@ def main():
     t0 = time.time()
     ensure_dirs()
     creators, posts = load_data()
+    if len(TOPICS) < 50:
+        raise ValueError("Trend Scout evaluation requires at least 50 fixed topics")
     by = group_by_creator(posts)
     with open(os.path.join(ART_DIR, "split.json"), encoding="utf-8") as f:
         split = json.load(f)
@@ -262,17 +333,29 @@ def main():
     with open(os.path.join(ART_DIR, "plan_inputs.json"), encoding="utf-8") as f:
         plan_inputs = json.load(f)
     with open(os.path.join(ART_DIR, "content_clf.json"), encoding="utf-8") as f:
-        clf = ContentClassifier.from_json(json.load(f))
-    post_risk = {p["post_id"]: clf.predict_one(p["caption"]) for p in posts}
+        clf_data = json.load(f)
+    clf = None if clf_data.get("status") == "unavailable" else ContentClassifier.from_json(clf_data)
+    post_risk = ({p["post_id"]: clf.predict_one(p["caption"]) for p in posts}
+                 if clf is not None else {})
     topic_dates = build_topic_dates(posts, train_ids)
     trend = TrendScout(posts, method=trend_info["chosen"])
     builder = InputBuilder(creators, by, topic_dates, pack, trend, clf, post_risk)
-    results = {"generated_at": date.today().isoformat()}
+    results = {
+        "generated_at": date.today().isoformat(),
+        "data": {
+            "source": DATA_SOURCE,
+            "collection_date": DATASET_META.get("collection_date"),
+            "data_end": DATA_END.isoformat(),
+            "observation_lag_days": OBSERVATION_LAG_DAYS,
+            "risk_labels_available": bool(DATASET_META.get("risk_labels_available", False)),
+        },
+    }
 
     # ---------------- Influencer Intel ----------------
     print("== Influencer Intel ==")
     Xtr, ytr, mtr = make_rows(by, train_ids, topic_dates, date_max=TUNE_START.toordinal() - 1)
-    Xte, yte, mte = make_rows(by, train_ids, topic_dates, date_min=FINAL_START.toordinal())
+    Xte, yte, mte = make_rows(by, train_ids, topic_dates,
+                              date_min=FINAL_START.toordinal() - 1)
     pb_te = m_med.predict(Xte)
     err_model = np.abs(yte - pb_te)
     err_base = np.abs(yte)
@@ -291,7 +374,11 @@ def main():
             "baseline_range_width": base_width, "baseline_range_coverage": cov_base,
         }
     }
-    Xun, yun, mun = make_rows(by, unseen, topic_dates, date_min=FINAL_START.toordinal())
+    intel["trained_creator_follower_band_slices"] = follower_band_metrics(
+        mte, yte, pb_te, np.zeros_like(yte), lo_te, hi_te, creators
+    )
+    Xun, yun, mun = make_rows(by, unseen, topic_dates,
+                              date_min=FINAL_START.toordinal() - 1)
     pb_un = m_med.predict(Xun)
     em_un, eb_un = np.abs(yun - pb_un), np.abs(yun)
     lo_un = pb_un + SCALE * (m_lo.predict(Xun) - pb_un) - Q
@@ -303,7 +390,11 @@ def main():
         "range_coverage": float(np.mean((yun >= lo_un) & (yun <= hi_un))),
         "range_width": float(np.mean(hi_un - lo_un)),
     }
-    Xun3, yun3, mun3 = make_rows(by, unseen, topic_dates, date_min=FINAL_START.toordinal(), max_prior=3)
+    intel["unseen_creator_follower_band_slices"] = follower_band_metrics(
+        mun, yun, pb_un, np.zeros_like(yun), lo_un, hi_un, creators
+    )
+    Xun3, yun3, mun3 = make_rows(by, unseen, topic_dates,
+                                 date_min=FINAL_START.toordinal() - 1, max_prior=3)
     pb_un3 = m_med.predict(Xun3)
     lo_un3 = pb_un3 + SCALE * (m_lo.predict(Xun3) - pb_un3) - Q
     hi_un3 = pb_un3 + SCALE * (m_hi.predict(Xun3) - pb_un3) + Q
@@ -311,7 +402,7 @@ def main():
         "n_posts": int(len(yun3)), "model_mae": float(np.mean(np.abs(yun3 - pb_un3))),
         "baseline_mae": float(np.mean(np.abs(yun3))),
         "range_coverage": float(np.mean((yun3 >= lo_un3) & (yun3 <= hi_un3))),
-        "note": "report only; influences no points",
+        "note": "report-only limited-history diagnostic: features use the latest three allowed posts; the official target remains normalized by the latest-10 usual result.",
     }
     intel["llm_baseline"] = run_llm_baseline(creators, by, mte, mun, yte, pb_te, yun, pb_un, unseen)
     print("  trained: model %.4f vs base %.4f, coverage %.3f width %.3f (base width %.3f)" % (
@@ -327,6 +418,7 @@ def main():
     rows = [trend.score_date(d.toordinal()) for d in PLAN_DATES]
     trend_eval = {
         "method": trend_info["chosen"],
+        "n_fixed_topics": len(TOPICS),
         "dates": [{"date": r["date"], "hits": r["hits"], "momentum_hits": r["momentum_hits"],
                    "random_expected": r["random_expected"], "n_eligible": r["n_eligible"]} for r in rows],
         "avg_hits": float(np.mean([r["hits"] for r in rows])),
@@ -342,7 +434,17 @@ def main():
     # ---------------- Campaign Auditor ----------------
     print("== Campaign Auditor ==")
     all_ids = sorted(creators)
-    audit = {"ours": {"by_type": {}, "draws": []}, "baseline": {"by_type": {}, "draws": []}}
+    audit = {
+        "protocol": {
+            "draws": 20, "creators_per_draw": 50, "altered_per_draw": 10,
+            "altered_types_per_draw": {"spike": 3, "delete": 3, "swap": 4},
+            "spike": "multiply views by 5 in a random 14-day window with at least two posts",
+            "delete": "remove posts in a random continuous date window covering one third of the history",
+            "swap": "replace the last five posts with posts from an unrelated category",
+        },
+        "ours": {"by_type": {}, "draws": []},
+        "baseline": {"by_type": {}, "draws": []},
+    }
     totals = {"ours": [], "baseline": []}
     type_tot = {"ours": Counter(), "baseline": Counter()}
     n_draws = 20
@@ -420,6 +522,7 @@ def main():
                                    for c in plans[v].get("creators", []))
         row["plans"] = {v: [{"creator_id": c["creator_id"], "posts": c["posts"]}
                             for c in plans[v].get("creators", [])] for v in variants}
+        row["disagreements"] = plans["full"].get("disagreements", [])
         row["full_expected"] = plans["full"].get("expected", {})
         row["full_spent"] = plans["full"].get("spent", 0)
         per_date.append(row)
@@ -440,6 +543,7 @@ def main():
     print("  altered-creator test ...")
     altered_rows = []
     alt_tot = {"with_auditor": 0.0, "without_auditor": 0.0}
+    alteration_cases = []
     for D in PLAN_DATES:
         D_ord = D.toordinal()
         inputs = plan_inputs[D.isoformat()]
@@ -447,30 +551,42 @@ def main():
         rng = np.random.default_rng(D_ord + 99)
         n_alt = max(1, int(round(0.2 * len(ok_ids))))
         alt_ids = set(rng.choice(ok_ids, size=n_alt, replace=False).tolist())
-        kinds = (["spike", "delete", "swap"] * ((n_alt // 3) + 2))[:n_alt]
+        alteration_cases.append((D, inputs, ok_ids, alt_ids, rng))
+    all_kinds = alteration_kinds(
+        sum(len(case[3]) for case in alteration_cases),
+        np.random.default_rng(SEED + 99),
+    )
+    kind_offset = 0
+    for D, inputs, ok_ids, alt_ids, rng in alteration_cases:
+        n_alt = len(alt_ids)
+        kinds = all_kinds[kind_offset:kind_offset + n_alt]
+        kind_offset += n_alt
         rng.shuffle(kinds)
+        altered_creators = dict(zip(sorted(alt_ids), kinds))
+        type_counts = dict(Counter(kinds))
         fc = trend.forecast(D_ord)
         mod_inputs = dict(inputs)
-        for cid, kind in zip(sorted(alt_ids), kinds):
-            hist = [dict(p) for p in by[cid] if p["ord"] < D_ord]
+        for cid, kind in altered_creators.items():
+            history_cutoff = D_ord - max(1, OBSERVATION_LAG_DAYS)
+            hist = [dict(p) for p in by[cid] if p["ord"] <= history_cutoff]
             hist = make_altered(rng, hist, cid, kind, creators, by)
             new_inp = builder.build(cid, hist, D_ord, fc)
             if new_inp is not None:
                 mod_inputs[cid] = new_inp
         p_with = make_plan(mod_inputs, BRIEF_BACKTEST, BUDGET, baseline, True, True, True)
         p_without = make_plan(mod_inputs, BRIEF_BACKTEST, BUDGET, baseline, True, True, False)
-        row = {"date": D.isoformat(), "n_eligible": len(ok_ids), "n_altered": n_alt}
+        row = {"date": D.isoformat(), "n_eligible": len(ok_ids), "n_altered": n_alt,
+               "altered_type_counts": type_counts, "altered_creators": altered_creators}
         for name, p in (("with_auditor", p_with), ("without_auditor", p_without)):
-            tot = 0.0
-            caught = 0
-            for c in p.get("creators", []):
-                cid = c["creator_id"]
-                if cid in alt_ids:
-                    continue  # altered creator earns zero
-                tot += actual_window_views(by, cid, D_ord, c["posts"])
+            tot = realized_plan_views(p, by, D_ord, alt_ids)
             bought_alt = [c["creator_id"] for c in p.get("creators", []) if c["creator_id"] in alt_ids]
+            alt_spend = sum(
+                inputs[c["creator_id"]]["price"] * c["posts"]
+                for c in p.get("creators", []) if c["creator_id"] in alt_ids
+            )
             row[name] = round(tot, 1)
             row[name + "_altered_chosen"] = bought_alt
+            row[name + "_altered_spend_inr"] = int(alt_spend)
             alt_tot[name] += tot
         altered_rows.append(row)
         print("    %s altered %d: with auditor %.0f (chose %d altered) vs without %.0f (chose %d altered)" % (
@@ -480,10 +596,36 @@ def main():
     results["spending"] = {
         "brief": BRIEF_BACKTEST, "budget": BUDGET,
         "per_date": [{"date": r["date"], "totals": r["totals"],
+                      "plans": r["plans"], "disagreements": r["disagreements"],
                       "full_expected": r["full_expected"], "full_spent": r["full_spent"]} for r in per_date],
+        "selection_changes": {
+            variant: {
+                "dates": [
+                    row["date"] for row in per_date
+                    if sorted((p["creator_id"], p["posts"]) for p in row["plans"]["full"])
+                    != sorted((p["creator_id"], p["posts"]) for p in row["plans"][variant])
+                ],
+                "n_changed_dates": sum(
+                    sorted((p["creator_id"], p["posts"]) for p in row["plans"]["full"])
+                    != sorted((p["creator_id"], p["posts"]) for p in row["plans"][variant])
+                    for row in per_date
+                ),
+            }
+            for variant in variants if variant != "full"
+        },
+        "live_example": {
+            "date": LIVE_DATE.isoformat(),
+            "disagreements": make_plan(
+                plan_inputs[LIVE_DATE.isoformat()], BRIEF_BACKTEST, BUDGET, baseline
+            ).get("disagreements", []),
+        },
         "totals": totals_by_variant,
         "bootstrap_full_vs": boot,
-        "altered_test": {"per_date": altered_rows, "totals": alt_tot},
+        "altered_test": {
+            "per_date": altered_rows,
+            "totals": alt_tot,
+            "note": "For this protocol test, any selected altered creator earns zero observed views; their chosen post costs remain spent.",
+        },
         "planner_timing_ms": {"mean": float(np.mean(timing)), "max": float(np.max(timing))},
         "llm_cost_per_plan_inr": 0.0,
         "llm_cost_note": "Rules-based language layer has zero API cost. With an LLM key, cost is reported per plan in the app.",
@@ -502,9 +644,16 @@ def run_llm_baseline(creators, by, mte, mun, yte, pb_te, yun, pb_un, unseen):
     """Prompted language model baseline on 200 final-test posts (100 trained + 100 unseen)."""
     llm = LLM_INSTANCE
     if not llm.available:
-        return {"status": "skipped",
+        return {"status": "missing",
                 "reason": "No LLM API key set (set LLM_API_KEY). The rules fallback is not a prompted language model.",
-                "n_posts": 0}
+                "n_requested": 200, "n_posts": 0}
+    if len(mte) < 100 or len(mun) < 100:
+        return {"status": "insufficient_final_rows",
+                "reason": "The frozen final test does not contain 100 posts in each creator group.",
+                "n_requested": 200, "n_posts": 0,
+                "trained_final_rows": len(mte), "unseen_final_rows": len(mun)}
+    started = time.time()
+    usage_before = llm.usage()
     rng = np.random.default_rng(SEED + 11)
     idx_t = rng.choice(len(mte), size=min(100, len(mte)), replace=False).tolist()
     idx_u = rng.choice(len(mun), size=min(100, len(mun)), replace=False).tolist()
@@ -514,7 +663,9 @@ def run_llm_baseline(creators, by, mte, mun, yte, pb_te, yun, pb_un, unseen):
         for i in idxs:
             m = meta[i]
             cid = m["creator_id"]
-            hist = [p for p in by[cid] if p["ord"] < date.fromisoformat(m["date"]).toordinal()]
+            prediction_ord = date.fromisoformat(m["date"]).toordinal()
+            history_cutoff = prediction_ord - max(1, OBSERVATION_LAG_DAYS)
+            hist = [p for p in by[cid] if p["ord"] <= history_cutoff]
             prev10 = [int(p["views"]) for p in hist[-10:]]
             samples.append({"post_id": m["post_id"], "creator_id": cid, "source": source,
                             "date": m["date"], "caption": next(p["caption"] for p in by[cid] if p["post_id"] == m["post_id"]),
@@ -548,15 +699,35 @@ def run_llm_baseline(creators, by, mte, mun, yte, pb_te, yun, pb_un, unseen):
                 preds_llm.append((s, float(d["pred"]), float(d["low"]), float(d["high"])))
                 parsed += 1
     if not preds_llm:
-        return {"status": "failed", "reason": "LLM returned no parsable answers", "last_error": llm.last_error}
+        usage_after = llm.usage()
+        return {"status": "failed", "reason": "LLM returned no parsable answers",
+                "last_error": llm.last_error, "n_requested": len(samples),
+                "n_posts": 0, "usage": _usage_delta(usage_before, usage_after),
+                "elapsed_seconds": round(time.time() - started, 2)}
     err_llm = float(np.mean([abs(y - p) for _, y, p, _, _ in preds_llm]))
     err_model = float(np.mean([abs(s["y"] - s["model_pred"]) for s, _, _, _ in preds_llm]))
     cov = float(np.mean([lo <= s["y"] <= hi for s, _, lo, hi in preds_llm]))
-    return {"status": "done", "model": llm.cfg["model"], "n_posts": len(preds_llm),
+    usage_after = llm.usage()
+    usage = _usage_delta(usage_before, usage_after)
+    elapsed = time.time() - started
+    return {"status": "done", "model": llm.cfg["model"], "n_requested": len(samples),
+            "n_posts": len(preds_llm),
             "llm_mae": err_llm, "our_model_same_posts_mae": err_model,
             "llm_range_coverage": cov,
             "prompt": "See src/evaluate.py run_llm_baseline (caption, date, 10 earlier results, usual; no creator name)",
-            "usage": llm.usage(), "parsed": parsed}
+            "usage": usage, "elapsed_seconds": round(elapsed, 2),
+            "posts_per_second": round(len(preds_llm) / elapsed, 3) if elapsed else 0.0,
+            "parsed": parsed}
+
+
+def _usage_delta(before, after):
+    return {
+        "calls": after["calls"] - before["calls"],
+        "prompt_tokens": after["prompt_tokens"] - before["prompt_tokens"],
+        "completion_tokens": after["completion_tokens"] - before["completion_tokens"],
+        "cost_usd": round(after["cost_usd"] - before["cost_usd"], 6),
+        "cost_inr": round(after["cost_inr"] - before["cost_inr"], 4),
+    }
 
 
 if __name__ == "__main__":

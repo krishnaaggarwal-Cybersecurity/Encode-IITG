@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spend It Right · Creator spending planner</title>
-  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/styles.css?v=theme-toggle">
 </head>
 <body>
   <div class="app">
@@ -16,8 +16,15 @@
           <p>Creator spending plans you can question, trust and approve</p>
         </div>
       </div>
-      <div class="top-badges" id="topBadges"></div>
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span id="themeLabel">Dark theme</span>
+        </button>
+        <div class="top-badges" id="topBadges"></div>
+      </div>
     </header>
+    <div class="data-notice" id="dataNotice" role="note"></div>
 
     <div class="layout">
       <aside class="sidebar">
@@ -27,11 +34,15 @@
             <span class="hint">plain language</span>
           </div>
           <div class="sample-row" id="sampleRow"></div>
+          <label class="field-label" for="briefText">Describe your campaign</label>
           <textarea id="briefText" rows="6" spellcheck="true"
             placeholder="Example: Sunscreen for daily use. Goal: reach first-time buyers. Audience: ages 18 to 30; topics: skincare, beauty, outdoor life. Avoid: medical claims."></textarea>
           <label class="field-label" for="budgetInput">Budget (₹)</label>
-          <input id="budgetInput" type="number" min="1000" step="5000" value="1000000">
+          <input id="budgetInput" type="number" min="1000" max="100000000" step="1"
+            value="1000000" required aria-describedby="budgetHelp">
+          <p id="budgetHelp" class="hint">Enter whole rupees, from ₹1,000 to ₹1,00,00,000.</p>
           <button id="buildBtn" class="btn primary wide">Build spending plan</button>
+          <p id="buildStatus" class="sr-only" role="status" aria-live="polite"></p>
           <div id="briefChips" class="chips"></div>
         </section>
 
@@ -43,6 +54,7 @@
           <div id="chatLog" class="chat-log"></div>
           <div class="chat-suggest" id="chatSuggest"></div>
           <form id="chatForm" class="chat-form" autocomplete="off">
+            <label class="sr-only" for="chatInput">Ask the manager desk</label>
             <input id="chatInput" placeholder="Why not this creator? Cut the budget to ₹6,00,000" autocomplete="off">
             <button class="btn primary" type="submit">Ask</button>
           </form>
@@ -50,17 +62,20 @@
       </aside>
 
       <main class="main">
-        <nav class="tabs" id="tabs">
-          <button class="tab active" data-tab="plan">Spending plan</button>
-          <button class="tab" data-tab="results">Test results</button>
-          <button class="tab" data-tab="data">Data &amp; method</button>
+        <nav class="tabs" id="tabs" role="tablist" aria-label="Project views">
+          <button class="tab active" id="tab-button-plan" role="tab" aria-selected="true"
+            aria-controls="tab-plan" tabindex="0" data-tab="plan">Spending plan</button>
+          <button class="tab" id="tab-button-results" role="tab" aria-selected="false"
+            aria-controls="tab-results" tabindex="-1" data-tab="results">Test results</button>
+          <button class="tab" id="tab-button-data" role="tab" aria-selected="false"
+            aria-controls="tab-data" tabindex="-1" data-tab="data">Data &amp; method</button>
         </nav>
-        <div id="tab-plan" class="tab-panel"></div>
-        <div id="tab-results" class="tab-panel hidden"></div>
-        <div id="tab-data" class="tab-panel hidden"></div>
+        <div id="tab-plan" class="tab-panel" role="tabpanel" aria-labelledby="tab-button-plan" tabindex="0"></div>
+        <div id="tab-results" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-button-results" tabindex="0"></div>
+        <div id="tab-data" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-button-data" tabindex="0"></div>
       </main>
     </div>
   </div>
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=theme-toggle"></script>
 </body>
 </html>

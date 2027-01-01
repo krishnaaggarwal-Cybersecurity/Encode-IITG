@@ -13,8 +13,8 @@ from datetime import date
 
 import numpy as np
 
-from config import (DATA_DIR, DATA_END, DATA_START, PLAN_DATES, RATE_CARD, band_index,
-                    price_for)
+from config import (DATA_DIR, DATA_END, DATA_START, OBSERVATION_LAG_DAYS, PLAN_DATES,
+                    RATE_CARD, band_index, price_for)
 
 EMOJI_CHARS = "✨🔥☀️🎮💪🍳🌿😍📌🎧🥤🏕️"
 
@@ -43,7 +43,7 @@ def load_data():
             r["date"] = d
             r["ord"] = d.toordinal()
             r["views"] = int(r["views"])
-            r["likes"] = int(r["likes"])
+            r["likes"] = int(r["likes"]) if r.get("likes") else None
             r["topics"] = [t for t in r["topics"].split("|") if t]
             r["category"] = TOPIC_CAT.get(r["topics"][0], "other") if r["topics"] else "other"
             r["week"] = (d - DATA_START).days // 7
@@ -160,10 +160,11 @@ def history_row(hist, usual, caption, topics, date_ord, topic_dates):
     topic_lift = (float(np.median(ratios)) * len(ratios) / (len(ratios) + 3.0)) if ratios else 0.0
     # global topic momentum (previous 4 weeks vs the 4 weeks before that)
     moms = []
+    observed_ord = date_ord - OBSERVATION_LAG_DAYS
     for t in topics:
         arr = topic_dates.get(t, [])
-        b = _count_between(arr, date_ord - 28, date_ord)
-        a = _count_between(arr, date_ord - 56, date_ord - 28)
+        b = _count_between(arr, observed_ord - 28, observed_ord)
+        a = _count_between(arr, observed_ord - 56, observed_ord - 28)
         moms.append(math.log((b + 5.0) / (a + 5.0)))
     mom_mean = float(np.mean(moms)) if moms else 0.0
     mom_max = float(np.max(moms)) if moms else 0.0
@@ -212,10 +213,15 @@ def make_rows(by_creator, creator_ids, topic_dates, date_min=None, date_max=None
             if date_max is not None and p["ord"] > date_max:
                 pending.append(p)
                 continue
-            if len(hist) >= min_prior:
-                use_hist = hist if max_prior is None else hist[-max_prior:]
-                usual = usual_of(hist)
-                row = history_row(use_hist, usual, p["caption"], p["topics"], p["ord"], topic_dates)
+            available_hist = hist
+            if OBSERVATION_LAG_DAYS:
+                available_hist = [q for q in hist if q["ord"] <= p["ord"] - OBSERVATION_LAG_DAYS]
+            if len(available_hist) >= min_prior:
+                use_hist = available_hist if max_prior is None else available_hist[-max_prior:]
+                usual = usual_of(available_hist)
+                feature_usual = usual if max_prior is None else usual_of(use_hist)
+                row = history_row(use_hist, feature_usual, p["caption"], p["topics"],
+                                  p["ord"], topic_dates)
                 X.append(row)
                 y.append(math.log((p["views"] + 1) / (usual + 1)))
                 meta.append({"post_id": p["post_id"], "creator_id": cid, "ord": p["ord"],
@@ -324,7 +330,7 @@ class TrendScout:
 
     def forecast(self, D):
         """Return {topic: predicted growth} for all eligible topics at date D."""
-        D = min(D, self.data_until)
+        D = min(D - OBSERVATION_LAG_DAYS, self.data_until)
         elig = self.eligible(D)
         out = {}
         nw = max(8, METHOD_LOOKBACK.get(self.method, 8))
@@ -333,22 +339,21 @@ class TrendScout:
         return out
 
     def score_date(self, D):
-        elig = self.eligible(D)
+        observed_D = D - OBSERVATION_LAG_DAYS
+        elig = self.eligible(observed_D)
         pred = self.forecast(D)
         actual = {t: self.actual_growth(t, D) for t in elig}
-        n_fast = max(2, int(math.ceil(0.2 * len(elig))))
+        n_fast = max(1, int(math.ceil(0.2 * len(elig)))) if elig else 0
+        top_n = min(10, len(elig))
         fast = set(sorted(elig, key=lambda t: actual[t], reverse=True)[:n_fast])
-        top_pred = sorted(elig, key=lambda t: pred[t], reverse=True)[:10]
-        mom = {}
-        for t in elig:
-            arr = self.ords[t]
-            mom[t] = (self.actual_growth_prev(t, D))
-        top_mom = sorted(elig, key=lambda t: mom[t], reverse=True)[:10]
+        top_pred = sorted(elig, key=lambda t: pred[t], reverse=True)[:top_n]
+        mom = {t: self.actual_growth_prev(t, observed_D) for t in elig}
+        top_mom = sorted(elig, key=lambda t: mom[t], reverse=True)[:top_n]
         hits = sum(1 for t in top_pred if t in fast)
         mom_hits = sum(1 for t in top_mom if t in fast)
         d_obj = date.fromordinal(D) if isinstance(D, int) else D
         return {"date": d_obj.isoformat(), "hits": hits, "momentum_hits": mom_hits,
-                "random_expected": round(10.0 * n_fast / len(elig), 2),
+                "random_expected": round(top_n * n_fast / len(elig), 2) if elig else 0.0,
                 "n_eligible": len(elig), "n_fast": n_fast,
                 "top10": top_pred, "fast": sorted(fast)}
 

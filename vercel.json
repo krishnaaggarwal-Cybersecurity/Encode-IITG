@@ -1,4 +1,4 @@
 {
-  "functions": { "api/index.py": { "includeFiles": "{src,web,data,artifacts}/**" } },
+  "functions": { "api/index.py": { "includeFiles": "{src,web,data,data_real,artifacts}/**" } },
   "rewrites": [ { "source": "/(.*)", "destination": "/api/index?p=/$1" } ]
 }

@@ -9,8 +9,9 @@ from datetime import timedelta
 
 import numpy as np
 
-from config import (ART_DIR, DATA_END, DATA_START, FINAL_START, LIVE_DATE,
-                    PLAN_DATES, SEED, TUNE_START, ensure_dirs)
+from config import (ART_DIR, DATASET_META, DATA_END, DATA_SOURCE, DATA_START,
+                    FINAL_START, LIVE_DATE, OBSERVATION_LAG_DAYS, PLAN_DATES,
+                    SEED, TUNE_START, ensure_dirs)
 from features import (FEATURES, NF, TOPICS, TOPIC_CAT, ContentClassifier,
                       TrendScout, auditor_report, build_topic_dates,
                       forecast_growth, group_by_creator, history_row, load_data,
@@ -36,12 +37,18 @@ def main():
 
     split = {
         "seed": SEED,
+        "data_source": DATA_SOURCE,
         "data_start": DATA_START.isoformat(),
         "data_end": DATA_END.isoformat(),
-        "train_end": TUNE_START.isoformat(),
+        "collection_date": DATASET_META.get("collection_date"),
+        "snapshot_cutoff_days": DATASET_META.get("snapshot_cutoff_days"),
+        "observation_lag_days": OBSERVATION_LAG_DAYS,
+        "risk_labels_available": bool(DATASET_META.get("risk_labels_available", False)),
+        "train_end": (TUNE_START - timedelta(days=1)).isoformat(),
         "tuning_start": TUNE_START.isoformat(),
-        "tuning_end": FINAL_START.isoformat(),
+        "tuning_end": (FINAL_START - timedelta(days=1)).isoformat(),
         "final_start": FINAL_START.isoformat(),
+        "final_end": DATA_END.isoformat(),
         "plan_dates": [d.isoformat() for d in PLAN_DATES],
         "unseen_creators": unseen,
         "frozen": "split, unseen creators and seeds are fixed and must not change",
@@ -53,10 +60,11 @@ def main():
 
     Xtr, ytr, mtr = make_rows(by, train_ids, topic_dates, date_max=TUNE_START.toordinal() - 1)
     Xtu, ytu, mtu = make_rows(by, train_ids, topic_dates, date_min=TUNE_START.toordinal() - 1,
-                              date_max=FINAL_START.toordinal())
-    Xte, yte, mte = make_rows(by, train_ids, topic_dates, date_min=FINAL_START.toordinal())
-    Xun, yun, mun = make_rows(by, unseen, topic_dates, date_min=FINAL_START.toordinal())
-    Xun3, yun3, mun3 = make_rows(by, unseen, topic_dates, date_min=FINAL_START.toordinal(), max_prior=3)
+                              date_max=FINAL_START.toordinal() - 1)
+    Xte, yte, mte = make_rows(by, train_ids, topic_dates, date_min=FINAL_START.toordinal() - 1)
+    Xun, yun, mun = make_rows(by, unseen, topic_dates, date_min=FINAL_START.toordinal() - 1)
+    Xun3, yun3, mun3 = make_rows(by, unseen, topic_dates,
+                                 date_min=FINAL_START.toordinal() - 1, max_prior=3)
     print("rows train %d tuning %d final %d | unseen final %d, unseen 3-post %d" % (
         len(ytr), len(ytu), len(yte), len(yun), len(yun3)))
     print("train dates", mtr[0]["date"], "->", mtr[-1]["date"], "| final", mte[0]["date"], "->", mte[-1]["date"])
@@ -105,7 +113,7 @@ def main():
     # ---------------- Trend Scout ----------------
     print("selecting Trend Scout method on tuning backtest ...")
     backtest_dates = [TUNE_START + timedelta(days=7 * i) for i in range(8)
-                      if TUNE_START + timedelta(days=7 * i + 28) <= DATA_END]
+                      if TUNE_START + timedelta(days=7 * i + 28) <= FINAL_START]
     # TrendScout uses all posts for topic counts (aggregate popularity), only earlier dates used per date
     trend_results = {}
     for method in TREND_METHODS:
@@ -128,37 +136,57 @@ def main():
     print("  chosen method:", best_method)
 
     # ---------------- Campaign Auditor + content classifier ----------------
-    print("training content classifier ...")
-    clf = ContentClassifier()
-    texts, ys = [], []
-    risk_train_posts = [p for p in posts if p["creator_id"] in set(train_ids)
-                        and p["ord"] <= TUNE_START.toordinal()]
-    for p in risk_train_posts:
-        lab = risk_labels.get(p["post_id"], "safe")
-        texts.append(p["caption"])
-        ys.append(lab)
-    clf.fit(texts, ys)
-    # evaluate on final-test posts from training creators
-    final_posts = [p for p in posts if p["creator_id"] in set(train_ids)
-                   and p["ord"] > FINAL_START.toordinal()]
-    clf_eval = {"n_final_posts": len(final_posts)}
-    for lab in clf.labels:
-        tp = fp = fn = 0
-        for p in final_posts:
-            true = risk_labels.get(p["post_id"], "safe")
-            pred = clf.predict_one(p["caption"])
-            if pred == lab and true == lab:
-                tp += 1
-            elif pred == lab and true != lab:
-                fp += 1
-            elif pred != lab and true == lab:
-                fn += 1
-        clf_eval[lab] = {"tp": tp, "fp": fp, "fn": fn}
-    print("  classifier final-test counts:", {k: v for k, v in clf_eval.items() if k != "n_final_posts"})
+    print("preparing content-risk assessment ...")
+    labels_complete = bool(DATASET_META.get("risk_labels_complete", False))
+    risk_available = bool(DATASET_META.get("risk_labels_available", bool(risk_labels)))
+    clf = None
+    clf_eval = {"status": "unavailable", "n_final_posts": 0, "n_labeled_final_posts": 0,
+                "reason": "No content-risk labels are supplied by this dataset."}
+    if risk_available:
+        clf = ContentClassifier()
+        texts, ys = [], []
+        training_ids = set(train_ids)
+        risk_train_posts = [p for p in posts if p["creator_id"] in training_ids
+                            and p["ord"] < TUNE_START.toordinal()]
+        for p in risk_train_posts:
+            if p["post_id"] in risk_labels:
+                texts.append(p["caption"])
+                ys.append(risk_labels[p["post_id"]])
+            elif labels_complete:
+                texts.append(p["caption"])
+                ys.append("safe")
+        if texts:
+            clf.fit(texts, ys)
+            final_posts = [p for p in posts if p["creator_id"] in training_ids
+                           and p["ord"] >= FINAL_START.toordinal()]
+            labeled_final = [p for p in final_posts
+                             if labels_complete or p["post_id"] in risk_labels]
+            clf_eval = {"status": "evaluated", "n_final_posts": len(final_posts),
+                        "n_labeled_final_posts": len(labeled_final)}
+            for lab in clf.labels:
+                tp = fp = fn = 0
+                for p in labeled_final:
+                    true = risk_labels.get(p["post_id"], "safe")
+                    pred = clf.predict_one(p["caption"])
+                    if pred == lab and true == lab:
+                        tp += 1
+                    elif pred == lab and true != lab:
+                        fp += 1
+                    elif pred != lab and true == lab:
+                        fn += 1
+                clf_eval[lab] = {"tp": tp, "fp": fp, "fn": fn}
+            print("  classifier final-test counts:",
+                  {k: v for k, v in clf_eval.items() if isinstance(v, dict)})
+        else:
+            clf_eval["reason"] = "No labeled training examples were available before tuning."
+            clf = None
+    else:
+        print("  unavailable: no dataset risk labels; risk is not treated as safe.")
 
     # ---------------- plan inputs for the five test dates + live date ----------------
     print("building plan inputs ...")
-    post_risk = {p["post_id"]: clf.predict_one(p["caption"]) for p in posts}
+    post_risk = ({p["post_id"]: clf.predict_one(p["caption"]) for p in posts}
+                 if clf is not None else {})
 
     def trust_for(hist):
         return auditor_report(hist)
@@ -169,7 +197,8 @@ def main():
         out = {}
         for cid, c in creators.items():
             hist_all = by.get(cid, [])
-            hist = [p for p in hist_all if p["ord"] < D_ord]
+            history_cutoff = D_ord - max(1, OBSERVATION_LAG_DAYS)
+            hist = [p for p in hist_all if p["ord"] <= history_cutoff]
             if len(hist) < 10:
                 continue
             usual = usual_of(hist)
@@ -215,9 +244,12 @@ def main():
                 recent_topics.append(sorted(cats))
             n_l20 = len(hist[-20:])
             risk_counts = {}
+            risk_checked = 0
             for p in hist[-20:]:
-                lab = post_risk.get(p["post_id"], "safe")
-                if lab != "safe":
+                lab = post_risk.get(p["post_id"])
+                if lab is not None:
+                    risk_checked += 1
+                if lab is not None and lab != "safe":
                     risk_counts[lab] = risk_counts.get(lab, 0) + 1
             # auditor trust on history at this date
             ar = trust_for(hist)
@@ -234,7 +266,8 @@ def main():
                 "topic_mix": topic_mix,
                 "recent_posts_28": len(recent),
                 "recent_topics_28": recent_topics,
-                "risk_flags": risk_counts, "n_risk_checked": max(n_l20, 1),
+                "risk_flags": risk_counts, "n_risk_checked": risk_checked,
+                "risk_assessment_available": clf is not None,
                 "last_post_date": hist[-1]["date"].isoformat(),
             }
         return out
@@ -252,7 +285,10 @@ def main():
     with open(os.path.join(ART_DIR, "model.pkl"), "wb") as f:
         pickle.dump(model_pack, f)
     with open(os.path.join(ART_DIR, "content_clf.json"), "w", encoding="utf-8") as f:
-        json.dump(clf.to_json(), f)
+        json.dump(clf.to_json() if clf is not None else {
+            "status": "unavailable",
+            "reason": "No content-risk labels are supplied by this dataset.",
+        }, f)
     with open(os.path.join(ART_DIR, "trend.json"), "w", encoding="utf-8") as f:
         json.dump({"chosen": best_method, "backtest": trend_results,
                    "backtest_dates": [d.isoformat() for d in backtest_dates]}, f, indent=1)
