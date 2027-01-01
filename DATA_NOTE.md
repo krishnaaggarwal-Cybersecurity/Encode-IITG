@@ -8,7 +8,7 @@ The dataset is English-only and its YouTube metadata is from 2019. **No YouTube 
 
 ## Source archives and inspected fields
 
-The raw archives are kept outside the repository and are not committed. The source record identifies these compressed files and checksums:
+The raw archives are not committed. The checked-in preparation manifest records these source archive sizes and checksums, and the preparation code verifies them before writing `data_real/`. The live Zenodo record reports the same values. In this session, the 5.96 MB channel archive was downloaded, fully MD5-checked, and its header inspected. The 13.6 GB video archive was not fully re-downloaded or rehashed in this session; only its first JSONL record was inspected from a partial range. Its committed manifest records a checksum match and two full scans of 72,924,794 rows from the earlier preparation run.
 
 | Archive | Bytes | MD5 |
 |---|---:|---|
